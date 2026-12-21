@@ -1,0 +1,307 @@
+"""
+Milliy Hisobchi yangiliklar boti (tasdiqlash bilan).
+
+Har ishga tushganda:
+ 1. Sizning tugma bosganingizni tekshiradi:
+      ✅ Joylash   -> post kanalga chiqadi
+      ❌ O'tkazish -> post tashlab yuboriladi
+      Qoralamaga "javob" (reply) qilib o'z matningizni yozsangiz,
+      kanalga sizning matningiz chiqadi (teglar va manba qo'shiladi).
+ 2. Manba kanallardan yangi postlarni oladi, eski teglar va reklamani
+    tozalaydi, o'z teglarimizni qo'yadi va qoralamani SIZGA yuboradi.
+
+Hammasi tekin: kanallar t.me/s/... ochiq sahifasidan o'qiladi
+(API ID kerak emas), postlar Telegram Bot API orqali yuboriladi.
+"""
+import html
+import json
+import os
+import re
+import time
+from pathlib import Path
+
+import requests
+from bs4 import BeautifulSoup
+
+# ===================== SOZLAMALAR =====================
+BOT_TOKEN = os.environ["BOT_TOKEN"]
+ADMIN_CHAT_ID = int(os.environ["ADMIN_CHAT_ID"])   # sizning Telegram ID raqamingiz
+TARGET = os.environ.get("TARGET_CHANNEL") or "@milliy_hisobchi_uz"
+
+# Manba kanallar: username -> (ko'rinadigan nom, kalit so'zlar filtri yoki None)
+SOURCES = {
+    "uz_buxgalter": ("Buxgalter.uz", None),
+    "lexuzofficial": ("Lex.uz", [
+        "soliq", "buxgalter", "hisobot", "qqs", "ish haqi", "mehnat",
+        "tadbirkor", "korxona", "bank", "kassa", "byudjet", "hisob",
+    ]),
+    # Yana qo'shish mumkin, masalan:
+    # "buh_uz": ("Buxgalter.uz (rus)", None),
+}
+
+MAX_DRAFTS_PER_RUN = 5     # bir martada ko'pi bilan nechta qoralama
+DRAFT_TTL_DAYS = 3         # shuncha kunda javob bo'lmasa, qoralama o'chadi
+STATE_FILE = Path(__file__).with_name("state.json")
+
+# Matnda shu so'z bo'lsa -> shu teg qo'yiladi
+TAG_RULES = [
+    (r"\bqqs\b|qo.shilgan qiymat|ндс", "#QQS"),
+    (r"aylanma", "#aylanma_soliq"),
+    (r"foyda solig", "#foyda_soligi"),
+    (r"ish haqi|jshds|daromad solig|ндфл|зарплат", "#ish_haqi"),
+    (r"mol-mulk solig|yer solig", "#mulk_soligi"),
+    (r"hisobot|отчет|отчёт", "#hisobot"),
+    (r"didox|faktura|счет-фактур", "#faktura"),
+    (r"kassa|kkm|onlayn-nazorat", "#kassa"),
+    (r"mehnat|xodim|ta.til|kadr", "#kadrlar"),
+    (r"qonun|qaror|farmon|buyruq|постановлен|закон|указ", "#qonunchilik"),
+    (r"soliq|налог", "#soliq"),
+    (r"buxgalter|бухгалтер", "#buxgalteriya"),
+]
+DEFAULT_TAGS = ["#yangilik"]
+
+# Manba kanal reklamasini olib tashlash uchun satrlar
+JUNK_LINE = re.compile(
+    r"(obuna bo.ling|kanalimiz|подпис|наш канал|t\.me/|@\w+bot\b)", re.I
+)
+# ======================================================
+
+API = f"https://api.telegram.org/bot{BOT_TOKEN}"
+
+
+def tg(method, **data):
+    for k, v in list(data.items()):
+        if isinstance(v, (dict, list)):
+            data[k] = json.dumps(v)
+    r = requests.post(f"{API}/{method}", data=data, timeout=30)
+    j = r.json()
+    if not j.get("ok"):
+        raise RuntimeError(f"{method}: {j.get('description')}")
+    return j["result"]
+
+
+def load_state():
+    if STATE_FILE.exists():
+        s = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    else:
+        s = {}
+    s.setdefault("last", {})
+    s.setdefault("drafts", {})
+    s.setdefault("offset", 0)
+    return s
+
+
+def save_state(state):
+    STATE_FILE.write_text(json.dumps(state, ensure_ascii=False, indent=1),
+                          encoding="utf-8")
+
+
+# ---------------- manbalarni o'qish ----------------
+def fetch_posts(channel):
+    """t.me/s/<kanal> sahifasidan oxirgi postlarni oladi."""
+    r = requests.get(f"https://t.me/s/{channel}",
+                     headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
+    r.raise_for_status()
+    soup = BeautifulSoup(r.text, "html.parser")
+    posts = []
+    for msg in soup.select("div.tgme_widget_message[data-post]"):
+        post_id = int(msg["data-post"].split("/")[-1])
+        text_div = msg.select_one("div.tgme_widget_message_text")
+        text = ""
+        if text_div:
+            for br in text_div.find_all("br"):
+                br.replace_with("\n")
+            text = text_div.get_text()
+        photo = None
+        pw = msg.select_one("a.tgme_widget_message_photo_wrap")
+        if pw and "background-image" in pw.get("style", ""):
+            m = re.search(r"url\('(.+?)'\)", pw["style"])
+            if m:
+                photo = m.group(1)
+        posts.append({"id": post_id, "text": text.strip(), "photo": photo})
+    return sorted(posts, key=lambda p: p["id"])
+
+
+def clean_text(text, channel):
+    text = re.sub(r"#\w+", "", text)                       # eski teglar
+    text = re.sub(rf"@{channel}\b", "", text, flags=re.I)  # manba @nomi
+    lines = [ln.rstrip() for ln in text.splitlines()]
+    lines = [ln for ln in lines if not JUNK_LINE.search(ln)]
+    text = "\n".join(lines)
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
+
+
+def make_tags(text):
+    low = text.lower()
+    tags = [tag for pattern, tag in TAG_RULES if re.search(pattern, low)]
+    return " ".join(list(dict.fromkeys(tags))[:4] or DEFAULT_TAGS)
+
+
+def make_footer(text, channel, post_id, source_name):
+    link = f"https://t.me/{channel}/{post_id}"
+    return (f"\n\n{make_tags(text)}\n\n"
+            f"📌 Manba: <a href=\"{link}\">{html.escape(source_name)}</a>\n"
+            f"👉 {TARGET}")
+
+
+def compose(body_plain, footer, has_photo):
+    limit = 1024 if has_photo else 4096
+    body = html.escape(body_plain, quote=False)
+    room = limit - len(footer) - 5
+    if len(body) > room:
+        body = body[:room].rsplit(" ", 1)[0] + " …"
+    return body + footer
+
+
+def send(chat_id, text, photo, buttons=None):
+    extra = {"reply_markup": {"inline_keyboard": buttons}} if buttons else {}
+    if photo:
+        try:
+            return tg("sendPhoto", chat_id=chat_id, photo=photo,
+                      caption=text, parse_mode="HTML", **extra)
+        except Exception as e:
+            print(f"rasm o'tmadi, matn yuboriladi: {e}")
+    return tg("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML",
+              disable_web_page_preview=True, **extra)
+
+
+# ---------------- tasdiqlash ----------------
+def notify(text):
+    try:
+        tg("sendMessage", chat_id=ADMIN_CHAT_ID, text=text)
+    except Exception as e:
+        print(f"xabar yuborilmadi: {e}")
+
+
+def remove_buttons(draft):
+    try:
+        tg("editMessageReplyMarkup", chat_id=ADMIN_CHAT_ID,
+           message_id=draft["msg_id"], reply_markup={"inline_keyboard": []})
+    except Exception:
+        pass
+
+
+def publish(key, draft, custom_body=None):
+    body = custom_body if custom_body is not None else draft["body"]
+    photo = draft["photo"]
+    text = compose(body, draft["footer"], bool(photo))
+    send(TARGET, text, photo)
+    print(f"[{key}] kanalga joylandi")
+
+
+def process_answers(state):
+    drafts = state["drafts"]
+    by_msg = {d["msg_id"]: k for k, d in drafts.items()}
+    updates = tg("getUpdates", offset=state["offset"], timeout=0,
+                 allowed_updates=["callback_query", "message"])
+    for u in updates:
+        state["offset"] = u["update_id"] + 1
+
+        cq = u.get("callback_query")
+        if cq:
+            if cq["from"]["id"] != ADMIN_CHAT_ID:
+                continue
+            action, _, key = cq.get("data", "").partition(":")
+            draft = drafts.get(key)
+            if not draft:
+                tg("answerCallbackQuery", callback_query_id=cq["id"],
+                   text="Bu qoralama allaqachon ko'rib chiqilgan")
+                continue
+            try:
+                if action == "ok":
+                    publish(key, draft)
+                    note = "✅ Kanalga joylandi"
+                else:
+                    note = "❌ O'tkazib yuborildi"
+                tg("answerCallbackQuery", callback_query_id=cq["id"], text=note)
+            except Exception as e:
+                # callback eskirgan bo'lishi mumkin — bu muhim emas
+                print(f"[{key}] {e}")
+                if action == "ok" and "answerCallbackQuery" not in str(e):
+                    notify(f"⚠️ Joylab bo'lmadi: {e}")
+                    continue
+            remove_buttons(draft)
+            drafts.pop(key, None)
+            continue
+
+        msg = u.get("message")
+        if msg and msg.get("chat", {}).get("id") == ADMIN_CHAT_ID:
+            reply = msg.get("reply_to_message")
+            key = by_msg.get(reply["message_id"]) if reply else None
+            if key and key in drafts and msg.get("text"):
+                try:
+                    publish(key, drafts[key], custom_body=msg["text"])
+                    notify("✅ Sizning matningiz bilan kanalga joylandi")
+                    remove_buttons(drafts[key])
+                    drafts.pop(key, None)
+                except Exception as e:
+                    notify(f"⚠️ Joylab bo'lmadi: {e}")
+            elif msg.get("text", "").startswith("/start"):
+                notify("Bot ishlayapti. Yangi qoralamalar shu yerga keladi.")
+
+    # eskirgan qoralamalarni tozalash
+    now = time.time()
+    for key in [k for k, d in drafts.items()
+                if now - d["created"] > DRAFT_TTL_DAYS * 86400]:
+        remove_buttons(drafts.pop(key))
+
+
+# ---------------- yangi qoralamalar ----------------
+def make_drafts(state):
+    made = 0
+    for channel, (name, keywords) in SOURCES.items():
+        try:
+            posts = fetch_posts(channel)
+        except Exception as e:
+            print(f"[{channel}] o'qib bo'lmadi: {e}")
+            continue
+        if not posts:
+            continue
+        last = state["last"].get(channel)
+        if last is None:
+            # Birinchi ishga tushishda eski postlar to'kilib ketmasin
+            state["last"][channel] = posts[-1]["id"]
+            print(f"[{channel}] boshlang'ich nuqta: {posts[-1]['id']}")
+            continue
+        for p in posts:
+            if p["id"] <= last or made >= MAX_DRAFTS_PER_RUN:
+                continue
+            state["last"][channel] = p["id"]
+            body = clean_text(p["text"], channel)
+            if not body:
+                continue
+            if keywords and not any(k in body.lower() for k in keywords):
+                continue
+            key = f"{channel}-{p['id']}"
+            footer = make_footer(body, channel, p["id"], name)
+            preview = compose(body, footer, bool(p["photo"]))
+            buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
+                        {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
+            try:
+                sent = send(ADMIN_CHAT_ID, preview, p["photo"], buttons)
+            except Exception as e:
+                print(f"[{key}] qoralama yuborilmadi: {e}")
+                continue
+            state["drafts"][key] = {
+                "msg_id": sent["message_id"], "body": body, "footer": footer,
+                "photo": p["photo"], "created": time.time(),
+            }
+            made += 1
+            print(f"[{key}] qoralama sizga yuborildi")
+            time.sleep(2)
+    return made
+
+
+def main():
+    state = load_state()
+    try:
+        process_answers(state)
+    except Exception as e:
+        print(f"javoblarni o'qib bo'lmadi: {e}")
+    made = make_drafts(state)
+    save_state(state)
+    print(f"Yangi qoralamalar: {made}, kutilayotgan: {len(state['drafts'])}")
+
+
+if __name__ == "__main__":
+    main()
