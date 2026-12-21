@@ -68,9 +68,19 @@ TAG_RULES = [
 ]
 DEFAULT_TAGS = ["#yangilik"]
 
+# Har bir post oxiridagi obuna chaqiruvi
+SUBSCRIBE = f"✅ Obuna bo'ling 👉 {TARGET}"
+
 # Ertalabki salom posti (Toshkent vaqti bilan). Tasdiqsiz, o'zi chiqadi.
 TASHKENT = timezone(timedelta(hours=5))
 MORNING_TIME = "08:10"
+
+# Markaziy bank valyuta kurslari posti (cbu.uz). Tasdiqsiz, o'zi chiqadi.
+# Faqat Markaziy bank yangi kurs e'lon qilgan kunlari chiqadi.
+KURS_TIME = "09:00"
+KURS_URL = "https://cbu.uz/uz/arkhiv-kursov-valyut/json/"
+KURS_LIST = [("USD", "🇺🇸"), ("EUR", "🇪🇺"), ("RUB", "🇷🇺"),
+             ("GBP", "🇬🇧"), ("CNY", "🇨🇳"), ("KZT", "🇰🇿")]
 HIKMATLAR = [
     "Hisobli do'st ayrilmas.",
     "Tomchi-tomchi ko'l bo'lur.",
@@ -184,7 +194,7 @@ def make_footer(text, channel, post_id, source_name):
     link = f"https://t.me/{channel}/{post_id}"
     return (f"\n\n{make_tags(text)}\n\n"
             f"📌 Manba: <a href=\"{link}\">{html.escape(source_name)}</a>\n"
-            f"👉 {TARGET}")
+            f"{SUBSCRIBE}")
 
 
 def compose(body_plain, footer, has_photo):
@@ -316,6 +326,8 @@ def make_drafts(state):
             if keywords and not any(k in body.lower() for k in keywords):
                 continue
             key = f"{channel}-{p['id']}"
+            if key in state["drafts"]:
+                continue
             footer = make_footer(body, channel, p["id"], name)
             preview = compose(body, footer, bool(p["photo"]))
             buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
@@ -335,6 +347,15 @@ def make_drafts(state):
     return made
 
 
+def morning_text(now):
+    day = now.timetuple().tm_yday
+    hikmat = HIKMATLAR[day % len(HIKMATLAR)]
+    return (f"🌅 <b>Assalomu alaykum, hurmatli hisobchilar!</b> ☀️\n\n"
+            f"💬 <i>{html.escape(hikmat, quote=False)}</i>\n\n"
+            f"Kuningiz unumli, hisob-kitoblaringiz aniq bo'lsin! 📊✨\n\n"
+            f"#xayrli_tong #hikmat\n{SUBSCRIBE}")
+
+
 def morning_post(state):
     """Har kuni ertalab MORNING_TIME dan keyin bir marta salom posti."""
     now = datetime.now(TASHKENT)
@@ -343,12 +364,7 @@ def morning_post(state):
         return
     if now.strftime("%H:%M") < MORNING_TIME or now.hour >= 11:
         return  # 11:00 dan keyin kechikkan salomni yubormaymiz
-    day = now.timetuple().tm_yday
-    hikmat = HIKMATLAR[day % len(HIKMATLAR)]
-    text = (f"🌅 <b>Assalomu alaykum, hurmatli hisobchilar!</b>\n\n"
-            f"💬 <i>{html.escape(hikmat, quote=False)}</i>\n\n"
-            f"Kuningiz unumli, hisob-kitoblaringiz aniq bo'lsin! 📊\n\n"
-            f"#xayrli_tong #hikmat\n👉 {TARGET}")
+    text = morning_text(now)
     try:
         tg("sendMessage", chat_id=TARGET, text=text, parse_mode="HTML")
         state["morning_date"] = today
@@ -357,13 +373,112 @@ def morning_post(state):
         print(f"ertalabki salom yuborilmadi: {e}")
 
 
+def fmt_sum(x):
+    whole, _, frac = f"{x:,.2f}".partition(".")
+    return whole.replace(",", " ") + "," + frac
+
+
+def kurs_text():
+    """Markaziy bank rasmiy kurslari. (matn, kurs sanasi) qaytaradi."""
+    data = requests.get(KURS_URL, timeout=30).json()
+    by = {d["Ccy"]: d for d in data}
+    date = by["USD"]["Date"]
+    lines = []
+    for ccy, flag in KURS_LIST:
+        d = by.get(ccy)
+        if not d:
+            continue
+        rate, diff = float(d["Rate"]), float(d["Diff"])
+        arrow = "🔺" if diff > 0 else ("🔻" if diff < 0 else "➖")
+        nom = d.get("Nominal", "1")
+        lines.append(f"{flag} {nom} {ccy} = <b>{fmt_sum(rate)}</b> so'm "
+                     f"{arrow} {diff:+.2f}")
+    text = (f"💱 <b>Markaziy bankning rasmiy valyuta kurslari</b>\n"
+            f"📅 {date} dan amal qiladi\n\n" + "\n".join(lines) +
+            f"\n\n📌 Manba: <a href=\"https://cbu.uz\">cbu.uz</a>\n"
+            f"#valyuta_kursi #markaziy_bank\n{SUBSCRIBE}")
+    return text, date
+
+
+def kurs_post(state):
+    """Kunda bir marta, Markaziy bank yangi kurs e'lon qilgan bo'lsa."""
+    now = datetime.now(TASHKENT)
+    if now.strftime("%H:%M") < KURS_TIME or now.hour >= 18:
+        return
+    try:
+        text, date = kurs_text()
+        if state.get("kurs_date") == date:
+            return  # bu kurslar allaqachon joylangan (masalan, dam olish kuni)
+        tg("sendMessage", chat_id=TARGET, text=text, parse_mode="HTML",
+           disable_web_page_preview=True)
+        state["kurs_date"] = date
+        print(f"valyuta kurslari joylandi ({date})")
+    except Exception as e:
+        print(f"valyuta kurslari yuborilmadi: {e}")
+
+
+def run_test(state):
+    """Sinov: har bir post turidan bittadan namunani SIZGA yuboradi."""
+    notify("🧪 SINOV: quyida har bir post turidan bittadan namuna. "
+           "Salom va kurs posti har kuni kanalga o'zi chiqadi; "
+           "yangiliklar esa tugma bosganingizdan keyin chiqadi.")
+    try:
+        tg("sendMessage", chat_id=ADMIN_CHAT_ID, parse_mode="HTML",
+           text=morning_text(datetime.now(TASHKENT)))
+    except Exception as e:
+        notify(f"⚠️ Salom namunasi chiqmadi: {e}")
+    try:
+        ktext, kdate = kurs_text()
+        tg("sendMessage", chat_id=ADMIN_CHAT_ID, parse_mode="HTML",
+           text=ktext, disable_web_page_preview=True)
+        # shu kurslar bugun kanalga qayta chiqmasin; keyingi yangi kurs chiqadi
+        state["kurs_date"] = kdate
+    except Exception as e:
+        notify(f"⚠️ Kurs namunasi chiqmadi: {e}")
+    for channel, (name, keywords) in SOURCES.items():
+        try:
+            posts = fetch_posts(channel)
+        except Exception as e:
+            notify(f"⚠️ {name} kanalini o'qib bo'lmadi: {e}")
+            continue
+        for p in reversed(posts):
+            body = clean_text(p["text"], channel)
+            if not body:
+                continue
+            if keywords and not any(k in body.lower() for k in keywords):
+                continue
+            key = f"{channel}-{p['id']}"
+            if key in state["drafts"]:
+                break
+            footer = make_footer(body, channel, p["id"], name)
+            preview = compose(body, footer, bool(p["photo"]))
+            buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
+                        {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
+            try:
+                sent = send(ADMIN_CHAT_ID, preview, p["photo"], buttons)
+                state["drafts"][key] = {
+                    "msg_id": sent["message_id"], "body": body,
+                    "footer": footer, "photo": p["photo"],
+                    "created": time.time(),
+                }
+            except Exception as e:
+                notify(f"⚠️ {name} namunasi chiqmadi: {e}")
+            time.sleep(2)
+            break
+        else:
+            notify(f"ℹ️ {name}: oxirgi postlar orasida mos post topilmadi.")
+
+
 def main():
     state = load_state()
     try:
         process_answers(state)
     except Exception as e:
         print(f"javoblarni o'qib bo'lmadi: {e}")
+    if state.pop("test", False):
+        run_test(state)
     morning_post(state)
+    kurs_post(state)
     made = make_drafts(state)
     save_state(state)
     print(f"Yangi qoralamalar: {made}, kutilayotgan: {len(state['drafts'])}")
