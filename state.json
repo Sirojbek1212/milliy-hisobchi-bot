@@ -1,16 +1,9 @@
 {
+ "test": true,
  "last": {
-  "uz_buxgalter": 4952,
+  "uz_buxgalter": 4951,
   "lexuzofficial": 4886
  },
- "drafts": {
-  "uz_buxgalter-4952": {
-   "msg_id": 5,
-   "body": "Тадбиркорлик субъектлари йил охиригача пеня ҳисобланмасдан солиқ ҳисоботларини тузатишлари ва имтиёзли шартларда ТИФ бўйича муддати ўтган «қарздорлик»ни тўлашлари мумкин. Ушбу имкониятлардан кимлар фойдаланиши ва бунинг учун нималар қилиш кераклиги ҳақида сўзлаб берамиз.\n\n📌 Батафсил ўқиш > > >",
-   "footer": "\n\n#yangilik\n\n📌 Manba: <a href=\"https://t.me/uz_buxgalter/4952\">Buxgalter.uz</a>\n👉 @milliy_hisobchi_uz",
-   "photo": "https://cdn4.telesco.pe/file/jlLExi1pRXwJ530NGBZJ7Nb8SstAVZHBRS72nnu02_EOJewdH-XgbcYqUO_j7P0wdq69cTI8_No4gupQo2pT9UMtAnUxYjcFCrQBh-1nmLKXxyzacKf4P5a6Pa6UJm_7N2vc4v-52VDBnSmcdibdPRER6Iq-izLReXlfgAcAs2ixkEwmV4atxiIIw4mWQJgErwvj9347Z1PUZirKlMaukjc3YsORozOjzkVY3-ucsp3f5q5GGx0cheo_685IZrn0Jj9UdkAVzp4X-XJz807FKi1hfAXxTE8lsNdVFVOmwPktjV2_XRi3JJaFmUZISRPYn7M600hFYhMsHoFTwE3pRA.jpg",
-   "created": 1797854848.7481315
-  }
- },
+ "drafts": {},
  "offset": 861001563
 }
