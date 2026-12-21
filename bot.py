@@ -18,6 +18,7 @@ import json
 import os
 import re
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import requests
@@ -59,6 +60,41 @@ TAG_RULES = [
     (r"buxgalter|бухгалтер", "#buxgalteriya"),
 ]
 DEFAULT_TAGS = ["#yangilik"]
+
+# Ertalabki salom posti (Toshkent vaqti bilan). Tasdiqsiz, o'zi chiqadi.
+TASHKENT = timezone(timedelta(hours=5))
+MORNING_TIME = "08:10"
+HIKMATLAR = [
+    "Hisobli do'st ayrilmas.",
+    "Tomchi-tomchi ko'l bo'lur.",
+    "Sabr tagi — sariq oltin.",
+    "Ilm — baxt keltirar, bilim — taxt keltirar.",
+    "Yetti o'lchab, bir kes.",
+    "Mehnatning tagi — rohat.",
+    "Bugungi ishni ertaga qo'yma.",
+    "Ko'z — qo'rqoq, qo'l — botir.",
+    "Erta turgan yigitning rizqi ortar.",
+    "O'qigan o'zar, o'qimagan to'zar.",
+    "Bilmaganni so'rab o'rgangan olim, orlanib so'ramagan o'ziga zolim.",
+    "Ish ishtaha ochar, dangasa ishdan qochar.",
+    "Qatra-qatra yig'ilib daryo bo'lur.",
+    "Aql — yoshda emas, boshda.",
+    "Har ishning vaqti bor.",
+    "Ko'p o'qigan ko'p bilar.",
+    "Har bir so'm hisobini bilgan boyib ketar.",
+    "Oz-oz o'rganib dono bo'lur.",
+    "Kuch — birlikda.",
+    "Ilmsiz bir yashar, ilmli ming yashar.",
+    "Mehnat qilsang, rohat ko'rasan.",
+    "Tejagan — topgan.",
+    "Ishonchli hisob — ishonchli biznes.",
+    "Kichik xato — katta jarima: hisobotni vaqtida topshiring.",
+    "Bilim — tuganmas boylik.",
+    "Ishni boshlash — yarmini qilish.",
+    "Rejali ish — natijali ish.",
+    "Daraxt mevasi bilan, inson mehnati bilan.",
+    "Bir kun qilingan ish emas, har kungi odat natija beradi.",
+]
 
 # Manba kanal reklamasini olib tashlash uchun satrlar
 JUNK_LINE = re.compile(
@@ -292,12 +328,35 @@ def make_drafts(state):
     return made
 
 
+def morning_post(state):
+    """Har kuni ertalab MORNING_TIME dan keyin bir marta salom posti."""
+    now = datetime.now(TASHKENT)
+    today = now.strftime("%Y-%m-%d")
+    if state.get("morning_date") == today:
+        return
+    if now.strftime("%H:%M") < MORNING_TIME or now.hour >= 11:
+        return  # 11:00 dan keyin kechikkan salomni yubormaymiz
+    day = now.timetuple().tm_yday
+    hikmat = HIKMATLAR[day % len(HIKMATLAR)]
+    text = (f"🌅 <b>Assalomu alaykum, hurmatli hisobchilar!</b>\n\n"
+            f"💬 <i>{html.escape(hikmat, quote=False)}</i>\n\n"
+            f"Kuningiz unumli, hisob-kitoblaringiz aniq bo'lsin! 📊\n\n"
+            f"#xayrli_tong #hikmat\n👉 {TARGET}")
+    try:
+        tg("sendMessage", chat_id=TARGET, text=text, parse_mode="HTML")
+        state["morning_date"] = today
+        print("ertalabki salom joylandi")
+    except Exception as e:
+        print(f"ertalabki salom yuborilmadi: {e}")
+
+
 def main():
     state = load_state()
     try:
         process_answers(state)
     except Exception as e:
         print(f"javoblarni o'qib bo'lmadi: {e}")
+    morning_post(state)
     made = make_drafts(state)
     save_state(state)
     print(f"Yangi qoralamalar: {made}, kutilayotgan: {len(state['drafts'])}")
