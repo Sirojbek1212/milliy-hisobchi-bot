@@ -32,6 +32,11 @@ TARGET = os.environ.get("TARGET_CHANNEL") or "@milliy_hisobchi_uz"
 # Manba kanallar: username -> (ko'rinadigan nom, kalit so'zlar filtri yoki None)
 SOURCES = {
     "uz_buxgalter": ("Buxgalter.uz", None),
+    "soliqnews": ("Soliq qo'mitasi", None),
+    "centralbankuzbekistan": ("Markaziy bank", [
+        "stavka", "kurs", "valyuta", "dollar", "inflyatsiya", "pul-kredit",
+        "refinans", "ставк", "курс", "валют", "инфляц",
+    ]),
     "lexuzofficial": ("Lex.uz", [
         "soliq", "buxgalter", "hisobot", "qqs", "ish haqi", "mehnat",
         "tadbirkor", "korxona", "bank", "kassa", "byudjet", "hisob",
@@ -56,6 +61,8 @@ TAG_RULES = [
     (r"kassa|kkm|onlayn-nazorat", "#kassa"),
     (r"mehnat|xodim|ta.til|kadr", "#kadrlar"),
     (r"qonun|qaror|farmon|buyruq|постановлен|закон|указ", "#qonunchilik"),
+    (r"asosiy stavka|refinans|ставк", "#asosiy_stavka"),
+    (r"valyuta|kurs|dollar|валют|курс", "#valyuta_kursi"),
     (r"soliq|налог", "#soliq"),
     (r"buxgalter|бухгалтер", "#buxgalteriya"),
 ]
