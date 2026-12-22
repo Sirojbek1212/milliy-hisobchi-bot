@@ -14,15 +14,24 @@
   "uz_buxgalter-4956": {
    "msg_id": 29,
    "body": "🔔 Buxgalter.uz эслатади:\n\n⭕️ 23 декабрь – сўнгги кун:\n\n✔️ 2025 йил учун тузатишларни ҳисобга олган ҳолда жами даромади 20 миллиард сўмдан ошган солиқ тўловчилар томонидан 2026 йил декабрь ойи учун фойда солиғи бўйича бўнак тўловларини тўлаш (СК 340-м. 2-қ.).\n\nАгар ойлик бўнак тўлови суммаси манфий ёки нолга тенг бўлса, тегишли чоракда бўнак тўловлари тўланмайди (СК 340-м. 7-қ.).\n\nЖорий чорак давомида жами даромади 20 миллиард сўмдан ошган солиқ тўловчилар, шу жумладан янги ташкил этилган солиқ тўловчилар, ушбу чорак тугагандан сўнг ҳар ойлик бўнак тўловларини тўлайдилар (СК 340-м. 8-қ.).\n\n📌 Ушбу тавсия сиз учун фойдали бўлиши мумкин:\n\n➡️ Фойда солиғини тўлаш ва ҳисоботини тақдим этиш қандай амалга оширилади;\n➡️ Фойда солиғи бўйича ортиқча тўловни нима қилиш керак.",
-   "footer": "\n\n#foyda_soligi #hisobot #soliq #buxgalteriya\n\n🔗 <a href=\"https://t.me/uz_buxgalter/4956\">Batafsil — Buxgalter.uz</a>\n✅ Obuna bo'ling 👉 @milliy_hisobchi_uz",
+   "footer": "\n\n#foyda_soligi #hisobot #soliq #buxgalteriya\n\n🔗 <a href=\"https://t.me/uz_buxgalter/4956\">Batafsil — Buxgalter.uz</a>\n✅ Obuna bo'ling 👉 @buxgalter_sherbutayev",
    "pretty": "📊 <b>🔔 Buxgalter.uz eslatadi</b>\n\n⭕️ 23 dekabr – so'nggi kun:\n✔️ 2025 yil uchun tuzatishlarni hisobga olgan holda jami daromadi 20 milliard so'mdan oshgan soliq to'lovchilar tomonidan 2026 yil dekabr oyi uchun foyda solig'i bo'yicha bo'nak to'lovlarini to'lash (SK 340-m. 2-q.).\nAgar oylik bo'nak to'lovi summasi manfiy yoki nolga teng bo'lsa, tegishli chorakda bo'nak to'lovlari to'lanmaydi (SK 340-m. 7-q.).\nJoriy chorak davomida jami daromadi 20 milliard so'mdan oshgan soliq to'lovchilar, shu jumladan yangi tashkil etilgan soliq to'lovchilar, ushbu chorak tugagandan so'ng har oylik bo'nak to'lovlarini to'laydilar (SK 340-m. 8-q.).\n📌 Ushbu tavsiya siz uchun foydali bo'lishi mumkin:\n➡️ Foyda solig'ini to'lash va hisobotini taqdim etish qanday amalga oshiriladi;\n➡️ Foyda solig'i bo'yicha ortiqcha to'lovni nima qilish kerak.",
    "photo": "https://cdn4.telesco.pe/file/YHxJf7CMvvi78gsfvbxb_QCT7YwWhp5mbqlbe3gpw2MBJEwhJbirmfV4mE3IwusUy_hOOoXH7YypZdPSaEiOzwQEVpBJv96eBsIRWBMeUQfuU-ioVJJ4asFK_W1yfxi4-fugZJYklG3hmCYA39R-tCk-jauixRllYB-w3QRvlbZGy9HAPs-gSnWdHzr8oQ1X11JzoSUhrbEbcFC-9FRe8nArypHKe5i-GB87l1K2cIqav0gp2pkmrhuyxO95u37KkCUKk13zJIMoBUK0VE9NnpHhlkYVOIi2qMPSViJ7u_enQirQtQCGvhQjf4BMkLsyDxB5vIB3DvJqQW5LuNGfgQ.jpg",
    "created": 1797932337.5791204
+  },
+  "elon-yangi-nom": {
+   "msg_id": 34,
+   "body": "",
+   "footer": "\n\n#buxgalteriya #yangilik\n✅ Obuna bo'ling 👉 @buxgalter_sherbutayev",
+   "pretty": "📢 <b>Hurmatli hamkasblar!</b>\n\n«Milliy Hisobchi» kanali endi <b>Siroj Sherbutayev | Buxgalter</b> deb nomlanadi.\n\nNomi o'zgardi, mavzu o'sha: soliq, hisobot va buxgalteriya yangiliklari, kadrlar hujjatlari. Tez orada tayyor shablonlar ham bo'ladi.\n\nSavolingiz bo'lsa, izohda yozing 👇",
+   "photo": "AgACAgIAAxkDAAMiaypxLpaw3guOerRvcu3cQBOYfZMAAl4oaxset1hJXZmM8ZNNPMQBAAMCAAN3AAM9BA",
+   "created": 1797943599.016684
   }
  },
  "offset": 861001574,
  "kurs_date": "22.12.2026",
  "reys_done": [
   "2026-12-22|no|None"
- ]
+ ],
+ "elon_done": "yangi-nom"
 }
