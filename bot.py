@@ -58,7 +58,10 @@ FISKAL = [
     "налог", "ндс", "бухгалт", "бюджет", "зарплат", "льгот", "предприним",
     "пенси", "таможен", "штраф", "кредит", "ставк",
 ]
-CHECK_EVERY = 300          # manbalarni necha soniyada bir tekshirish
+CHECK_EVERY = 300
+# To'lov hujjatlarini qabul qilish vaqti ("reys") — tezkor, TASDIQSIZ joylanadi
+REYS_KANALLAR = ["Adham_Mirzaxmadov_buxgalteriya"]
+REYS_EVERY = 60            # soniyada bir tekshirish (ish kunlari 14:00–19:30)          # manbalarni necha soniyada bir tekshirish
 MAX_DRAFTS_PER_RUN = 5     # bir martada ko'pi bilan nechta qoralama
 DRAFT_TTL_DAYS = 3         # shuncha kunda javob bo'lmasa, qoralama o'chadi
 STATE_FILE = Path(__file__).with_name("state.json")
@@ -186,7 +189,9 @@ def fetch_posts(channel):
             m = re.search(r"url\('(.+?)'\)", pw["style"])
             if m:
                 photo = m.group(1)
-        posts.append({"id": post_id, "text": text.strip(), "photo": photo})
+        tm = msg.select_one("time[datetime]")
+        posts.append({"id": post_id, "text": text.strip(), "photo": photo,
+                      "date": tm["datetime"] if tm else ""})
     return sorted(posts, key=lambda p: p["id"])
 
 
@@ -424,6 +429,8 @@ def news_card(title, tags, source):
     from PIL import Image, ImageDraw
     label, c1, c2 = next(((l, a, b) for t, l, a, b in KARTA_TEMA if t in tags),
                          ("YANGILIK", "#22313f", "#4a6278"))
+    if source == "Bank to'lov tizimi":
+        label, c1, c2 = "BANK • TO'LOV VAQTI", "#7a1020", "#c0392b"
     a, b = _hex(c1), _hex(c2)
     W = H = 1080
     img = Image.new("RGB", (W, H))
@@ -454,8 +461,10 @@ def news_card(title, tags, source):
     dr.line([(75, H - 170), (W - 75, H - 170)], fill=(255, 255, 255), width=2)
     sana = datetime.now(TASHKENT)
     dr.text((75, H - 140), TARGET, font=_font(40, True), fill="white")
-    dr.text((75, H - 85), f"Manba: {source}  •  {sana.day}-{OYLAR[sana.month - 1]}",
-            font=_font(28), fill=(235, 240, 250))
+    pastki = (f"Tezkor xabar  •  {sana.day}-{OYLAR[sana.month - 1]}"
+              if source == "Bank to'lov tizimi" else
+              f"Manba: {source}  •  {sana.day}-{OYLAR[sana.month - 1]}")
+    dr.text((75, H - 85), pastki, font=_font(28), fill=(235, 240, 250))
     buf = io.BytesIO()
     img.save(buf, "PNG")
     return buf.getvalue()
@@ -927,6 +936,92 @@ def run_test(state):
             notify(f"ℹ️ {name}: oxirgi postlar orasida mos post topilmadi.")
 
 
+REYS_MAVZU = re.compile(r"to.lov hujjatlari\w* qabul qilish vaqti", re.I)
+
+
+def reys_parse(text):
+    """("yes", "18:30") | ("no", None) | None"""
+    t = to_latin(text).replace("ʻ", "'").replace("‘", "'").replace("’", "'")
+    if not REYS_MAVZU.search(t):
+        return None
+    if re.search(r"uzaytirilmadi|продлени[ея] нет", t, re.I):
+        return ("no", None)
+    m = re.search(r"(\d{1,2})[:.](\d{2})\s*gacha\s+uzaytirildi", t, re.I) or \
+        re.search(r"продлени[ея] до\s*(\d{1,2})[:.](\d{2})", t, re.I)
+    if m:
+        return ("yes", f"{int(m.group(1)):02d}:{m.group(2)}")
+    return None
+
+
+def reys_post(status, vaqt, now):
+    sana = f"{now.day}-{OYLAR[now.month - 1]}"
+    if status == "yes":
+        sarlavha = f"To'lov hujjatlarini qabul qilish vaqti {vaqt} gacha uzaytirildi"
+        matn = (f"🏦 <b>DIQQAT! Bugun to'lov vaqti uzaytirildi</b>\n\n"
+                f"📅 {sana}: yuridik shaxslar va YATTlarning elektron to'lov "
+                f"hujjatlari <b>soat {vaqt} gacha</b> qabul qilinadi.\n\n"
+                f"⏰ To'lovlarni shu vaqtgacha yuborib ulguring!\n\n"
+                f"#bank #tolov_vaqti\n{SUBSCRIBE}")
+    else:
+        sarlavha = "Bugun to'lov hujjatlarini qabul qilish vaqti uzaytirilmadi"
+        matn = (f"🏦 <b>Bugun to'lov vaqti uzaytirilmadi</b>\n\n"
+                f"📅 {sana}: yuridik shaxslar va YATTlarning elektron to'lov "
+                f"hujjatlari odatdagi ish vaqtida qabul qilinadi.\n\n"
+                f"⚠️ To'lovlarni kechiktirmang!\n\n"
+                f"#bank #tolov_vaqti\n{SUBSCRIBE}")
+    return sarlavha, matn
+
+
+def reys_check(state):
+    now = datetime.now(TASHKENT)
+    if now.weekday() >= 6 or not ("14:00" <= now.strftime("%H:%M") <= "19:30"):
+        return
+    today = now.strftime("%Y-%m-%d")
+    if state.get("pause_until", "") > today:
+        return  # bugun kanalga hech narsa chiqmasin
+    done = state.setdefault("reys_done", [])
+    for ch in REYS_KANALLAR:
+        try:
+            posts = fetch_posts(ch)
+        except Exception as e:
+            print(f"[reys {ch}] o'qib bo'lmadi: {e}")
+            continue
+        for p in posts[-6:]:
+            try:
+                d = datetime.fromisoformat(p["date"]).astimezone(TASHKENT)
+            except Exception:
+                continue
+            if d.strftime("%Y-%m-%d") != today:
+                continue
+            r = reys_parse(p["text"])
+            if not r:
+                continue
+            key = f"{today}|{r[0]}|{r[1]}"
+            if key in done:
+                continue
+            done.append(key)
+            del done[:-20]
+            sarlavha, matn = reys_post(r[0], r[1], now)
+            try:
+                png = news_card(sarlavha, "", "Bank to'lov tizimi")
+                res = requests.post(f"{API}/sendPhoto",
+                                    data={"chat_id": TARGET, "caption": matn,
+                                          "parse_mode": "HTML"},
+                                    files={"photo": ("bank.png", png, "image/png")},
+                                    timeout=60).json()
+                if not res.get("ok"):
+                    raise RuntimeError(res.get("description"))
+            except Exception as e:
+                print(f"[reys] rasm chiqmadi: {e}")
+                try:
+                    tg("sendMessage", chat_id=TARGET, text=matn, parse_mode="HTML")
+                except Exception as e2:
+                    notify(f"⚠️ To'lov vaqti xabarini joylab bo'lmadi: {e2}")
+                    continue
+            notify(f"⚡️ Kanalga darhol joylandi: {sarlavha}")
+            print(f"[reys] joylandi: {key}")
+
+
 def git_save(msg="holat yangilandi"):
     """state.json ni GitHub'ga saqlaydi (faqat GitHub Actions ichida)."""
     if not os.environ.get("GITHUB_ACTIONS"):
@@ -967,9 +1062,12 @@ def main():
     # Uzluksiz rejim: tugmalar bir necha soniyada bajariladi,
     # manbalar har CHECK_EVERY soniyada tekshiriladi.
     stop_at = time.time() + minutes * 60
-    next_check, next_save = 0, time.time() + 600
+    next_check, next_save, next_reys = 0, time.time() + 600, 0
     saved = json.dumps(state, sort_keys=True)
     while time.time() < stop_at:
+        if time.time() >= next_reys:
+            reys_check(state)
+            next_reys = time.time() + REYS_EVERY
         if time.time() >= next_check:
             one_round(state)
             next_check = time.time() + CHECK_EVERY
