@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4956,
   "lexuzofficial": 4886,
-  "soliqnews": 22003,
+  "soliqnews": 22004,
   "centralbankuzbekistan": 13857,
   "shmirziyoyev": 38151,
   "portal_gov_uz": 43914,
@@ -33,5 +33,8 @@
  "reys_done": [
   "2026-12-22|no|None"
  ],
- "elon_done": "yangi-nom"
+ "elon_done": "yangi-nom",
+ "seen": [
+  "ozbekistontelekanalidaochiqmuloqotjoriyyil24dekabrsoat1500dasoliqqomitasimutasad"
+ ]
 }
