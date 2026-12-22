@@ -187,6 +187,79 @@ def clean_text(text, channel):
     return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
+KIRILL = {
+    "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "ё": "yo", "ж": "j",
+    "з": "z", "и": "i", "й": "y", "к": "k", "л": "l", "м": "m", "н": "n",
+    "о": "o", "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f",
+    "х": "x", "ц": "s", "ч": "ch", "ш": "sh", "ъ": "'", "ь": "", "э": "e",
+    "ю": "yu", "я": "ya", "ў": "o'", "қ": "q", "ғ": "g'", "ҳ": "h",
+}
+UNLI = set("аеёиоуэюяўАЕЁИОУЭЮЯЎ")
+
+
+def to_latin(text):
+    """O'zbek kirill matnini lotinga o'giradi (rus matniga tegmaydi).
+    Shuningdek ö, ğ, ş, ç kabi harflarni odatiy o', g', sh, ch ga almashtiradi."""
+    for a, b in (("ö", "o'"), ("Ö", "O'"), ("ğ", "g'"), ("Ğ", "G'"),
+                 ("ş", "sh"), ("Ş", "Sh"), ("ç", "ch"), ("Ç", "Ch")):
+        text = text.replace(a, b)
+    if not re.search(r"[ўқғҳЎҚҒҲ]", text):
+        return text  # o'zbek kirilli emas (masalan, rus tili)
+    out = []
+    for i, ch in enumerate(text):
+        low = ch.lower()
+        if low == "е":
+            prev = text[i - 1] if i else " "
+            lat = "ye" if (not prev.isalpha() or prev in UNLI
+                           or prev in "ъьЪЬ") else "e"
+        elif low == "ъ" and text[i + 1:i + 2] in ("е", "Е"):
+            continue  # "субъект" -> "subyekt"
+        elif low in KIRILL:
+            lat = KIRILL[low]
+        else:
+            out.append(ch)
+            continue
+        if ch != low and lat:
+            nxt = text[i + 1] if i + 1 < len(text) else ""
+            lat = lat.upper() if (nxt.isupper() and len(lat) > 1) else \
+                lat[0].upper() + lat[1:]
+        out.append(lat)
+    return "".join(out)
+
+
+TEMA_EMOJI = [("#QQS", "🧾"), ("#asosiy_stavka", "🏦"), ("#valyuta_kursi", "💱"),
+              ("#qonunchilik", "⚖️"), ("#ish_haqi", "💰"), ("#kadrlar", "👥"),
+              ("#hisobot", "📊"), ("#faktura", "📄"), ("#kassa", "🧮"),
+              ("#mulk_soligi", "🏠"), ("#soliq", "💼")]
+BATAFSIL = re.compile(r"(batafsil|подробн|батафсил|batafsil o'qish)", re.I)
+
+
+def beautify(body, tags):
+    """Manba matnini o'z uslubimizda bezaydi."""
+    body = to_latin(body)
+    lines = [ln.strip() for ln in body.split("\n")]
+    lines = [ln for ln in lines if ln and not BATAFSIL.search(ln)
+             and not re.fullmatch(r"[\W_]+", ln)]
+    if not lines:
+        return ""
+    emoji = next((e for t, e in TEMA_EMOJI if t in tags), "📰")
+    title, rest = lines[0], lines[1:]
+    if len(title) > 160 and not rest:  # bitta uzun xatboshi — 1-gapni sarlavha qilamiz
+        m = re.match(r"(.{30,250}?[.!?])\s+(.*)", title, re.S)
+        if m:
+            title, rest = m.group(1), [m.group(2)]
+    title = title.strip(" .:-—")
+    out = [f"{emoji} <b>{html.escape(title, quote=False)}</b>", ""]
+    for ln in rest:
+        ln = html.escape(ln, quote=False)
+        if re.match(r"^[-–—•▪●*]\s*", ln):
+            ln = "▫️ " + re.sub(r"^[-–—•▪●*]\s*", "", ln)
+        elif re.match(r"^\d+[.)]\s", ln):
+            ln = "🔹 " + ln
+        out.append(ln)
+    return "\n".join(out).strip()
+
+
 def make_tags(text):
     low = text.lower()
     tags = [tag for pattern, tag in TAG_RULES if re.search(pattern, low)]
@@ -196,14 +269,24 @@ def make_tags(text):
 def make_footer(text, channel, post_id, source_name):
     link = f"https://t.me/{channel}/{post_id}"
     return (f"\n\n{make_tags(text)}\n\n"
-            f"📌 Manba: <a href=\"{link}\">{html.escape(source_name)}</a>\n"
+            f"🔗 <a href=\"{link}\">Batafsil — {html.escape(source_name)}</a>\n"
             f"{SUBSCRIBE}")
 
 
-def compose(body_plain, footer, has_photo):
+def compose(body_plain, footer, has_photo, pretty=None):
+    """pretty — beautify() natijasi (HTML). Bo'lmasa oddiy matn ishlatiladi."""
     limit = 1024 if has_photo else 4096
-    body = html.escape(body_plain, quote=False)
     room = limit - len(footer) - 5
+    if pretty:
+        if len(pretty) <= room:
+            return pretty + footer
+        # uzun bo'lsa — HTML buzilmasligi uchun sarlavha + qisqa matn
+        head, _, tail = pretty.partition("\n\n")
+        tail = re.sub(r"<[^>]+>", "", tail)
+        cut = room - len(head) - 6
+        tail = tail[:max(cut, 0)].rsplit(" ", 1)[0] + " …" if cut > 20 else ""
+        return f"{head}\n\n{tail}".strip() + footer
+    body = html.escape(body_plain, quote=False)
     if len(body) > room:
         body = body[:room].rsplit(" ", 1)[0] + " …"
     return body + footer
@@ -240,7 +323,8 @@ def remove_buttons(draft):
 def publish(key, draft, custom_body=None):
     body = custom_body if custom_body is not None else draft["body"]
     photo = draft["photo"]
-    text = compose(body, draft["footer"], bool(photo))
+    pretty = None if custom_body is not None else draft.get("pretty")
+    text = compose(body, draft["footer"], bool(photo), pretty)
     send(TARGET, text, photo)
     print(f"[{key}] kanalga joylandi")
 
@@ -331,8 +415,9 @@ def make_drafts(state):
             key = f"{channel}-{p['id']}"
             if key in state["drafts"]:
                 continue
-            footer = make_footer(body, channel, p["id"], name)
-            preview = compose(body, footer, bool(p["photo"]))
+            footer = make_footer(to_latin(body), channel, p["id"], name)
+            pretty = beautify(body, footer)
+            preview = compose(body, footer, bool(p["photo"]), pretty)
             buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
                         {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
             try:
@@ -342,7 +427,7 @@ def make_drafts(state):
                 continue
             state["drafts"][key] = {
                 "msg_id": sent["message_id"], "body": body, "footer": footer,
-                "photo": p["photo"], "created": time.time(),
+                "pretty": pretty, "photo": p["photo"], "created": time.time(),
             }
             made += 1
             print(f"[{key}] qoralama sizga yuborildi")
@@ -371,6 +456,46 @@ MASLAHATLAR = [
     "Hisob siyosatini yil boshida yangilang va korxona rahbariga tasdiqlating.",
     "Hisob-fakturadagi IKPU kodi to'g'riligini tekshiring — noto'g'ri kod QQS hisobiga olishda muammo tug'diradi.",
 ]
+# (vaziyat, debet, kredit) — BHMS 21 hisobvaraqlar rejasi bo'yicha
+PROVODKALAR = [
+    ("Xaridordan bank hisobraqamiga pul tushdi",
+     "5110 Hisob-kitob schyoti", "4010 Xaridorlardan olinadigan schyotlar"),
+    ("Mol yetkazib beruvchiga bank orqali to'lov qilindi",
+     "6010 Mol yetkazib beruvchilarga schyotlar", "5110 Hisob-kitob schyoti"),
+    ("Yetkazib beruvchidan tovar kirim qilindi (QQSsiz summa)",
+     "2910 Ombordagi tovarlar", "6010 Mol yetkazib beruvchilarga schyotlar"),
+    ("Kirim qilingan tovar bo'yicha QQS hisobga olindi",
+     "4410 Byudjetga bo'nak to'lovlari (QQS)", "6010 Mol yetkazib beruvchilarga schyotlar"),
+    ("Tovar sotildi — daromad aks ettirildi (QQSsiz)",
+     "4010 Xaridorlardan olinadigan schyotlar", "9020 Tovarlarni sotishdan daromad"),
+    ("Sotilgan tovar bo'yicha QQS hisoblandi",
+     "4010 Xaridorlardan olinadigan schyotlar", "6410 Byudjetga to'lovlar bo'yicha qarz"),
+    ("Sotilgan tovarlar tannarxi hisobdan chiqarildi",
+     "9120 Sotilgan tovarlar tannarxi", "2910 Ombordagi tovarlar"),
+    ("Ma'muriy xodimlarga ish haqi hisoblandi",
+     "9420 Ma'muriy xarajatlar", "6710 Mehnat haqi bo'yicha hisob-kitoblar"),
+    ("Ish haqidan JShDS ushlab qolindi",
+     "6710 Mehnat haqi bo'yicha hisob-kitoblar", "6410 Byudjetga to'lovlar bo'yicha qarz"),
+    ("Ish haqi xodimlarning kartasiga o'tkazildi",
+     "6710 Mehnat haqi bo'yicha hisob-kitoblar", "5110 Hisob-kitob schyoti"),
+    ("Ish haqidan ijtimoiy soliq hisoblandi (ma'muriy xodimlar)",
+     "9420 Ma'muriy xarajatlar", "6520 Davlat maqsadli fondlariga to'lovlar"),
+    ("Bankdan kassaga naqd pul olindi",
+     "5010 Milliy valyutadagi kassa", "5110 Hisob-kitob schyoti"),
+    ("Hisobdor shaxsga kassadan pul berildi",
+     "4220 Xizmat safarlari bo'yicha bo'naklar", "5010 Milliy valyutadagi kassa"),
+    ("Xaridordan oldindan to'lov (bo'nak) olindi",
+     "5110 Hisob-kitob schyoti", "6310 Xaridorlardan olingan bo'naklar"),
+    ("Yetkazib beruvchiga bo'nak to'landi",
+     "4310 Mol yetkazib beruvchilarga berilgan bo'naklar", "5110 Hisob-kitob schyoti"),
+    ("Byudjetga soliq to'landi",
+     "6410 Byudjetga to'lovlar bo'yicha qarz", "5110 Hisob-kitob schyoti"),
+    ("Ma'muriy maqsaddagi asosiy vositaga amortizatsiya hisoblandi",
+     "9420 Ma'muriy xarajatlar", "0200 Asosiy vositalar eskirishi (02xx)"),
+    ("Sotib olingan asosiy vosita o'rnatishga qabul qilindi",
+     "0820 Asosiy vositalarni xarid qilish", "6010 Mol yetkazib beruvchilarga schyotlar"),
+]
+
 NIYATLAR = [
     "Bugun bitta eski muammoni yoping — ertaga yengil bo'ladi. 💪",
     "Aniq hisob — tinch uyqu. Kuningiz xatosiz o'tsin! ✅",
@@ -382,35 +507,123 @@ NIYATLAR = [
 ]
 
 
-def morning_text(now):
+def _kun(now):
     day = now.timetuple().tm_yday
-    hikmat = HIKMATLAR[day % len(HIKMATLAR)]
-    maslahat = MASLAHATLAR[day % len(MASLAHATLAR)]
-    niyat = NIYATLAR[day % len(NIYATLAR)]
     sana = f"{now.day}-{OYLAR[now.month - 1]}, {HAFTA[now.weekday()]}"
     next_month = (now.replace(day=28) + timedelta(days=4)).replace(day=1)
     oy_qoldi = (next_month.date() - now.date()).days - 1
     yil_qoldi = (now.replace(month=12, day=31).date() - now.date()).days
     if now.month == 12:
-        qoldi = f"⏳ Yil yakuniga <b>{yil_qoldi}</b> kun qoldi — yillik hisobotlarga tayyorlaning!"
+        qoldi = f"Yil yakuniga {yil_qoldi} kun qoldi"
     else:
-        qoldi = f"⏳ Oy tugashiga <b>{oy_qoldi}</b> kun qoldi."
-    if now.weekday() == 0:
-        salom = "Yangi hafta muborak"
-    elif now.weekday() == 4:
-        salom = "Juma muborak"
-    else:
-        salom = "Xayrli tong"
-    return (f"<blockquote><i>«{html.escape(hikmat, quote=False)}»</i>\n"
-            f"— xalq hikmati 📜</blockquote>\n"
+        qoldi = f"Oy tugashiga {oy_qoldi} kun qoldi"
+    salom = ("Yangi hafta muborak" if now.weekday() == 0 else
+             "Juma muborak" if now.weekday() == 4 else "Xayrli tong")
+    return dict(
+        sana=sana, qoldi=qoldi, salom=salom,
+        hikmat=HIKMATLAR[day % len(HIKMATLAR)],
+        maslahat=MASLAHATLAR[day % len(MASLAHATLAR)],
+        niyat=NIYATLAR[day % len(NIYATLAR)],
+        prov=PROVODKALAR[day % len(PROVODKALAR)])
+
+
+def morning_text(now):
+    k = _kun(now)
+    e = lambda t: html.escape(t, quote=False)
+    vaz, dt, kt = k["prov"]
+    yil = " — yillik hisobotlarga tayyorlaning!" if now.month == 12 else "."
+    return (f"<blockquote><i>«{e(k['hikmat'])}»</i>\n— xalq hikmati 📜</blockquote>\n"
             f"🌅 <b>Assalomu alaykum, hurmatli hisobchilar!</b>\n"
-            f"☀️ {salom}! Bugungi kun barchamizga barakali kelsin.\n\n"
-            f"📅 <b>{sana}</b>\n"
-            f"{qoldi}\n\n"
-            f"<blockquote>💡 <b>Kun maslahati:</b>\n"
-            f"{html.escape(maslahat, quote=False)}</blockquote>\n"
-            f"🎯 {niyat}\n\n"
-            f"#xayrli_tong #hikmat #maslahat\n{SUBSCRIBE}")
+            f"☀️ {k['salom']}! Bugungi kun barchamizga barakali kelsin.\n\n"
+            f"📅 <b>{k['sana']}</b>\n⏳ {k['qoldi']}{yil}\n\n"
+            f"📒 <b>Kun provodkasi:</b> {e(vaz)}\n"
+            f"<code>Dt {e(dt)}\nKt {e(kt)}</code>\n\n"
+            f"<blockquote>💡 <b>Kun maslahati:</b>\n{e(k['maslahat'])}</blockquote>\n"
+            f"🎯 {k['niyat']}\n\n"
+            f"#xayrli_tong #provodka #maslahat\n{SUBSCRIBE}")
+
+
+def _wrap(dr, text, font, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if dr.textlength(t, font=font) <= width:
+            cur = t
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def morning_image(now):
+    """Ertalabki post uchun rasm: sana, hikmat va kun provodkasi."""
+    import io
+    from PIL import Image, ImageDraw
+    k = _kun(now)
+    W, H = 1080, 1080
+    img = Image.new("RGB", (W, H))
+    dr = ImageDraw.Draw(img)
+    for y in range(H):  # tong osmoni: to'q ko'kdan to'q sariqqa
+        t = y / H
+        c = (int(18 + 200 * t ** 1.6), int(42 + 95 * t ** 1.3),
+             int(94 + 20 * t))
+        dr.line([(0, y), (W, y)], fill=c)
+    dr.ellipse([W - 330, H - 330, W + 130, H + 130], fill="#ffcf6b")
+    dr.text((70, 70), "XAYRLI TONG!", font=_font(76, True), fill="white")
+    dr.text((72, 165), k["sana"].upper(), font=_font(34, True), fill="#ffd98a")
+    dr.text((72, 212), k["qoldi"], font=_font(30), fill="#dfe8ff")
+    # hikmat
+    y = 300
+    dr.rounded_rectangle([60, y, W - 60, y + 210], 26, fill=(255, 255, 255))
+    dr.text((95, y + 22), "KUN HIKMATI", font=_font(26, True), fill="#c07a00")
+    yy = y + 62
+    for ln in _wrap(dr, f"«{k['hikmat']}»", _font(40, True), W - 190)[:3]:
+        dr.text((95, yy), ln, font=_font(40, True), fill="#12305e")
+        yy += 50
+    # provodka
+    vaz, dt, kt = k["prov"]
+    y = 545
+    dr.rounded_rectangle([60, y, W - 60, y + 330], 26, fill=(255, 255, 255))
+    dr.text((95, y + 22), "KUN PROVODKASI", font=_font(26, True), fill="#c07a00")
+    yy = y + 62
+    for ln in _wrap(dr, vaz, _font(32, True), W - 190)[:2]:
+        dr.text((95, yy), ln, font=_font(32, True), fill="#222222")
+        yy += 42
+    yy += 14
+    for lab, acc, col in (("Dt", dt, "#1a7f45"), ("Kt", kt, "#b8322a")):
+        dr.rounded_rectangle([95, yy, 165, yy + 56], 12, fill=col)
+        dr.text((130, yy + 28), lab, font=_font(30, True), fill="white",
+                anchor="mm")
+        for j, ln in enumerate(_wrap(dr, acc, _font(30), W - 300)[:2]):
+            dr.text((185, yy + 10 + j * 36), ln, font=_font(30), fill="#12305e")
+        yy += 90
+    dr.text((70, H - 110), TARGET, font=_font(40, True), fill="white")
+    dr.text((72, H - 60), "Har kuni: hikmat, provodka, maslahat", font=_font(26),
+            fill="#fff3dc")
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def send_morning(chat_id, now):
+    text = morning_text(now)
+    try:
+        png = morning_image(now)
+        caption = text if len(text) <= 1024 else None
+        r = requests.post(f"{API}/sendPhoto",
+                          data={"chat_id": chat_id, "parse_mode": "HTML",
+                                **({"caption": caption} if caption else {})},
+                          files={"photo": ("tong.png", png, "image/png")},
+                          timeout=60).json()
+        if not r.get("ok"):
+            raise RuntimeError(r.get("description"))
+        if caption:
+            return
+    except Exception as e:
+        print(f"tong rasmi chiqmadi: {e}")
+    tg("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML")
 
 
 def morning_post(state):
@@ -421,9 +634,8 @@ def morning_post(state):
         return
     if now.strftime("%H:%M") < MORNING_TIME or now.hour >= 11:
         return  # 11:00 dan keyin kechikkan salomni yubormaymiz
-    text = morning_text(now)
     try:
-        tg("sendMessage", chat_id=TARGET, text=text, parse_mode="HTML")
+        send_morning(TARGET, now)
         state["morning_date"] = today
         print("ertalabki salom joylandi")
     except Exception as e:
@@ -570,8 +782,7 @@ def run_test(state):
            "Salom va kurs posti har kuni kanalga o'zi chiqadi; "
            "yangiliklar esa tugma bosganingizdan keyin chiqadi.")
     try:
-        tg("sendMessage", chat_id=ADMIN_CHAT_ID, parse_mode="HTML",
-           text=morning_text(datetime.now(TASHKENT)))
+        send_morning(ADMIN_CHAT_ID, datetime.now(TASHKENT))
     except Exception as e:
         notify(f"⚠️ Salom namunasi chiqmadi: {e}")
     try:
@@ -595,15 +806,16 @@ def run_test(state):
             key = f"{channel}-{p['id']}"
             if key in state["drafts"]:
                 break
-            footer = make_footer(body, channel, p["id"], name)
-            preview = compose(body, footer, bool(p["photo"]))
+            footer = make_footer(to_latin(body), channel, p["id"], name)
+            pretty = beautify(body, footer)
+            preview = compose(body, footer, bool(p["photo"]), pretty)
             buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
                         {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
             try:
                 sent = send(ADMIN_CHAT_ID, preview, p["photo"], buttons)
                 state["drafts"][key] = {
                     "msg_id": sent["message_id"], "body": body,
-                    "footer": footer, "photo": p["photo"],
+                    "footer": footer, "pretty": pretty, "photo": p["photo"],
                     "created": time.time(),
                 }
             except Exception as e:
