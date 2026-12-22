@@ -42,10 +42,22 @@ SOURCES = {
         "soliq", "buxgalter", "hisobot", "qqs", "ish haqi", "mehnat",
         "tadbirkor", "korxona", "bank", "kassa", "byudjet", "hisob",
     ]),
+    # Prezident va Hukumat — faqat buxgalteriya/soliq/moliyaga oid postlar
+    "shmirziyoyev": ("Prezident matbuot xizmati", "FISKAL"),
+    "portal_gov_uz": ("Hukumat portali (gov.uz)", "FISKAL"),
     # Yana qo'shish mumkin, masalan:
     # "buh_uz": ("Buxgalter.uz (rus)", None),
 }
 
+# Prezident va hukumat kanallari uchun qattiq filtr: shu so'zlardan biri bo'lsa olinadi
+FISKAL = [
+    "soliq", "qqs", "qo'shilgan qiymat", "buxgalter", "hisobot", "byudjet",
+    "ish haqi", "eng kam", "pensiya", "bojxona", "imtiyoz", "jarima",
+    "aylanma", "daromad", "moliya", "kredit", "stavka", "tadbirkor",
+    "yatt", "korxona", "to'lov", "ijtimoiy soliq", "mol-mulk",
+    "налог", "ндс", "бухгалт", "бюджет", "зарплат", "льгот", "предприним",
+    "пенси", "таможен", "штраф", "кредит", "ставк",
+]
 CHECK_EVERY = 300          # manbalarni necha soniyada bir tekshirish
 MAX_DRAFTS_PER_RUN = 5     # bir martada ko'pi bilan nechta qoralama
 DRAFT_TTL_DAYS = 3         # shuncha kunda javob bo'lmasa, qoralama o'chadi
@@ -514,7 +526,9 @@ def make_drafts(state):
             body = clean_text(p["text"], channel)
             if not body:
                 continue
-            if keywords and not any(k in body.lower() for k in keywords):
+            kw = FISKAL if keywords == "FISKAL" else keywords
+            low = to_latin(body).lower().replace("ʻ", "'").replace("‘", "'")
+            if kw and not any(k in low for k in kw):
                 continue
             key = f"{channel}-{p['id']}"
             if key in state["drafts"]:
@@ -896,7 +910,9 @@ def run_test(state):
             body = clean_text(p["text"], channel)
             if not body:
                 continue
-            if keywords and not any(k in body.lower() for k in keywords):
+            kw = FISKAL if keywords == "FISKAL" else keywords
+            low = to_latin(body).lower().replace("ʻ", "'").replace("‘", "'")
+            if kw and not any(k in low for k in kw):
                 continue
             key = f"{channel}-{p['id']}"
             if key in state["drafts"]:
