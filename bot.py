@@ -45,9 +45,30 @@ SOURCES = {
     # Prezident va Hukumat — faqat buxgalteriya/soliq/moliyaga oid postlar
     "shmirziyoyev": ("Prezident matbuot xizmati", "FISKAL"),
     "portal_gov_uz": ("Hukumat portali (gov.uz)", "FISKAL"),
-    # Yana qo'shish mumkin, masalan:
-    # "buh_uz": ("Buxgalter.uz (rus)", None),
+    # Boshqa buxgalteriya kanallari — faqat RASMIY yangiliklar olinadi
+    "murod_muhamedjanov": ("Murod Muhamedjanov | UTAX", "RASMIY"),
+    "Adham_Mirzaxmadov_buxgalteriya": ("Adham Mirzaxmadov", "RASMIY"),
+    "Akbarbek_Mustaqimov": ("Akbarbek Mustaqimov", "RASMIY"),
 }
+
+# Yangiliklar tasdiqsiz, DARHOL kanalga chiqadi (sizga nusxa + "O'chirish" tugmasi)
+AUTO_PUBLISH = True
+# Manba rasmi o'rniga har doim o'zimizning mavzuli kartamiz qo'yiladi
+OWN_IMAGES = True
+
+# Boshqa kanallardan faqat rasmiy hujjat/idoraga oid postlar olinadi
+RASMIY_RE = re.compile(
+    r"\b(pf|pq|vmq|o.rq|ўрқ|пф|пқ|пп|уп)[-–\s]?\d+|qaror|farmon|qonun|"
+    r"soliq qo.mita|markaziy bank|vazirlar mahkamasi|moliya vazirligi|"
+    r"lex\.uz|nizom|buyru|kuchga kir|o.zgartirish kiritil|"
+    r"постановлен|указ|закон|налогов\w* комитет|центральн\w* банк|"
+    r"кабинет\w* министр|министерств\w* финанс|вступ\w* в силу", re.I)
+# Reklama / kurs sotuvi — olinmaydi
+REKLAMA_RE = re.compile(
+    r"reklama|aksiya|chegirma|kursga yozil|kursimiz|ro.yxatdan o.ting|"
+    r"joylar soni|narxi:|so.m dan|1xbet|\bbet\b|konsultatsiya uchun|"
+    r"murojaat uchun|xizmatlarimiz|реклам|скидк|акци|запис\w* на курс|"
+    r"вебинар|marafon|vebinar|giveaway|konkurs", re.I)
 
 # Prezident va hukumat kanallari uchun qattiq filtr: shu so'zlardan biri bo'lsa olinadi
 FISKAL = [
@@ -359,6 +380,20 @@ def process_answers(state, poll=0):
             if cq["from"]["id"] != ADMIN_CHAT_ID:
                 continue
             action, _, key = cq.get("data", "").partition(":")
+            if action == "del":
+                try:
+                    tg("deleteMessage", chat_id=TARGET, message_id=int(key))
+                    note = "🗑 Kanaldan o'chirildi"
+                    tg("editMessageReplyMarkup", chat_id=ADMIN_CHAT_ID,
+                       message_id=cq["message"]["message_id"],
+                       reply_markup={"inline_keyboard": []})
+                except Exception as e:
+                    note = f"O'chirib bo'lmadi: {str(e)[:150]}"
+                try:
+                    tg("answerCallbackQuery", callback_query_id=cq["id"], text=note)
+                except Exception:
+                    pass
+                continue
             draft = drafts.get(key)
             if not draft:
                 tg("answerCallbackQuery", callback_query_id=cq["id"],
@@ -423,8 +458,107 @@ def _hex(c):
     return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
 
 
-def news_card(title, tags, source):
-    """Rasmi yo'q yangilik uchun 1080x1080 karta (PNG baytlari)."""
+# Mavzuga qarab rasm (ikonka): (naqsh, ikonka)
+IKON_RULES = [
+    (r"muddat|gacha topshir|kechiktir|uzaytiril|vaqt|soat|срок|продлен", "soat"),
+    (r"ta.lim|o.quv|yosh|talaba|o.qituvchi|maktab|universitet|kurs\b|обучен|молод", "kitob"),
+    (r"ish haqi|xodim|mehnat|kadr|pensiya|ijtimoiy|зарплат|работник|пенси", "odamlar"),
+    (r"valyuta|kurs|dollar|bank|kredit|stavka|валют|банк|кредит|ставк", "bank"),
+    (r"hisobot|statistika|balans|отчет|отчёт|статист", "grafik"),
+    (r"kassa|kkm|naqd|chek|касс", "kalkulyator"),
+    (r"qonun|qaror|farmon|sud|jarima|huquq|закон|постанов|указ|штраф", "tarozi"),
+    (r"soliq|qqs|faktura|didox|bojxona|налог|ндс|фактур", "hujjat"),
+]
+
+
+def ikon_tanla(text):
+    low = (text or "").lower()
+    return next((ik for pat, ik in IKON_RULES if re.search(pat, low)), "gazeta")
+
+
+def draw_icon(img, kind, cx, cy, s):
+    """Oq rangdagi oddiy mavzuli ikonka (Pillow bilan chiziladi)."""
+    from PIL import Image, ImageDraw
+    big = Image.new("RGBA", (s * 4, s * 4), (0, 0, 0, 0))  # silliq chiziq uchun 4x
+    d = ImageDraw.Draw(big)
+    S = s * 4
+    W = (255, 255, 255, 255)
+    lw = max(6, S // 28)
+    # orqa doira
+    d.ellipse([0, 0, S - 1, S - 1], fill=(255, 255, 255, 40))
+    c = S // 2
+    u = S / 10
+    if kind == "soat":
+        d.ellipse([c - 3.3 * u, c - 3.3 * u, c + 3.3 * u, c + 3.3 * u], outline=W, width=lw)
+        for i in range(12):
+            import math
+            a = math.pi * 2 * i / 12
+            r1, r2 = 2.7 * u, 3.0 * u
+            d.line([(c + r1 * math.sin(a), c - r1 * math.cos(a)),
+                    (c + r2 * math.sin(a), c - r2 * math.cos(a))], fill=W, width=lw // 2)
+        d.line([(c, c), (c, c - 2.2 * u)], fill=W, width=lw)
+        d.line([(c, c), (c + 1.6 * u, c + 0.9 * u)], fill=W, width=lw)
+        d.ellipse([c - 0.3 * u, c - 0.3 * u, c + 0.3 * u, c + 0.3 * u], fill=W)
+    elif kind == "kitob":
+        d.polygon([(c, c - 1.6 * u), (c - 3.4 * u, c - 2.4 * u), (c - 3.4 * u, c + 2.2 * u),
+                   (c, c + 3.0 * u)], outline=W, width=lw)
+        d.polygon([(c, c - 1.6 * u), (c + 3.4 * u, c - 2.4 * u), (c + 3.4 * u, c + 2.2 * u),
+                   (c, c + 3.0 * u)], outline=W, width=lw)
+        for k in (-0.6, 0.4, 1.4):
+            d.line([(c - 2.7 * u, c + (k - 0.6) * u), (c - 0.7 * u, c + (k - 0.1) * u)], fill=W, width=lw // 2)
+            d.line([(c + 0.7 * u, c + (k - 0.1) * u), (c + 2.7 * u, c + (k - 0.6) * u)], fill=W, width=lw // 2)
+    elif kind == "odamlar":
+        for dx, sc in ((-1.9, 0.8), (1.9, 0.8), (0, 1.0)):
+            x = c + dx * u
+            d.ellipse([x - 1.0 * sc * u, c - 2.8 * sc * u, x + 1.0 * sc * u, c - 0.8 * sc * u], fill=W)
+            d.pieslice([x - 1.8 * sc * u, c - 0.2 * sc * u, x + 1.8 * sc * u, c + 3.4 * sc * u], 180, 360, fill=W)
+    elif kind == "bank":
+        d.polygon([(c, c - 3.4 * u), (c - 3.6 * u, c - 1.6 * u), (c + 3.6 * u, c - 1.6 * u)], fill=W)
+        for dx in (-2.6, -0.9, 0.9, 2.6):
+            d.rectangle([c + dx * u - 0.45 * u, c - 1.2 * u, c + dx * u + 0.45 * u, c + 2.0 * u], fill=W)
+        d.rectangle([c - 3.6 * u, c + 2.3 * u, c + 3.6 * u, c + 3.0 * u], fill=W)
+    elif kind == "grafik":
+        for i, h in enumerate((1.8, 3.2, 2.4, 4.6)):
+            x = c - 3.2 * u + i * 1.75 * u
+            d.rectangle([x, c + 2.8 * u - h * u, x + 1.2 * u, c + 2.8 * u], fill=W)
+        d.line([(c - 3.6 * u, c + 3.1 * u), (c + 3.6 * u, c + 3.1 * u)], fill=W, width=lw)
+    elif kind == "kalkulyator":
+        d.rounded_rectangle([c - 2.4 * u, c - 3.4 * u, c + 2.4 * u, c + 3.4 * u], radius=int(u * 0.6), outline=W, width=lw)
+        d.rectangle([c - 1.6 * u, c - 2.6 * u, c + 1.6 * u, c - 1.2 * u], fill=W)
+        for r in range(3):
+            for k in range(3):
+                x, y = c - 1.5 * u + k * 1.5 * u, c + r * 1.4 * u
+                d.ellipse([x - 0.45 * u, y - 0.45 * u, x + 0.45 * u, y + 0.45 * u], fill=W)
+    elif kind == "tarozi":
+        d.line([(c, c - 3.2 * u), (c, c + 2.6 * u)], fill=W, width=lw)
+        d.line([(c - 3.0 * u, c - 2.2 * u), (c + 3.0 * u, c - 2.2 * u)], fill=W, width=lw)
+        d.rectangle([c - 1.6 * u, c + 2.5 * u, c + 1.6 * u, c + 3.1 * u], fill=W)
+        for sx in (-3.0, 3.0):
+            x = c + sx * u
+            d.line([(x, c - 2.2 * u), (x - 1.2 * u, c + 0.6 * u)], fill=W, width=lw // 2)
+            d.line([(x, c - 2.2 * u), (x + 1.2 * u, c + 0.6 * u)], fill=W, width=lw // 2)
+            d.chord([x - 1.4 * u, c - 0.6 * u, x + 1.4 * u, c + 1.8 * u], 0, 180, fill=W)
+    elif kind == "hujjat":
+        d.polygon([(c - 2.4 * u, c - 3.4 * u), (c + 1.2 * u, c - 3.4 * u), (c + 2.4 * u, c - 2.2 * u),
+                   (c + 2.4 * u, c + 3.4 * u), (c - 2.4 * u, c + 3.4 * u)], outline=W, width=lw)
+        for k in range(3):
+            d.line([(c - 1.5 * u, c - 1.8 * u + k * 1.0 * u), (c + 1.5 * u, c - 1.8 * u + k * 1.0 * u)], fill=W, width=lw // 2)
+        f = _font(int(2.4 * u), True)
+        d.text((c, c + 1.9 * u), "%", font=f, fill=W, anchor="mm")
+    else:  # gazeta
+        d.rounded_rectangle([c - 3.2 * u, c - 2.6 * u, c + 3.2 * u, c + 2.8 * u], radius=int(u * 0.4), outline=W, width=lw)
+        d.rectangle([c - 2.4 * u, c - 1.8 * u, c - 0.2 * u, c + 0.2 * u], fill=W)
+        for k in range(4):
+            y = c - 1.6 * u + k * 1.1 * u
+            d.line([(c + 0.4 * u, y), (c + 2.4 * u, y)], fill=W, width=lw // 2)
+        d.line([(c - 2.4 * u, c + 1.3 * u), (c + 2.4 * u, c + 1.3 * u)], fill=W, width=lw // 2)
+        d.line([(c - 2.4 * u, c + 2.1 * u), (c + 2.4 * u, c + 2.1 * u)], fill=W, width=lw // 2)
+    small = big.resize((s, s), Image.LANCZOS)
+    img.paste(small, (cx - s // 2, cy - s // 2), small)
+
+
+def news_card(title, tags, source, matn=""):
+    """Yangilik uchun 1080x1080 mavzuli karta (PNG baytlari)."""
     import io
     from PIL import Image, ImageDraw
     label, c1, c2 = next(((l, a, b) for t, l, a, b in KARTA_TEMA if t in tags),
@@ -443,6 +577,8 @@ def news_card(title, tags, source):
         ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         ImageDraw.Draw(ov).ellipse([W - r, -r // 2, W + r // 2, r], fill=(255, 255, 255, al))
         img.paste(ov, (0, 0), ov)
+    draw_icon(img, "soat" if source == "Bank to'lov tizimi"
+              else ikon_tanla(title + " " + matn), W - 200, 200, 240)
     dr = ImageDraw.Draw(img)
     f = _font(30, True)
     tw = dr.textlength(label, font=f)
@@ -451,10 +587,10 @@ def news_card(title, tags, source):
     # sarlavha — sig'adigan eng katta shrift
     for size in (64, 58, 52, 46, 40, 36):
         lines = _wrap(dr, title, _font(size, True), W - 150)
-        if len(lines) * size * 1.25 <= 620:
+        if len(lines) * size * 1.25 <= 520:
             break
-    lines = lines[:12]
-    y = 200 + (640 - len(lines) * size * 1.25) / 2
+    lines = lines[:10]
+    y = 340 + (540 - len(lines) * size * 1.25) / 2
     for ln in lines:
         dr.text((75, y), ln, font=_font(size, True), fill="white")
         y += size * 1.25
@@ -483,11 +619,11 @@ def send_draft(state, key, channel, name, p, body):
     preview = compose(body, footer, True, pretty)
     buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
                 {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
-    photo = p["photo"]
+    photo = None if OWN_IMAGES else p["photo"]
     sent = None
     if not photo:
         try:
-            png = news_card(card_title(pretty, body), footer, name)
+            png = news_card(card_title(pretty, body), footer, name, matn=to_latin(body))
             r = requests.post(
                 f"{API}/sendPhoto",
                 data={"chat_id": ADMIN_CHAT_ID, "caption": preview,
@@ -508,6 +644,46 @@ def send_draft(state, key, channel, name, p, body):
         "msg_id": sent["message_id"], "body": body, "footer": footer,
         "pretty": pretty, "photo": photo, "created": time.time(),
     }
+    return sent
+
+
+def barmoq_izi(low):
+    """Bir xil yangilikni turli kanallardan ikki marta qo'ymaslik uchun."""
+    t = re.sub(r"[^a-z0-9а-я]+", "", low)
+    return t[:80]
+
+
+def auto_publish(state, key, channel, name, p, body):
+    """Yangilikni darhol kanalga o'zimizning kartamiz bilan joylaydi."""
+    footer = make_footer(to_latin(body), channel, p["id"], name)
+    pretty = beautify(body, footer)
+    caption = compose(body, footer, True, pretty)
+    photo = None if OWN_IMAGES else p["photo"]
+    sent = None
+    try:
+        png = news_card(card_title(pretty, body), footer, name, matn=to_latin(body))
+        r = requests.post(
+            f"{API}/sendPhoto",
+            data={"chat_id": TARGET, "caption": caption, "parse_mode": "HTML"},
+            files={"photo": ("yangilik.png", png, "image/png")}, timeout=60).json()
+        if not r.get("ok"):
+            raise RuntimeError(r.get("description"))
+        sent = r["result"]
+    except Exception as e:
+        print(f"[{key}] karta chiqmadi: {e}")
+    if sent is None:
+        sent = send(TARGET, compose(body, footer, bool(photo), pretty), photo)
+    # sizga xabar: qaysi post chiqdi + o'chirish tugmasi
+    try:
+        tg("sendMessage", chat_id=ADMIN_CHAT_ID, disable_web_page_preview=True,
+           parse_mode="HTML",
+           text=f"📢 Kanalga joylandi ({html.escape(name)}):\n"
+                f"<i>{html.escape(card_title(pretty, body))}</i>",
+           reply_markup={"inline_keyboard": [[{
+               "text": "🗑 Kanaldan o'chirish",
+               "callback_data": f"del:{sent['message_id']}"}]]})
+    except Exception as e:
+        print(f"[{key}] admin xabari: {e}")
     return sent
 
 
@@ -535,20 +711,37 @@ def make_drafts(state):
             body = clean_text(p["text"], channel)
             if not body:
                 continue
-            kw = FISKAL if keywords == "FISKAL" else keywords
             low = to_latin(body).lower().replace("ʻ", "'").replace("‘", "'")
-            if kw and not any(k in low for k in kw):
-                continue
+            if keywords == "RASMIY":
+                if (not RASMIY_RE.search(low) or REKLAMA_RE.search(low)
+                        or reys_parse(body) or not any(k in low for k in FISKAL + [
+                            "buxgalter", "hisob", "faktura", "didox", "kassa",
+                            "mehnat", "xodim", "bank"])):
+                    continue
+            else:
+                kw = FISKAL if keywords == "FISKAL" else keywords
+                if kw and not any(k in low for k in kw):
+                    continue
             key = f"{channel}-{p['id']}"
             if key in state["drafts"]:
                 continue
-            try:
-                send_draft(state, key, channel, name, p, body)
-            except Exception as e:
-                print(f"[{key}] qoralama yuborilmadi: {e}")
+            fp = barmoq_izi(low)
+            seen = state.setdefault("seen", [])
+            if fp in seen:
+                print(f"[{key}] takror — boshqa kanalda chiqqan")
                 continue
+            try:
+                if AUTO_PUBLISH:
+                    auto_publish(state, key, channel, name, p, body)
+                else:
+                    send_draft(state, key, channel, name, p, body)
+            except Exception as e:
+                print(f"[{key}] yuborilmadi: {e}")
+                continue
+            seen.append(fp)
+            del seen[:-300]
             made += 1
-            print(f"[{key}] qoralama sizga yuborildi")
+            print(f"[{key}] {'kanalga joylandi' if AUTO_PUBLISH else 'qoralama sizga yuborildi'}")
             time.sleep(2)
     return made
 
