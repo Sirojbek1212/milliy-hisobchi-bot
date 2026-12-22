@@ -17,6 +17,7 @@ import html
 import json
 import os
 import re
+import subprocess
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -45,6 +46,7 @@ SOURCES = {
     # "buh_uz": ("Buxgalter.uz (rus)", None),
 }
 
+CHECK_EVERY = 300          # manbalarni necha soniyada bir tekshirish
 MAX_DRAFTS_PER_RUN = 5     # bir martada ko'pi bilan nechta qoralama
 DRAFT_TTL_DAYS = 3         # shuncha kunda javob bo'lmasa, qoralama o'chadi
 STATE_FILE = Path(__file__).with_name("state.json")
@@ -126,7 +128,8 @@ def tg(method, **data):
     for k, v in list(data.items()):
         if isinstance(v, (dict, list)):
             data[k] = json.dumps(v)
-    r = requests.post(f"{API}/{method}", data=data, timeout=30)
+    wait = int(data.get("timeout", 0)) + 30
+    r = requests.post(f"{API}/{method}", data=data, timeout=wait)
     j = r.json()
     if not j.get("ok"):
         raise RuntimeError(f"{method}: {j.get('description')}")
@@ -242,10 +245,10 @@ def publish(key, draft, custom_body=None):
     print(f"[{key}] kanalga joylandi")
 
 
-def process_answers(state):
+def process_answers(state, poll=0):
     drafts = state["drafts"]
     by_msg = {d["msg_id"]: k for k, d in drafts.items()}
-    updates = tg("getUpdates", offset=state["offset"], timeout=0,
+    updates = tg("getUpdates", offset=state["offset"], timeout=poll,
                  allowed_updates=["callback_query", "message"])
     for u in updates:
         state["offset"] = u["update_id"] + 1
@@ -347,13 +350,67 @@ def make_drafts(state):
     return made
 
 
+OYLAR = ["yanvar", "fevral", "mart", "aprel", "may", "iyun", "iyul",
+         "avgust", "sentyabr", "oktyabr", "noyabr", "dekabr"]
+HAFTA = ["dushanba", "seshanba", "chorshanba", "payshanba", "juma",
+         "shanba", "yakshanba"]
+MASLAHATLAR = [
+    "Kun boshida bank ko'chirmasini tekshiring — kechagi tushumlar va to'lovlar provodkasini o'sha kuniyoq kiriting.",
+    "Didox'dagi kiruvchi hisob-fakturalarni har kuni ko'rib chiqing: o'z vaqtida tasdiqlanmagan faktura QQS hisobiga olinmay qolishi mumkin.",
+    "Kassa daftarini har kuni yoping va qoldiqni hisobdagi summa bilan solishtiring.",
+    "Kontragent bilan solishtirma dalolatnomani (akt sverka) har chorakda tuzing — kelishmovchilik kech aniqlansa, tuzatish qiyinlashadi.",
+    "Asosiy vositalar bo'yicha amortizatsiya har oy hisoblanganini tekshiring.",
+    "Xodim ishga qabul qilinganda buyruq, mehnat shartnomasi va elektron mehnat daftaridagi yozuv bir xil sanada bo'lishi kerak.",
+    "Hisobot topshirishni oxirgi kunga qoldirmang: soliq kabinetidagi nosozlik jarimaga sabab bo'lmasin.",
+    "Har bir hujjatni elektron arxivda oy va kontragent bo'yicha saqlang — tekshiruvda vaqtingizni tejaydi.",
+    "Shaxsiy kabinetdagi soliq qarzdorligi va ortiqcha to'lovni haftada bir marta tekshirib turing.",
+    "Avans to'lovlari bo'yicha olingan va berilgan avanslarni alohida subschyotlarda yuriting.",
+    "Ish haqi qaydnomasini tuzishdan oldin tabeldagi ish kunlarini qayta tekshiring.",
+    "Ombordagi qoldiqlarni yilda kamida bir marta inventarizatsiya qiling — yil oxiri buning uchun eng qulay vaqt.",
+    "Yangi qonun hujjatlarini kuzatib boring: o'zgarish kuchga kirgan sanani alohida eslatma qilib qo'ying.",
+    "Hisob siyosatini yil boshida yangilang va korxona rahbariga tasdiqlating.",
+    "Hisob-fakturadagi IKPU kodi to'g'riligini tekshiring — noto'g'ri kod QQS hisobiga olishda muammo tug'diradi.",
+]
+NIYATLAR = [
+    "Bugun bitta eski muammoni yoping — ertaga yengil bo'ladi. 💪",
+    "Aniq hisob — tinch uyqu. Kuningiz xatosiz o'tsin! ✅",
+    "Kichik qadam ham oldinga qadam. Bugun ham o'sing! 📈",
+    "Ishingizga baraka, hisobingizga aniqlik tilaymiz! 🤲",
+    "Yaxshi buxgalter — korxonaning tayanchi. Siz shundaysiz! 🏆",
+    "Bugungi rejangizni yozib oling — yarim ish shu bilan bitadi. 📝",
+    "Sabr va diqqat — har bir balansning siri. 🔍",
+]
+
+
 def morning_text(now):
     day = now.timetuple().tm_yday
     hikmat = HIKMATLAR[day % len(HIKMATLAR)]
-    return (f"🌅 <b>Assalomu alaykum, hurmatli hisobchilar!</b> ☀️\n\n"
-            f"💬 <i>{html.escape(hikmat, quote=False)}</i>\n\n"
-            f"Kuningiz unumli, hisob-kitoblaringiz aniq bo'lsin! 📊✨\n\n"
-            f"#xayrli_tong #hikmat\n{SUBSCRIBE}")
+    maslahat = MASLAHATLAR[day % len(MASLAHATLAR)]
+    niyat = NIYATLAR[day % len(NIYATLAR)]
+    sana = f"{now.day}-{OYLAR[now.month - 1]}, {HAFTA[now.weekday()]}"
+    next_month = (now.replace(day=28) + timedelta(days=4)).replace(day=1)
+    oy_qoldi = (next_month.date() - now.date()).days - 1
+    yil_qoldi = (now.replace(month=12, day=31).date() - now.date()).days
+    if now.month == 12:
+        qoldi = f"⏳ Yil yakuniga <b>{yil_qoldi}</b> kun qoldi — yillik hisobotlarga tayyorlaning!"
+    else:
+        qoldi = f"⏳ Oy tugashiga <b>{oy_qoldi}</b> kun qoldi."
+    if now.weekday() == 0:
+        salom = "Yangi hafta muborak"
+    elif now.weekday() == 4:
+        salom = "Juma muborak"
+    else:
+        salom = "Xayrli tong"
+    return (f"<blockquote><i>«{html.escape(hikmat, quote=False)}»</i>\n"
+            f"— xalq hikmati 📜</blockquote>\n"
+            f"🌅 <b>Assalomu alaykum, hurmatli hisobchilar!</b>\n"
+            f"☀️ {salom}! Bugungi kun barchamizga barakali kelsin.\n\n"
+            f"📅 <b>{sana}</b>\n"
+            f"{qoldi}\n\n"
+            f"<blockquote>💡 <b>Kun maslahati:</b>\n"
+            f"{html.escape(maslahat, quote=False)}</blockquote>\n"
+            f"🎯 {niyat}\n\n"
+            f"#xayrli_tong #hikmat #maslahat\n{SUBSCRIBE}")
 
 
 def morning_post(state):
@@ -378,7 +435,96 @@ def fmt_sum(x):
     return whole.replace(",", " ") + "," + frac
 
 
-def kurs_text():
+UZ_NOMI = {"USD": "AQSH dollari", "EUR": "Yevro", "RUB": "Rossiya rubli",
+           "GBP": "Funt sterling", "CNY": "Xitoy yuani", "KZT": "Qozoq tengesi"}
+
+
+def _font(size, bold=False):
+    from PIL import ImageFont
+    names = (["DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"] if bold
+             else ["DejaVuSans.ttf", "LiberationSans-Regular.ttf"])
+    for folder in ["/usr/share/fonts/truetype/dejavu",
+                   "/usr/share/fonts/truetype/liberation", ""]:
+        for n in names:
+            try:
+                return ImageFont.truetype(os.path.join(folder, n), size)
+            except OSError:
+                pass
+    return ImageFont.load_default(size=size)
+
+
+def kurs_image(data, date):
+    """Rasmiy kurslarni chiroyli jadval-rasm qilib chizadi (PNG baytlari)."""
+    import io
+    from PIL import Image, ImageDraw
+    rows = [d for d in (data.get(c) for c, _ in KURS_LIST) if d]
+    W, top, rh = 1080, 260, 112
+    H = top + rh * len(rows) + 150
+    img = Image.new("RGB", (W, H), "#f4f7fb")
+    dr = ImageDraw.Draw(img)
+    for y in range(top):  # ko'k gradient sarlavha
+        t = y / top
+        c = (int(13 + 20 * t), int(59 + 40 * t), int(110 + 60 * t))
+        dr.line([(0, y), (W, y)], fill=c)
+    dr.text((60, 40), "MARKAZIY BANK", font=_font(50, True), fill="white")
+    dr.text((60, 104), "Rasmiy valyuta kurslari, so'mda", font=_font(32),
+            fill="#cfe0ff")
+    dr.rounded_rectangle([W - 330, 52, W - 60, 152], 18, fill="white")
+    dr.text((W - 195, 102), date, font=_font(38, True), fill="#0d3b6e",
+            anchor="mm")
+    hy = top - 58
+    dr.text((60, hy), "VALYUTA", font=_font(28, True), fill="#cfe0ff")
+    dr.text((W - 300, hy), "KURS", font=_font(28, True), fill="#cfe0ff",
+            anchor="ra")
+    dr.text((W - 60, hy), "O'ZGARISH", font=_font(28, True), fill="#cfe0ff",
+            anchor="ra")
+    for i, d in enumerate(rows):
+        y = top + i * rh
+        if i % 2:
+            dr.rectangle([0, y, W, y + rh], fill="#e8eef7")
+        rate, diff = float(d["Rate"]), float(d["Diff"])
+        col = "#1a9c4a" if diff > 0 else ("#d33a3a" if diff < 0 else "#777777")
+        sign = "▲" if diff > 0 else ("▼" if diff < 0 else "•")
+        dr.text((60, y + 22), d["Ccy"], font=_font(44, True), fill="#0d3b6e")
+        dr.text((200, y + 32), UZ_NOMI.get(d["Ccy"], ""), font=_font(32),
+                fill="#444444")
+        dr.text((W - 300, y + 26), fmt_sum(rate), font=_font(44, True),
+                fill="#111111", anchor="ra")
+        dr.text((W - 60, y + 30), f"{sign} {abs(diff):.2f}",
+                font=_font(36, True), fill=col, anchor="ra")
+    fy = top + rh * len(rows) + 50
+    dr.text((60, fy), "Manba: cbu.uz", font=_font(30), fill="#555555")
+    dr.text((W - 60, fy), TARGET, font=_font(34, True), fill="#0d3b6e",
+            anchor="ra")
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def send_kurs(chat_id):
+    """Kurs postini rasm bilan yuboradi; rasm chiqmasa — matn bilan."""
+    text, date, data = kurs_text(with_data=True)
+    try:
+        png = kurs_image(data, date)
+        caption = (f"💱 <b>Markaziy bankning rasmiy valyuta kurslari</b>\n"
+                   f"📅 {date} dan amal qiladi\n\n"
+                   f"Bankka borishdan oldin kursni tekshirib oling! 🏦\n\n"
+                   f"#valyuta_kursi #markaziy_bank\n{SUBSCRIBE}")
+        r = requests.post(f"{API}/sendPhoto",
+                          data={"chat_id": chat_id, "caption": caption,
+                                "parse_mode": "HTML"},
+                          files={"photo": ("kurs.png", png, "image/png")},
+                          timeout=60).json()
+        if not r.get("ok"):
+            raise RuntimeError(r.get("description"))
+    except Exception as e:
+        print(f"kurs rasmi chiqmadi, matn yuboriladi: {e}")
+        tg("sendMessage", chat_id=chat_id, text=text, parse_mode="HTML",
+           disable_web_page_preview=True)
+    return date
+
+
+def kurs_text(with_data=False):
     """Markaziy bank rasmiy kurslari. (matn, kurs sanasi) qaytaradi."""
     data = requests.get(KURS_URL, timeout=30).json()
     by = {d["Ccy"]: d for d in data}
@@ -397,6 +543,8 @@ def kurs_text():
             f"📅 {date} dan amal qiladi\n\n" + "\n".join(lines) +
             f"\n\n📌 Manba: <a href=\"https://cbu.uz\">cbu.uz</a>\n"
             f"#valyuta_kursi #markaziy_bank\n{SUBSCRIBE}")
+    if with_data:
+        return text, date, by
     return text, date
 
 
@@ -406,11 +554,10 @@ def kurs_post(state):
     if now.strftime("%H:%M") < KURS_TIME or now.hour >= 18:
         return
     try:
-        text, date = kurs_text()
+        _, date = kurs_text()
         if state.get("kurs_date") == date:
             return  # bu kurslar allaqachon joylangan (masalan, dam olish kuni)
-        tg("sendMessage", chat_id=TARGET, text=text, parse_mode="HTML",
-           disable_web_page_preview=True)
+        send_kurs(TARGET)
         state["kurs_date"] = date
         print(f"valyuta kurslari joylandi ({date})")
     except Exception as e:
@@ -428,9 +575,7 @@ def run_test(state):
     except Exception as e:
         notify(f"⚠️ Salom namunasi chiqmadi: {e}")
     try:
-        ktext, kdate = kurs_text()
-        tg("sendMessage", chat_id=ADMIN_CHAT_ID, parse_mode="HTML",
-           text=ktext, disable_web_page_preview=True)
+        kdate = send_kurs(ADMIN_CHAT_ID)
         # shu kurslar bugun kanalga qayta chiqmasin; keyingi yangi kurs chiqadi
         state["kurs_date"] = kdate
     except Exception as e:
@@ -469,19 +614,66 @@ def run_test(state):
             notify(f"ℹ️ {name}: oxirgi postlar orasida mos post topilmadi.")
 
 
-def main():
-    state = load_state()
+def git_save(msg="holat yangilandi"):
+    """state.json ni GitHub'ga saqlaydi (faqat GitHub Actions ichida)."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    cmds = [["git", "add", "state.json"],
+            ["git", "commit", "-q", "-m", msg],
+            ["git", "pull", "-q", "--rebase", "-X", "theirs"],
+            ["git", "push", "-q"]]
+    for c in cmds:
+        r = subprocess.run(c, capture_output=True, text=True)
+        if r.returncode and c[1] != "commit":
+            print(f"git xato ({' '.join(c)}): {r.stderr.strip()[:200]}")
+            return
+
+
+def one_round(state, poll=0):
     try:
-        process_answers(state)
+        process_answers(state, poll)
     except Exception as e:
         print(f"javoblarni o'qib bo'lmadi: {e}")
     if state.pop("test", False):
         run_test(state)
-    morning_post(state)
-    kurs_post(state)
-    made = make_drafts(state)
+    today = datetime.now(TASHKENT).strftime("%Y-%m-%d")
+    if state.get("pause_until", "") <= today:  # "pause_until": shu kungacha
+        morning_post(state)                     # salom va kurs chiqmaydi
+        kurs_post(state)
+    return make_drafts(state)
+
+
+def main():
+    state = load_state()
+    minutes = int(os.environ.get("RUN_MINUTES", "0") or 0)
+    if minutes <= 0:  # bir martalik ishga tushirish
+        made = one_round(state)
+        save_state(state)
+        print(f"Yangi qoralamalar: {made}, kutilayotgan: {len(state['drafts'])}")
+        return
+    # Uzluksiz rejim: tugmalar bir necha soniyada bajariladi,
+    # manbalar har CHECK_EVERY soniyada tekshiriladi.
+    stop_at = time.time() + minutes * 60
+    next_check, next_save = 0, time.time() + 600
+    saved = json.dumps(state, sort_keys=True)
+    while time.time() < stop_at:
+        if time.time() >= next_check:
+            one_round(state)
+            next_check = time.time() + CHECK_EVERY
+        else:
+            try:
+                process_answers(state, poll=50)
+            except Exception as e:
+                print(f"javoblarni o'qib bo'lmadi: {e}")
+                time.sleep(10)
+        now_state = json.dumps(state, sort_keys=True)
+        if now_state != saved and time.time() >= next_save:
+            save_state(state)
+            git_save()
+            saved, next_save = now_state, time.time() + 600
     save_state(state)
-    print(f"Yangi qoralamalar: {made}, kutilayotgan: {len(state['drafts'])}")
+    git_save()
+    print(f"Tugadi. Kutilayotgan qoralamalar: {len(state['drafts'])}")
 
 
 if __name__ == "__main__":
