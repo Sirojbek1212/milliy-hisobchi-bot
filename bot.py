@@ -386,6 +386,110 @@ def process_answers(state, poll=0):
         remove_buttons(drafts.pop(key))
 
 
+# ---------------- yangiliklar uchun rasm-karta ----------------
+KARTA_TEMA = [  # (teg, yozuv, rang1, rang2)
+    ("#QQS", "QQS", "#5b2a86", "#9b4dca"),
+    ("#asosiy_stavka", "MARKAZIY BANK", "#0b3d2e", "#1f7a5a"),
+    ("#valyuta_kursi", "VALYUTA", "#0b3d2e", "#1f7a5a"),
+    ("#qonunchilik", "QONUNCHILIK", "#3a1c12", "#9a4a24"),
+    ("#ish_haqi", "ISH HAQI", "#12406b", "#2b7bc0"),
+    ("#kadrlar", "KADRLAR", "#12406b", "#2b7bc0"),
+    ("#hisobot", "HISOBOT", "#1d2a6b", "#4459c9"),
+    ("#faktura", "FAKTURA", "#1d2a6b", "#4459c9"),
+    ("#kassa", "KASSA", "#5a3a07", "#c58a12"),
+    ("#mulk_soligi", "MULK SOLIG'I", "#5a3a07", "#c58a12"),
+    ("#soliq", "SOLIQ", "#0d3b6e", "#1f6fb2"),
+]
+
+
+def _hex(c):
+    return tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+
+
+def news_card(title, tags, source):
+    """Rasmi yo'q yangilik uchun 1080x1080 karta (PNG baytlari)."""
+    import io
+    from PIL import Image, ImageDraw
+    label, c1, c2 = next(((l, a, b) for t, l, a, b in KARTA_TEMA if t in tags),
+                         ("YANGILIK", "#22313f", "#4a6278"))
+    a, b = _hex(c1), _hex(c2)
+    W = H = 1080
+    img = Image.new("RGB", (W, H))
+    dr = ImageDraw.Draw(img)
+    for y in range(H):
+        t = y / H
+        dr.line([(0, y), (W, y)],
+                fill=tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3)))
+    for r, al in ((520, 18), (380, 26)):  # bezak doiralar
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        ImageDraw.Draw(ov).ellipse([W - r, -r // 2, W + r // 2, r], fill=(255, 255, 255, al))
+        img.paste(ov, (0, 0), ov)
+    dr = ImageDraw.Draw(img)
+    f = _font(30, True)
+    tw = dr.textlength(label, font=f)
+    dr.rounded_rectangle([70, 80, 70 + tw + 56, 140], 30, fill="white")
+    dr.text((98, 110), label, font=f, fill=c1, anchor="lm")
+    # sarlavha — sig'adigan eng katta shrift
+    for size in (64, 58, 52, 46, 40, 36):
+        lines = _wrap(dr, title, _font(size, True), W - 150)
+        if len(lines) * size * 1.25 <= 620:
+            break
+    lines = lines[:12]
+    y = 200 + (640 - len(lines) * size * 1.25) / 2
+    for ln in lines:
+        dr.text((75, y), ln, font=_font(size, True), fill="white")
+        y += size * 1.25
+    dr.line([(75, H - 170), (W - 75, H - 170)], fill=(255, 255, 255), width=2)
+    sana = datetime.now(TASHKENT)
+    dr.text((75, H - 140), TARGET, font=_font(40, True), fill="white")
+    dr.text((75, H - 85), f"Manba: {source}  •  {sana.day}-{OYLAR[sana.month - 1]}",
+            font=_font(28), fill=(235, 240, 250))
+    buf = io.BytesIO()
+    img.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def card_title(pretty, body):
+    m = re.search(r"<b>(.*?)</b>", pretty or "", re.S)
+    t = html.unescape(m.group(1)) if m else to_latin(body).split("\n")[0]
+    return t if len(t) <= 260 else t[:257].rsplit(" ", 1)[0] + "…"
+
+
+def send_draft(state, key, channel, name, p, body):
+    """Qoralamani sizga yuboradi; rasm bo'lmasa — karta yasaydi."""
+    footer = make_footer(to_latin(body), channel, p["id"], name)
+    pretty = beautify(body, footer)
+    preview = compose(body, footer, True, pretty)
+    buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
+                {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
+    photo = p["photo"]
+    sent = None
+    if not photo:
+        try:
+            png = news_card(card_title(pretty, body), footer, name)
+            r = requests.post(
+                f"{API}/sendPhoto",
+                data={"chat_id": ADMIN_CHAT_ID, "caption": preview,
+                      "parse_mode": "HTML",
+                      "reply_markup": json.dumps({"inline_keyboard": buttons})},
+                files={"photo": ("yangilik.png", png, "image/png")},
+                timeout=60).json()
+            if not r.get("ok"):
+                raise RuntimeError(r.get("description"))
+            sent = r["result"]
+            photo = sent["photo"][-1]["file_id"]  # kanalga shu rasm qayta ishlatiladi
+        except Exception as e:
+            print(f"[{key}] karta chiqmadi: {e}")
+    if sent is None:
+        sent = send(ADMIN_CHAT_ID, compose(body, footer, bool(photo), pretty),
+                    photo, buttons)
+    state["drafts"][key] = {
+        "msg_id": sent["message_id"], "body": body, "footer": footer,
+        "pretty": pretty, "photo": photo, "created": time.time(),
+    }
+    return sent
+
+
 # ---------------- yangi qoralamalar ----------------
 def make_drafts(state):
     made = 0
@@ -415,20 +519,11 @@ def make_drafts(state):
             key = f"{channel}-{p['id']}"
             if key in state["drafts"]:
                 continue
-            footer = make_footer(to_latin(body), channel, p["id"], name)
-            pretty = beautify(body, footer)
-            preview = compose(body, footer, bool(p["photo"]), pretty)
-            buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
-                        {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
             try:
-                sent = send(ADMIN_CHAT_ID, preview, p["photo"], buttons)
+                send_draft(state, key, channel, name, p, body)
             except Exception as e:
                 print(f"[{key}] qoralama yuborilmadi: {e}")
                 continue
-            state["drafts"][key] = {
-                "msg_id": sent["message_id"], "body": body, "footer": footer,
-                "pretty": pretty, "photo": p["photo"], "created": time.time(),
-            }
             made += 1
             print(f"[{key}] qoralama sizga yuborildi")
             time.sleep(2)
@@ -806,18 +901,8 @@ def run_test(state):
             key = f"{channel}-{p['id']}"
             if key in state["drafts"]:
                 break
-            footer = make_footer(to_latin(body), channel, p["id"], name)
-            pretty = beautify(body, footer)
-            preview = compose(body, footer, bool(p["photo"]), pretty)
-            buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
-                        {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
             try:
-                sent = send(ADMIN_CHAT_ID, preview, p["photo"], buttons)
-                state["drafts"][key] = {
-                    "msg_id": sent["message_id"], "body": body,
-                    "footer": footer, "pretty": pretty, "photo": p["photo"],
-                    "created": time.time(),
-                }
+                send_draft(state, key, channel, name, p, body)
             except Exception as e:
                 notify(f"⚠️ {name} namunasi chiqmadi: {e}")
             time.sleep(2)
