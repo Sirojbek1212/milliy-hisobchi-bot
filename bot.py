@@ -1,5 +1,5 @@
 """
-Milliy Hisobchi yangiliklar boti (tasdiqlash bilan).
+"Siroj Sherbutayev | Buxgalter" kanali yangiliklar boti (tasdiqlash bilan).
 
 Har ishga tushganda:
  1. Sizning tugma bosganingizni tekshiradi:
@@ -28,7 +28,12 @@ from bs4 import BeautifulSoup
 # ===================== SOZLAMALAR =====================
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 ADMIN_CHAT_ID = int(os.environ["ADMIN_CHAT_ID"])   # sizning Telegram ID raqamingiz
-TARGET = os.environ.get("TARGET_CHANNEL") or "@milliy_hisobchi_uz"
+KANAL = "@buxgalter_sherbutayev"
+# GitHub sozlamasida eski manzil qolib ketgan bo'lsa ham post yangi kanalga chiqadi
+ESKI_NOMLAR = ("milliy_hisobchi_uz", "sherbutayevbuxgalter")
+TARGET = os.environ.get("TARGET_CHANNEL") or KANAL
+if TARGET.strip().lstrip("@").lower() in ESKI_NOMLAR:
+    TARGET = KANAL
 
 # Manba kanallar: username -> (ko'rinadigan nom, kalit so'zlar filtri yoki None)
 SOURCES = {
@@ -180,6 +185,9 @@ def load_state():
     s.setdefault("last", {})
     s.setdefault("drafts", {})
     s.setdefault("offset", 0)
+    for d in s["drafts"].values():  # kutilayotgan qoralamalarda eski nom qolmasin
+        for eski in ESKI_NOMLAR:
+            d["footer"] = d["footer"].replace("@" + eski, KANAL)
     return s
 
 
@@ -645,6 +653,45 @@ def send_draft(state, key, channel, name, p, body):
         "pretty": pretty, "photo": photo, "created": time.time(),
     }
     return sent
+
+
+def send_elon(state, e):
+    """elon.json dagi e'lonni rasm va Joylash/O'tkazish tugmasi bilan SIZGA yuboradi."""
+    key = f"elon-{e['id']}"
+    footer = f"\n\n{e.get('teglar', '')}\n{SUBSCRIBE}"
+    caption = compose("", footer, True, e["matn"])
+    buttons = [[{"text": "✅ Joylash", "callback_data": f"ok:{key}"},
+                {"text": "❌ O'tkazish", "callback_data": f"no:{key}"}]]
+    rasm = STATE_FILE.with_name(e["rasm"]).read_bytes()
+    r = requests.post(
+        f"{API}/sendPhoto",
+        data={"chat_id": ADMIN_CHAT_ID, "caption": caption, "parse_mode": "HTML",
+              "reply_markup": json.dumps({"inline_keyboard": buttons})},
+        files={"photo": (e["rasm"], rasm, "image/jpeg")}, timeout=60).json()
+    if not r.get("ok"):
+        raise RuntimeError(r.get("description"))
+    state["drafts"][key] = {
+        "msg_id": r["result"]["message_id"], "body": "", "footer": footer,
+        "pretty": e["matn"], "photo": r["result"]["photo"][-1]["file_id"],
+        "created": time.time(),
+    }
+
+
+def elon_yubor(state):
+    """elon.json dagi e'lonni bir marta yuboradi. Yangisi uchun "id" ni almashtiring."""
+    fayl = STATE_FILE.with_name("elon.json")
+    if not fayl.exists():
+        return
+    e = json.loads(fayl.read_text(encoding="utf-8"))
+    if state.get("elon_done") == e["id"]:
+        return
+    state["elon_done"] = e["id"]
+    try:
+        send_elon(state, e)
+    except Exception as x:
+        notify(f"⚠️ E'lon yuborilmadi: {x}")
+    save_state(state)
+    git_save()
 
 
 def barmoq_izi(low):
@@ -1237,6 +1284,7 @@ def one_round(state, poll=0):
         print(f"javoblarni o'qib bo'lmadi: {e}")
     if state.pop("test", False):
         run_test(state)
+    elon_yubor(state)
     today = datetime.now(TASHKENT).strftime("%Y-%m-%d")
     if state.get("pause_until", "") <= today:  # "pause_until": shu kungacha
         morning_post(state)                     # salom va kurs chiqmaydi
