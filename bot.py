@@ -721,15 +721,72 @@ def juftlar(text):
     return set(zip(w, w[1:]))
 
 
+HUJJAT_RE = re.compile(r"\b(pf|pq|vmq|o'?rq)\s*-?\s*(\d{2,5})|\b(\d{2,5})\s*-?\s*son\w*\s+(pf|pq|vmq|o'?rq)")
+UMUMIY_SOZ = set("""soliq uchun hamda bilan bo'yic qilis qilin bo'lga mumki kerak yilda yilni ushbu
+    tomon orqal endil hisob qo'mi amalg oshir taqdi tarti haqid uning ularn shaxs belgi asosa joriy
+    dekab yanva kiyin qaysi qanda barch boshq""".split())
+
+
+def ozak(text):
+    """Muhim so'zlarning o'zagi (dastlabki 5 harfi): qo'shimchalar farq qilmasin."""
+    t = re.sub(r"[ʻʼ‘’`ʿ]", "'", to_latin(text).lower())
+    return {w[:5] for w in re.findall(r"[a-zа-яё'ўқғҳ]{4,}", t)} - UMUMIY_SOZ
+
+
+def hujjatlar(text):
+    """Matndagi hujjat raqamlari: PQ-430, 678-son VMQ. Qonunlar (O'RQ) juda keng, olinmaydi."""
+    t = re.sub(r"[ʻʼ‘’`ʿ]", "'", to_latin(text).lower()).replace("–", "-")
+    t = re.sub(r"(p[fq])\s*-?\s*(\d+)-son", r"\1-\2", t)
+    chiq = set()
+    for a, b, c, d in HUJJAT_RE.findall(t):
+        tur, son = (a or d).replace("'", ""), b or c
+        if tur != "orq":
+            chiq.add(f"{tur}-{son}")
+    return chiq
+
+
+def bir_voqea(body, eski):
+    """Boshqa so'zlar bilan yozilgan, lekin aynan bir yangilikmi?"""
+    a, b = ozak(body[:900]), ozak(eski[:900])
+    if min(len(a), len(b)) < 6:
+        return False
+    ulush = len(a & b) / min(len(a), len(b))
+    if hujjatlar(body[:900]) & hujjatlar(eski[:900]):  # bitta hujjat haqida
+        return ulush >= 0.22
+    sa, sb = ozak(sarlavha_qismi(body)), ozak(sarlavha_qismi(eski))
+    sar = len(sa & sb) / max(min(len(sa), len(sb)), 1) if min(len(sa), len(sb)) >= 4 else 0
+    return ulush >= 0.55 or (ulush >= 0.42 and sar >= 0.6)
+
+
+def sarlavha_qismi(text):
+    qat = [q for q in text.split("\n") if re.search(r"\w{3}", q) and not uslub.KERAKSIZ.search(uslub.oddiy(to_latin(q)))]
+    return " ".join(qat[:2])[:200]
+
+
 def takrormi(body, eskilar):
-    """Shu xabar yaqinda boshqa so'zboshi yoki boshqa manbadan chiqqanmi?"""
+    """Yaqinda chiqqanmi? "aynan" — matni bir xil, "voqea" — boshqa so'z bilan, "" — yangi."""
     a = juftlar(body)
+    voqea = ""
     for e in eskilar:
         b = juftlar(e)
         kichik = min(len(a), len(b))
         if kichik >= 8 and len(a & b) >= OXSHASHLIK * kichik:
-            return True
-    return False
+            return "aynan"
+        if bir_voqea(body, e):
+            voqea = "voqea"
+    return voqea
+
+
+def otkazildi_xabari(channel, p, name, body):
+    """Boshqa so'zlar bilan yozilgan takror o'tkazilganda adminga ovozsiz xabar."""
+    try:
+        tg("sendMessage", chat_id=ADMIN_CHAT_ID, parse_mode="HTML",
+           disable_notification=True, disable_web_page_preview=True,
+           text=f"🔁 Bu yangilik kanalda bor, shuning uchun qo'yilmadi:\n"
+                f"<i>{html.escape(to_latin(sarlavha_qismi(body))[:180])}</i>\n\n"
+                f"<a href=\"https://t.me/{channel}/{p['id']}\">Asl post — {html.escape(name)}</a>")
+    except Exception as e:
+        print(f"admin xabari: {e}")
 
 
 def yaqinda_chiqqan(state):
@@ -830,8 +887,11 @@ def make_drafts(state):
                 continue
             if eskilar is None:
                 eskilar = yaqinda_chiqqan(state)
-            if takrormi(body, eskilar):
-                print(f"[{key}] takror — shu xabar yaqinda chiqqan")
+            takror = takrormi(body, eskilar)
+            if takror:
+                print(f"[{key}] takror ({takror}) — shu xabar yaqinda chiqqan")
+                if takror == "voqea":
+                    otkazildi_xabari(channel, p, name, body)
                 seen.append(fp)
                 continue
             try:
