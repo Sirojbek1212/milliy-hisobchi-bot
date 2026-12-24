@@ -98,6 +98,12 @@ HUQUQ_RE = re.compile(
 HUQUQ_YOQ = re.compile(
     r"viktorina|quiz|tibbiyot|shifokor|ilmiy daraja|dissertatsiya|ipoteka|"
     r"sanatoriy|jinoyat|nikoh|meros|batafsil video|migrant", re.I)
+# Buxgalter.uz ning pullik vebinar, kurs va gazeta obunasi e'lonlari - olinmaydi
+SOTUV_RE = re.compile(
+    r"vebinar|\bseminar|obuna kampaniya|obuna shartnoma|gazetalariga obuna|obunani rasmiylash|"
+    r"gazeta\.norma|norma.{0,3} kompaniyasidan|bonuslar|sovg.alar|chegirma|promokod|"
+    r"kursga yozil|kursimiz|ro.yxatdan o.tish\s*(>|havola)|joylar soni|tarifni tanla", re.I)
+SOTUVCHI = {"uz_buxgalter"}
 CHECK_EVERY = 300
 # To'lov hujjatlarini qabul qilish vaqti ("reys") — tezkor, TASDIQSIZ joylanadi
 REYS_KANALLAR = ["Adham_Mirzaxmadov_buxgalteriya"]
@@ -742,6 +748,10 @@ UMUMIY_SOZ = set("""soliq uchun hamda bilan bo'yic qilis qilin bo'lga mumki kera
     dekab yanva kiyin qaysi qanda barch boshq""".split())
 
 
+KENG_MAVZU = {"YANGILIK", "MARKIROVKA", "SOLIQ", "QQS", "QONUNCHILIK", "BUXGALTERIYA", "IQTISODIYOT",
+              "TADBIRKORLARGA", "KORXONA SOLIQLARI", "MUDDATNI UNUTMANG", "ISH HAQI VA KADRLAR"}
+
+
 def ozak(text):
     """Muhim so'zlarning o'zagi (dastlabki 5 harfi): qo'shimchalar farq qilmasin."""
     t = re.sub(r"[ʻʼ‘’`ʿ]", "'", to_latin(text).lower())
@@ -760,8 +770,15 @@ def hujjatlar(text):
     return chiq
 
 
+def mazmun(text):
+    """Har postda takrorlanadigan telefon va havola qatorlarisiz matn."""
+    return "\n".join(q for q in text.split("\n")
+                     if not uslub.KERAKSIZ.search(uslub.oddiy(to_latin(q))))
+
+
 def bir_voqea(body, eski):
     """Boshqa so'zlar bilan yozilgan, lekin aynan bir yangilikmi?"""
+    body, eski = mazmun(body), mazmun(eski)
     a, b = ozak(body[:900]), ozak(eski[:900])
     if min(len(a), len(b)) < 6:
         return False
@@ -770,7 +787,11 @@ def bir_voqea(body, eski):
         return ulush >= 0.22
     sa, sb = ozak(sarlavha_qismi(body)), ozak(sarlavha_qismi(eski))
     sar = len(sa & sb) / max(min(len(sa), len(sb)), 1) if min(len(sa), len(sb)) >= 4 else 0
-    return ulush >= 0.55 or (ulush >= 0.42 and sar >= 0.6)
+    if ulush >= 0.55 or (ulush >= 0.42 and sar >= 0.6):
+        return True
+    # tor mavzu (yoqilg'i, markirovka, zargarlik...) bir xil bo'lsa, kamroq o'xshashlik ham yetadi
+    ma, mb = (uslub.mavzu(sarlavha_qismi(to_latin(x)), to_latin(x))[1] for x in (body, eski))
+    return ma == mb and ma not in KENG_MAVZU and ulush >= 0.38
 
 
 def sarlavha_qismi(text):
@@ -780,10 +801,10 @@ def sarlavha_qismi(text):
 
 def takrormi(body, eskilar):
     """Yaqinda chiqqanmi? "aynan" — matni bir xil, "voqea" — boshqa so'z bilan, "" — yangi."""
-    a = juftlar(body)
+    a = juftlar(mazmun(body))
     voqea = ""
     for e in eskilar:
-        b = juftlar(e)
+        b = juftlar(mazmun(e))
         kichik = min(len(a), len(b))
         if kichik >= 8 and len(a & b) >= OXSHASHLIK * kichik:
             return "aynan"
@@ -881,6 +902,9 @@ def make_drafts(state):
                 continue
             low = to_latin(body).lower().replace("ʻ", "'").replace("‘", "'")
             if ROYXAT_RE.search(low):
+                continue
+            if channel in SOTUVCHI and SOTUV_RE.search(to_latin(p["text"])):
+                print(f"[{channel}-{p['id']}] reklama — o'tkazildi")
                 continue
             if keywords == "RASMIY":
                 if (not RASMIY_RE.search(low) or REKLAMA_RE.search(low)
