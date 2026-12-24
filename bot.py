@@ -700,6 +700,64 @@ def barmoq_izi(low):
     return t[:80]
 
 
+# ---------------- takror xabarlarni aniqlash ----------------
+ESLAB_QOLISH_KUN = 5      # shuncha kun ichidagi postlar bilan solishtiriladi
+OXSHASHLIK = 0.5          # so'z juftlarining yarmi bir xil bo'lsa, takror
+# Rasmiy kanallar bitta xabarni o'zbekcha va ruscha alohida chiqaradi: ruschasi olinmaydi
+IKKI_TILLI = {"soliqnews", "centralbankuzbekistan", "lexuzofficial",
+              "shmirziyoyev", "portal_gov_uz"}
+# "22-23 dekabr ma'lumot. Buxgalter.uz saytida: ..." - chiqib bo'lgan maqolalar ro'yxati
+ROYXAT_RE = re.compile(r"buxgalter\.uz saytida\s*:", re.I)
+
+
+def ruscha(text):
+    """Matn ruschami? O'zbek kirilida ў, қ, ғ, ҳ harflari bo'ladi."""
+    harf = re.findall(r"[a-zа-яёўқғҳ]", text.lower())
+    kir = [h for h in harf if not h.isascii()]
+    return len(kir) > 0.6 * max(len(harf), 1) and not re.search(r"[ўқғҳ]", text.lower())
+
+
+def ruscha_qismsiz(text):
+    """Chiziq (____) dan keyin ruscha tarjimasi berilgan bo'lsa, uni kesadi."""
+    qism = re.split(r"\n[_—–-]{3,}\s*(?=\n|$)", text)
+    if len(qism) > 1 and not ruscha(qism[0]):
+        qism = [q for q in qism if not ruscha(q)]
+        return "\n".join(qism).strip()
+    return text
+
+
+def juftlar(text):
+    """Matndagi ketma-ket so'z juftlari (alifbo, belgi va tutuq farqisiz)."""
+    t = re.sub(r"https?://\S+|#\w+|@\w+", " ", to_latin(text).lower())
+    t = re.sub(r"['ʻʼ‘’`ʿ]", "", t)
+    w = re.findall(r"\w+", t)
+    return set(zip(w, w[1:]))
+
+
+def takrormi(body, eskilar):
+    """Shu xabar yaqinda boshqa so'zboshi yoki boshqa manbadan chiqqanmi?"""
+    a = juftlar(body)
+    for e in eskilar:
+        b = juftlar(e)
+        kichik = min(len(a), len(b))
+        if kichik >= 8 and len(a & b) >= OXSHASHLIK * kichik:
+            return True
+    return False
+
+
+def yaqinda_chiqqan(state):
+    """Oxirgi kunlarda chiqqan matnlar: xotiradan va kanalning o'zidan."""
+    chegara = time.time() - ESLAB_QOLISH_KUN * 86400
+    state["matnlar"] = [x for x in state.get("matnlar", []) if x[0] > chegara][-80:]
+    matn = [x[1] for x in state["matnlar"]]
+    try:  # xotira yo'qolsa ham kanalda bor post qayta chiqmasin
+        for p in fetch_posts(TARGET.lstrip("@")):
+            matn.append(re.split(r"\n\s*#\w|\n🔗", p["text"])[0])
+    except Exception as e:
+        print(f"kanalni o'qib bo'lmadi: {e}")
+    return matn
+
+
 def auto_publish(state, key, channel, name, p, body):
     """Yangilikni darhol kanalga o'zimizning kartamiz bilan joylaydi."""
     footer = make_footer(to_latin(body), channel, p["id"], name)
@@ -737,6 +795,7 @@ def auto_publish(state, key, channel, name, p, body):
 # ---------------- yangi qoralamalar ----------------
 def make_drafts(state):
     made = 0
+    eskilar = None
     for channel, (name, keywords) in SOURCES.items():
         try:
             posts = fetch_posts(channel)
@@ -755,10 +814,15 @@ def make_drafts(state):
             if p["id"] <= last or made >= MAX_DRAFTS_PER_RUN:
                 continue
             state["last"][channel] = p["id"]
-            body = clean_text(p["text"], channel)
+            body = clean_text(ruscha_qismsiz(p["text"]), channel)
             if not body:
                 continue
+            if channel in IKKI_TILLI and ruscha(body):
+                print(f"[{channel}-{p['id']}] ruscha nusxa — o'tkazildi")
+                continue
             low = to_latin(body).lower().replace("ʻ", "'").replace("‘", "'")
+            if ROYXAT_RE.search(low):
+                continue
             if keywords == "RASMIY":
                 if (not RASMIY_RE.search(low) or REKLAMA_RE.search(low)
                         or reys_parse(body) or not any(k in low for k in FISKAL + [
@@ -777,6 +841,12 @@ def make_drafts(state):
             if fp in seen:
                 print(f"[{key}] takror — boshqa kanalda chiqqan")
                 continue
+            if eskilar is None:
+                eskilar = yaqinda_chiqqan(state)
+            if takrormi(body, eskilar):
+                print(f"[{key}] takror — shu xabar yaqinda chiqqan")
+                seen.append(fp)
+                continue
             try:
                 if AUTO_PUBLISH:
                     auto_publish(state, key, channel, name, p, body)
@@ -787,6 +857,8 @@ def make_drafts(state):
                 continue
             seen.append(fp)
             del seen[:-300]
+            state.setdefault("matnlar", []).append([int(time.time()), to_latin(body)[:900]])
+            eskilar.append(body)
             made += 1
             print(f"[{key}] {'kanalga joylandi' if AUTO_PUBLISH else 'qoralama sizga yuborildi'}")
             time.sleep(2)
@@ -1292,7 +1364,21 @@ def one_round(state, poll=0):
     return make_drafts(state)
 
 
+def holatni_yangila():
+    """Ish navbatda kutib qolsa, GitHub eski state.json bilan boshlaydi va postlar
+    qayta chiqadi. Shuning uchun avval eng oxirgi holat olinadi."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    for c in (["git", "fetch", "-q", "--depth=1", "origin", "main"],
+              ["git", "reset", "-q", "--hard", "FETCH_HEAD"]):
+        r = subprocess.run(c, capture_output=True, text=True)
+        if r.returncode:
+            print(f"git xato ({' '.join(c)}): {r.stderr.strip()[:200]}")
+            return
+
+
 def main():
+    holatni_yangila()
     state = load_state()
     minutes = int(os.environ.get("RUN_MINUTES", "0") or 0)
     if minutes <= 0:  # bir martalik ishga tushirish
@@ -1306,11 +1392,12 @@ def main():
     next_check, next_save, next_reys = 0, time.time() + 600, 0
     saved = json.dumps(state, sort_keys=True)
     while time.time() < stop_at:
+        yangi = 0
         if time.time() >= next_reys:
             reys_check(state)
             next_reys = time.time() + REYS_EVERY
         if time.time() >= next_check:
-            one_round(state)
+            yangi = one_round(state)
             next_check = time.time() + CHECK_EVERY
         else:
             try:
@@ -1319,7 +1406,7 @@ def main():
                 print(f"javoblarni o'qib bo'lmadi: {e}")
                 time.sleep(10)
         now_state = json.dumps(state, sort_keys=True)
-        if now_state != saved and time.time() >= next_save:
+        if now_state != saved and (yangi or time.time() >= next_save):
             save_state(state)
             git_save()
             saved, next_save = now_state, time.time() + 600
