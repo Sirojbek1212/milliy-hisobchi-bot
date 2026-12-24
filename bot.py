@@ -25,6 +25,8 @@ from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 
+import uslub
+
 # ===================== SOZLAMALAR =====================
 BOT_TOKEN = os.environ["BOT_TOKEN"]
 ADMIN_CHAT_ID = int(os.environ["ADMIN_CHAT_ID"])   # sizning Telegram ID raqamingiz
@@ -281,29 +283,8 @@ BATAFSIL = re.compile(r"(batafsil|подробн|батафсил|batafsil o'qis
 
 
 def beautify(body, tags):
-    """Manba matnini o'z uslubimizda bezaydi."""
-    body = to_latin(body)
-    lines = [ln.strip() for ln in body.split("\n")]
-    lines = [ln for ln in lines if ln and not BATAFSIL.search(ln)
-             and not re.fullmatch(r"[\W_]+", ln)]
-    if not lines:
-        return ""
-    emoji = next((e for t, e in TEMA_EMOJI if t in tags), "📰")
-    title, rest = lines[0], lines[1:]
-    if len(title) > 160 and not rest:  # bitta uzun xatboshi — 1-gapni sarlavha qilamiz
-        m = re.match(r"(.{30,250}?[.!?])\s+(.*)", title, re.S)
-        if m:
-            title, rest = m.group(1), [m.group(2)]
-    title = title.strip(" .:-—")
-    out = [f"{emoji} <b>{html.escape(title, quote=False)}</b>", ""]
-    for ln in rest:
-        ln = html.escape(ln, quote=False)
-        if re.match(r"^[-–—•▪●*]\s*", ln):
-            ln = "▫️ " + re.sub(r"^[-–—•▪●*]\s*", "", ln)
-        elif re.match(r"^\d+[.)]\s", ln):
-            ln = "🔹 " + ln
-        out.append(ln)
-    return "\n".join(out).strip()
+    """Manba matnini o'z uslubimizda bezaydi (uslub.py). tags — post osti (footer)."""
+    return uslub.beza(to_latin(body), 1024 - uslub.uzunlik(tags) - 6)
 
 
 def make_tags(text):
@@ -322,9 +303,9 @@ def make_footer(text, channel, post_id, source_name):
 def compose(body_plain, footer, has_photo, pretty=None):
     """pretty — beautify() natijasi (HTML). Bo'lmasa oddiy matn ishlatiladi."""
     limit = 1024 if has_photo else 4096
-    room = limit - len(footer) - 5
+    room = limit - uslub.uzunlik(footer) - 5
     if pretty:
-        if len(pretty) <= room:
+        if uslub.uzunlik(pretty) <= room:
             return pretty + footer
         # uzun bo'lsa — HTML buzilmasligi uchun sarlavha + qisqa matn
         head, _, tail = pretty.partition("\n\n")
@@ -567,6 +548,12 @@ def draw_icon(img, kind, cx, cy, s):
 
 def news_card(title, tags, source, matn=""):
     """Yangilik uchun 1080x1080 mavzuli karta (PNG baytlari)."""
+    now = datetime.now(TASHKENT)
+    try:
+        return uslub.karta(title, "" if source == "Bank to'lov tizimi" else source, TARGET,
+                           f"{now.day}-{OYLAR[now.month - 1]}", _font, _wrap, matn)
+    except Exception as e:  # belgilar.zip topilmasa, oddiy karta chiziladi
+        print(f"mavzuli karta chiqmadi: {e}")
     import io
     from PIL import Image, ImageDraw
     label, c1, c2 = next(((l, a, b) for t, l, a, b in KARTA_TEMA if t in tags),
