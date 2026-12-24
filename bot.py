@@ -49,6 +49,8 @@ SOURCES = {
         "soliq", "buxgalter", "hisobot", "qqs", "ish haqi", "mehnat",
         "tadbirkor", "korxona", "bank", "kassa", "byudjet", "hisob",
     ]),
+    # Adliya vazirligi: hamma soha bo'yicha yozadi, faqat buxgalterga keraklisi olinadi
+    "huquqiyaxborot": ("Huquqiy axborot (Adliya vazirligi)", "HUQUQ"),
     # Prezident va Hukumat — faqat buxgalteriya/soliq/moliyaga oid postlar
     "shmirziyoyev": ("Prezident matbuot xizmati", "FISKAL"),
     "portal_gov_uz": ("Hukumat portali (gov.uz)", "FISKAL"),
@@ -86,6 +88,16 @@ FISKAL = [
     "налог", "ндс", "бухгалт", "бюджет", "зарплат", "льгот", "предприним",
     "пенси", "таможен", "штраф", "кредит", "ставк",
 ]
+# "Huquqiy axborot" uchun: soliq, ish haqi, mehnat, bojxona, tadbirkorlik mavzulari...
+HUQUQ_RE = re.compile(
+    r"\bsoli[qg]|\bqqs|qo.shilgan qiymat|buxgalter|moliyaviy hisobot|bojxona to.lov|"
+    r"mehnat (shartnoma|kodeks|ta.til|daftar)|mehnatga haq to.lash|eng kam ish haqi|"
+    r"ish beruvchi|bazaviy hisoblash miqdori (?:etib|\d)|hisobvaraq-faktura|"
+    r"onlayn-nazorat|kassa apparat|naqd pul|tadbirkorlik subyekt|\bpenya", re.I)
+# ...lekin bular kerak emas
+HUQUQ_YOQ = re.compile(
+    r"viktorina|quiz|tibbiyot|shifokor|ilmiy daraja|dissertatsiya|ipoteka|"
+    r"sanatoriy|jinoyat|nikoh|meros|batafsil video|migrant", re.I)
 CHECK_EVERY = 300
 # To'lov hujjatlarini qabul qilish vaqti ("reys") — tezkor, TASDIQSIZ joylanadi
 REYS_KANALLAR = ["Adham_Mirzaxmadov_buxgalteriya"]
@@ -160,7 +172,7 @@ HIKMATLAR = [
 
 # Manba kanal reklamasini olib tashlash uchun satrlar
 JUNK_LINE = re.compile(
-    r"(obuna bo.ling|kanalimiz|подпис|наш канал|t\.me/|@\w+bot\b)", re.I
+    r"(obuna bo.ling|kanalimiz|kanalga ulanish|каналга уланиш|подпис|наш канал|t\.me/|@\w+bot\b)", re.I
 )
 # ======================================================
 
@@ -227,6 +239,9 @@ def fetch_posts(channel):
 
 
 def clean_text(text, channel):
+    # "#2027_йил_1_январдан" — bu teg emas, xabarning muhim qismi
+    text = re.sub(r"#(\d{4})_(йил|yil)_(\d{1,2})_(\w+)",
+                  r"\1-\2 \3-\4:", text)
     text = re.sub(r"#\w+", "", text)                       # eski teglar
     text = re.sub(rf"@{channel}\b", "", text, flags=re.I)  # manba @nomi
     lines = [ln.rstrip() for ln in text.splitlines()]
@@ -872,6 +887,9 @@ def make_drafts(state):
                         or reys_parse(body) or not any(k in low for k in FISKAL + [
                             "buxgalter", "hisob", "faktura", "didox", "kassa",
                             "mehnat", "xodim", "bank"])):
+                    continue
+            elif keywords == "HUQUQ":
+                if not HUQUQ_RE.search(low) or HUQUQ_YOQ.search(low):
                     continue
             else:
                 kw = FISKAL if keywords == "FISKAL" else keywords
