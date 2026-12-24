@@ -15,7 +15,7 @@ MAVZULAR = [
     (r"markirovka|asl belgisi|\bgtin", "MARKIROVKA", "#063f46", "#12a594", "🏷️📦🥤📱"),
     (r"zargar|qimmatbaho metall|affinaj", "ZARGARLIK", "#4a1458", "#b04fc4", "💍💎⚖️🧾"),
     (r"benzin|yoqilg|suyultirilgan gaz|taksi|kuryer|yuk tash", "YOQILG'I VA TRANSPORT", "#7a2a05", "#f0861d", "⛽🚕🚚🧾"),
-    (r"chorva|qishloq xo.jalig|fermer|yer solig", "YER VA QISHLOQ XO'JALIGI", "#1b4d1e", "#6bab33", "🌾🐄🚜🏞️"),
+    (r"chorva|qishloq xo.jalig|fermer", "YER VA QISHLOQ XO'JALIGI", "#1b4d1e", "#6bab33", "🌾🐄🚜🏞️"),
     (r"texnik ish|server|axborot tizim|uzilish", "TEXNIK ISHLAR", "#1f2937", "#5b7083", "🛠️💻⏳🔌"),
     (r"so.nggi kun|oxirgi kun|eslatma|eslatadi|muddat", "MUDDATNI UNUTMANG", "#7b1231", "#ef5a4c", "⏰🔔📝⏳"),
     (r"korporativ karta|bank karta|korporativ bank", "KORPORATIV KARTA", "#152a72", "#4a7bf0", "💳🛒📱🧾"),
@@ -30,7 +30,7 @@ MAVZULAR = [
     (r"o.quv markaz|ta.lim|talaba|maktab|universitet", "TA'LIM", "#0f3a6b", "#4b93e6", "🎓📚🏫✏️"),
     (r"qarz ber|qarz shartnoma|\bkredit", "QARZ VA KREDIT", "#4a2511", "#c67b3a", "🤝💰📝🏦"),
     (r"jarima|penya|tekshiruv", "TEKSHIRUV VA JARIMA", "#5b1522", "#c8463f", "🔎📋⚖️💸"),
-    (r"mol-mulk|ko.chmas mulk|ijara", "MOL-MULK", "#4a2f10", "#c08a35", "🏠🔑📐🧾"),
+    (r"mol-mulk|yer solig|ko.chmas mulk|ijara", "MOL-MULK", "#4a2f10", "#c08a35", "🏠🔑📐🧾"),
     (r"\bqqs|qo.shilgan qiymat", "QQS", "#43206f", "#9a55d6", "🧮🧾🛒💰"),
     (r"foyda solig|aylanma", "KORXONA SOLIQLARI", "#143a63", "#3a88c8", "🏢📈🧮💰"),
     (r"viloyat|yig.ilish|investitsiya|iqtisodiyot", "IQTISODIYOT", "#0c4a5e", "#26a0b5", "🏙️📈🤝🏗️"),
@@ -126,7 +126,7 @@ def beza(matn, joy=760):
     if re.match(r"hurmatli\b", sar, re.I):
         m = mavzu("", matn.split("\n", 2)[-1])
         sar = {"TEXNIK ISHLAR": "Texnik ishlar: tizimda uzilish bo'lishi mumkin"}.get(m[1], "Muhim e'lon")
-    elif keyin and len(sar) < 28 and len(keyin[0]) < 170 and not ROYXAT.match(keyin[0]):
+    elif keyin and len(sar) < 28 and len(keyin[0]) < (240 if re.match(r"\d{4}-yil", sar) else 170) and not ROYXAT.match(keyin[0]):
         qosh = re.sub(rf"^(?:{BELGI}|\s)+", "", keyin.pop(0))
         sar = sar.rstrip(" :.") + ": " + qosh
     elif len(sar) > 150:  # sarlavhasi yo'q, bitta uzun xatboshi
@@ -134,7 +134,7 @@ def beza(matn, joy=760):
         if g:
             sar = g.group(1)
             keyin.insert(0, g.group(2))
-    sar = _bosh(sar).rstrip(" .:-—–")
+    sar = _bosh(sar).rstrip(" .:-—–;")
     asosiy = belgilar(m)[0]
     # --- bloklar: xatboshi yoki ro'yxat
     blok, i = [], 0
