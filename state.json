@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4967,
   "lexuzofficial": 4890,
-  "soliqnews": 22021,
+  "soliqnews": 22022,
   "centralbankuzbekistan": 13864,
   "shmirziyoyev": 38185,
   "portal_gov_uz": 43923,
@@ -68,13 +68,18 @@
   "buxgalterlarnimhmsgaotishauditorlarniyangitalablarvasifatnazoratikutmoqda2027202",
   "buxgalteruzeslatadi25dekabrsonggikun2026yilnoyabroyiuchunxodimlarningmehnatvazif",
   "soliqxizmatifaxriysiasamutdinovabdurahmonjamoliddinovichningvafotimunosabatibila",
-  "soliqqomitasiningsoddalashtirilganqqskimlaruchunqandaytartibdavanimalargaetiborb"
+  "soliqqomitasiningsoddalashtirilganqqskimlaruchunqandaytartibdavanimalargaetiborb",
+  "qqsningsoddalashtirilgantartibigaotishboyichaqollanmamysoliquzsoliqtolovchilarni"
  ],
  "morning_date": "2026-12-24",
  "matnlar": [
   [
    1798107979,
    "Soliq qo'mitasining “Soddalashtirilgan QQS: kimlar uchun, qanday tartibda va nimalarga eʼtibor berish kerak?” mavzusidagi matbuot anjumani boshlandi.\n\nJonli efir"
+  ],
+  [
+   1798108823,
+   "QQSning soddalashtirilgan tartibiga o'tish bo'yicha qo'llanma\n\nmy.soliq.uz soliq to'lovchilarning shaxsiy kabinetida “Qo'shilgan qiymat solig'i bo'yicha maxsus ro'yxatdan o'tkazish” xizmati orqali xabarnoma yuboriladi.\n\nSoliq to'lovchi tomonidan faqat faoliyat turidan umumiy ovqatlanish, savdo yoki xizmat ko'rsatish tanlanadi hamda xabarnomani yuborish tugmasi bosiladi.\n\nShunda, xabarnoma yuborilgan oydan keyingi oyning 1-sanasidan (dekabr oyida yuborilgan xabarnomalarga asosan 2027-yil 1-yanvardan) qo'shilgan qiymat solig'ini hisoblab chiqarish va to'lashning soddalashtirilgan tartibiga o'tiladi."
   ]
  ]
 }
