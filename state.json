@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4973,
   "lexuzofficial": 4890,
-  "soliqnews": 22036,
+  "soliqnews": 22037,
   "centralbankuzbekistan": 13879,
   "shmirziyoyev": 38209,
   "portal_gov_uz": 43933,
@@ -80,7 +80,8 @@
   "kelgusiyildanyoshlargazamonaviybilimvakasborgatadigantexnikumlaroquvmarkazlarita",
   "iqtisodiyotimizdayangisanoatsiyosatiboshlanadianiqstrategiyaasosida10tadrayverta",
   "ilmfanvainnovatsiyalaruchunsoliqvabojxonaimtiyozlarikengaytiriladioztexnologiyal",
-  "kelgusiyilimahallalarinfratuzilmasiga42trlnsomajratiladidoimiyishorinlariyaratis"
+  "kelgusiyilimahallalarinfratuzilmasiga42trlnsomajratiladidoimiyishorinlariyaratis",
+  "yashiriniqtisodiyotgaqarshikurashishyangibosqichgaolibchiqiladi2027yildanboshlab"
  ],
  "morning_date": "2026-12-25",
  "matnlar": [
@@ -131,9 +132,26 @@
   [
    1798187906,
    "Ilm-fan va innovatsiyalar uchun soliq va bojxona imtiyozlari kengaytiriladi\n\nO'z texnologiyalarimizni yaratish uchun tarmoqlar oldida turgan masalalarga ilmiy yechim topishda mahalliy olimlarga ko'proq buyurtma berish zarurligi ta’kidlandi.\n\nIlmiy izlanishdan tortib, uning natijalarini tijoratlashtirishgacha bo'lgan barcha jarayonlarga soliq va bojxona sohasida alohida huquqiy rejim joriy etiladi.\n\nТelegram |Facebook |YouTube| Instagram |X|Threads"
+  ],
+  [
+   1798191927,
+   "Yashirin iqtisodiyotga qarshi kurashish yangi bosqichga olib chiqiladi\n\n2027-yildan boshlab yashirin iqtisodiyotga qarshi kurashish bo'yicha masʼul organlar faoliyati mutlaqo yangi bosqichga olib chiqiladi.\n\nBunda asosiy eʼtibor faoliyatini qonuniylashtirgan tadbirkorlar sonining ortishi, rasmiy bandlikning o'sishi va yashirin iqtisodiyot ulushining qisqarishi kabi natijadorlik mezonlariga qaratiladi.\n\nShuningdek, yashirin iqtisodiyotga qarshi kurashishda sunʼiy intellekt imkoniyatlaridan keng foydalanib, zamonaviy tahlil va maʼlumotlar asosida xavf-xatarlarni aniqlash hamda ularning oldini olish tizimi takomillashtiriladi.\n\n Тelegram |Facebook |YouTube| Instagram |X|Threads"
   ]
  ],
- "navbat": [],
+ "navbat": [
+  {
+   "channel": "soliqnews",
+   "name": "Soliq qo'mitasi",
+   "body": "Yaşirin iqtisodiyotga qarşi kuraşiş yangi bosqiçga olib çiqiladi\n\n2027-yildan boşlab yaşirin iqtisodiyotga qarşi kuraşiş böyiça masʼul organlar faoliyati mutlaqo yangi bosqiçga olib çiqiladi.\n\nBunda asosiy eʼtibor faoliyatini qonuniylaştirgan tadbirkorlar sonining ortişi, rasmiy bandlikning ösişi va yaşirin iqtisodiyot uluşining qisqarişi kabi natijadorlik mezonlariga qaratiladi.\n\nŞuningdek, yaşirin iqtisodiyotga qarşi kuraşişda sunʼiy intellekt imkoniyatlaridan keng foydalanib, zamonaviy tahlil va maʼlumotlar asosida xavf-xatarlarni aniqlaş hamda ularning oldini oliş tizimi takomillaştiriladi.\n\n Тelegram |Facebook |YouTube| Instagram |X|Threads",
+   "ball": 5,
+   "t": 1798191927,
+   "kun": "2026-12-25",
+   "p": {
+    "id": 22037,
+    "photo": null
+   }
+  }
+ ],
  "nav_soni": 4,
  "nav_kun": "2026-12-25",
  "chiqmadi": [
