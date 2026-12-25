@@ -112,7 +112,7 @@ CHIQISH_VAQTI = ("09:30", "20:00")   # yangiliklar shu oraliqda chiqadi
 SHOSHILINCH = 11           # shundan yuqori ball: oraliq kutilmaydi, kuniga 1 ta ortiq ham mumkin
 ENG_KAM_BALL = 4           # bundan past balli post umuman navbatga olinmaydi
 NAVBAT_SOAT = 20           # navbatda shuncha soat turib chiqmasa, eskirgan hisoblanadi
-UZAYMADI_POSTI = False     # "to'lov vaqti uzaytirilmadi" posti (True bo'lsa yana chiqadi)
+UZAYMADI_POSTI = True      # "to'lov vaqti uzaytirilmadi" posti ham chiqadi
 # Kanalga keraksiz: tabrik, efir e'loni, so'rovnoma, uchrashuv...
 KERAKMAS_RE = re.compile(
     r"tabrikla|muborakbod|yubiley|faxriy unvon|ta'ziya|translyatsiya|jonli efir|matbuot anjumani|"
