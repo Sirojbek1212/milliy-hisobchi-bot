@@ -105,6 +105,31 @@ SOTUV_RE = re.compile(
     r"kursga yozil|kursimiz|ro.yxatdan o.tish\s*(>|havola)|joylar soni|tarifni tanla", re.I)
 SOTUVCHI = {"uz_buxgalter"}
 CHECK_EVERY = 300
+# ---- Kanalga kuniga nechta yangilik chiqadi ----
+KUNIGA = 4                 # kuniga ko'pi bilan shuncha yangilik (eng muhimlari)
+ORALIQ_DAQ = 150           # ikki yangilik orasidagi eng kam vaqt, daqiqa
+CHIQISH_VAQTI = ("09:30", "20:00")   # yangiliklar shu oraliqda chiqadi
+SHOSHILINCH = 11           # shundan yuqori ball: oraliq kutilmaydi, kuniga 1 ta ortiq ham mumkin
+ENG_KAM_BALL = 4           # bundan past balli post umuman navbatga olinmaydi
+NAVBAT_SOAT = 20           # navbatda shuncha soat turib chiqmasa, eskirgan hisoblanadi
+UZAYMADI_POSTI = False     # "to'lov vaqti uzaytirilmadi" posti (True bo'lsa yana chiqadi)
+# Kanalga keraksiz: tabrik, efir e'loni, so'rovnoma, uchrashuv...
+KERAKMAS_RE = re.compile(
+    r"tabrikla|muborakbod|yubiley|faxriy unvon|ta'ziya|translyatsiya|jonli efir|matbuot anjumani|"
+    r"ochiq muloqot|so'rovnoma|hamjamiyat|ishtirok etishga taklif|vakansiya|ishga taklif|"
+    r"tashrif buyur|delegatsiya|memorandum|forum|sport|musobaqa|konsert", re.I)
+BALLAR = [
+    (4, r"\bqonun\b|qonuni|qaror|farmon|\b(pf|pq|vmq)\b|kuchga kir|o'zgartirish kirit|joriy etil|yangi tartib|bekor qilin"),
+    (3, r"so'nggi kun|oxirgi kun|muddat|gacha (topshir|to'la)|uzaytiril|kechiktirmay"),
+    (3, r"\bqqs|qo'shilgan qiymat|daromad soli|ijtimoiy soli|foyda soli|aylanma soli|aylanmadan|mol-mulk soli"),
+    (3, r"ish haqi|bazaviy hisoblash|\bbhm\b|asosiy stavka|mehnat shartnoma|ta'til"),
+    (2, r"hisobot|faktura|buxgalter"),
+    (2, r"bhms|mhms|auditor"),
+    (2, r"jarima|penya|imtiyoz|qo'llanma|markirovka|kassa apparat|onlayn-nazorat|qaytaril|kamay|oshiril"),
+    (1, r"2027"),
+    (-4, r"loyiha|konsepsiya|konseptual|strategiya|muhokama"),
+    (-3, r"firibgar|soxta|inflyatsiya ko'rsatkich|sovuq suv"),
+]
 # To'lov hujjatlarini qabul qilish vaqti ("reys") — tezkor, TASDIQSIZ joylanadi
 REYS_KANALLAR = ["Adham_Mirzaxmadov_buxgalteriya"]
 REYS_EVERY = 60            # soniyada bir tekshirish (ish kunlari 14:00–19:30)          # manbalarni necha soniyada bir tekshirish
@@ -838,6 +863,71 @@ def yaqinda_chiqqan(state):
     return matn
 
 
+# ---------------- navbat: kuniga faqat eng muhimlari ----------------
+def ball(text):
+    """Yangilik buxgalterga qanchalik muhim? Keraksiz bo'lsa -99."""
+    t = re.sub(r"[ʻʼ‘’`ʿ]", "'", to_latin(text).lower())
+    if KERAKMAS_RE.search(t[:1200]):
+        return -99
+    return sum(b for b, pat in BALLAR if re.search(pat, t[:1200]))
+
+
+def navbatdan_chiqar(state):
+    """Navbatdagi eng muhim yangilikni, vaqti kelgan bo'lsa, kanalga chiqaradi."""
+    navbat = state.setdefault("navbat", [])
+    now, hozir = datetime.now(TASHKENT), time.time()
+    kun = now.strftime("%Y-%m-%d")
+    if state.get("nav_kun") != kun:
+        # 25-dekabrda eski tartibda allaqachon bir nechta post chiqqan edi
+        state["nav_soni"] = 3 if kun == "2026-12-25" and "nav_kun" not in state else 0
+        state["nav_kun"] = kun
+    qolgan, tashlandi = [], state.setdefault("chiqmadi", [])
+    for x in navbat:
+        # "bugun oxirgi kun" degan eslatma ertasiga chiqmasin
+        shu_kun = re.search(r"so.nggi kun|oxirgi kun|\bbugun", to_latin(x["body"]).lower())
+        eski = hozir - x["t"] > NAVBAT_SOAT * 3600 or (shu_kun and x["kun"] != kun)
+        if eski:
+            tashlandi.append([x["channel"], x["p"]["id"], x["name"], to_latin(sarlavha_qismi(x["body"]))[:110]])
+        else:
+            qolgan.append(x)
+    navbat[:] = qolgan
+    del tashlandi[:-40]
+    # kechqurun: chiqmagan yangiliklar ro'yxati faqat adminga, ovozsiz
+    if now.strftime("%H:%M") >= "20:15" and state.get("royxat_kun") != kun:
+        state["royxat_kun"] = kun
+        ro = tashlandi + [[x["channel"], x["p"]["id"], x["name"], to_latin(sarlavha_qismi(x["body"]))[:110]] for x in navbat]
+        if ro:
+            try:
+                tg("sendMessage", chat_id=ADMIN_CHAT_ID, parse_mode="HTML", disable_notification=True,
+                   disable_web_page_preview=True, text="📋 Bugun kanalga chiqmagan yangiliklar:\n\n" + "\n".join(
+                       f"• <a href=\"https://t.me/{c}/{i}\">{html.escape(t)}</a>" for c, i, n, t in ro[-15:]))
+            except Exception as e:
+                print(f"ro'yxat yuborilmadi: {e}")
+        tashlandi.clear()
+    if not navbat or not (CHIQISH_VAQTI[0] <= now.strftime("%H:%M") <= CHIQISH_VAQTI[1]):
+        return 0
+    x = max(navbat, key=lambda q: (q["ball"], q["t"]))
+    tez = x["ball"] >= SHOSHILINCH
+    if state["nav_soni"] >= KUNIGA + (1 if tez else 0):
+        return 0
+    if not tez and hozir - state.get("nav_oxirgi", 0) < ORALIQ_DAQ * 60:
+        return 0
+    navbat.remove(x)
+    key = f"{x['channel']}-{x['p']['id']}"
+    try:
+        auto_publish(state, key, x["channel"], x["name"], x["p"], x["body"])
+    except Exception as e:
+        print(f"[{key}] yuborilmadi: {e}")
+        x["urin"] = x.get("urin", 0) + 1
+        if x["urin"] < 3:
+            navbat.append(x)
+        return 0
+    state["nav_soni"] += 1
+    state["nav_oxirgi"] = int(hozir)
+    print(f"[{key}] kanalga joylandi (ball {x['ball']}, bugun {state['nav_soni']}-yangilik)")
+    return 1
+
+
 def auto_publish(state, key, channel, name, p, body):
     """Yangilikni darhol kanalga o'zimizning kartamiz bilan joylaydi."""
     footer = make_footer(to_latin(body), channel, p["id"], name)
@@ -936,9 +1026,20 @@ def make_drafts(state):
                     otkazildi_xabari(channel, p, name, body)
                 seen.append(fp)
                 continue
+            b = ball(body)
+            if AUTO_PUBLISH and b < ENG_KAM_BALL:
+                print(f"[{key}] muhim emas (ball {b}) — o'tkazildi")
+                seen.append(fp)
+                if b > -99:
+                    state.setdefault("chiqmadi", []).append(
+                        [channel, p["id"], name, to_latin(sarlavha_qismi(body))[:110]])
+                continue
             try:
                 if AUTO_PUBLISH:
-                    auto_publish(state, key, channel, name, p, body)
+                    state.setdefault("navbat", []).append(dict(
+                        channel=channel, name=name, body=body, ball=b, t=int(time.time()),
+                        kun=datetime.now(TASHKENT).strftime("%Y-%m-%d"),
+                        p={"id": p["id"], "photo": None}))
                 else:
                     send_draft(state, key, channel, name, p, body)
             except Exception as e:
@@ -949,8 +1050,11 @@ def make_drafts(state):
             state.setdefault("matnlar", []).append([int(time.time()), to_latin(body)[:900]])
             eskilar.append(body)
             made += 1
-            print(f"[{key}] {'kanalga joylandi' if AUTO_PUBLISH else 'qoralama sizga yuborildi'}")
-            time.sleep(2)
+            print(f"[{key}] {f'navbatga olindi (ball {b})' if AUTO_PUBLISH else 'qoralama sizga yuborildi'}")
+            if not AUTO_PUBLISH:
+                time.sleep(2)
+    if AUTO_PUBLISH:
+        made += navbatdan_chiqar(state)
     return made
 
 
@@ -1395,7 +1499,7 @@ def reys_check(state):
             if d.strftime("%Y-%m-%d") != today:
                 continue
             r = reys_parse(p["text"])
-            if not r:
+            if not r or (r[0] == "no" and not UZAYMADI_POSTI):
                 continue
             key = f"{today}|{r[0]}|{r[1]}"
             if key in done:
