@@ -2,8 +2,8 @@
  "last": {
   "uz_buxgalter": 4973,
   "lexuzofficial": 4890,
-  "soliqnews": 22035,
-  "centralbankuzbekistan": 13866,
+  "soliqnews": 22036,
+  "centralbankuzbekistan": 13879,
   "shmirziyoyev": 38205,
   "portal_gov_uz": 43933,
   "murod_muhamedjanov": 1883,
@@ -87,7 +87,8 @@
   "boshturgandavlatbinolarixususiymaktabochishuchun10yilgabepulijaragaberiladibinos",
   "kelgusiyildanyoshlargazamonaviybilimvakasborgatadigantexnikumlaroquvmarkazlarita",
   "iqtisodiyotimizdayangisanoatsiyosatiboshlanadianiqstrategiyaasosida10tadrayverta",
-  "ilmfanvainnovatsiyalaruchunsoliqvabojxonaimtiyozlarikengaytiriladioztexnologiyal"
+  "ilmfanvainnovatsiyalaruchunsoliqvabojxonaimtiyozlarikengaytiriladioztexnologiyal",
+  "kelgusiyilimahallalarinfratuzilmasiga42trlnsomajratiladidoimiyishorinlariyaratis"
  ],
  "morning_date": "2026-12-25",
  "matnlar": [
@@ -179,6 +180,12 @@
    22034,
    "Soliq qo'mitasi",
    "Iqtisodiyotimizda “yangi sanoat” siyosati boshlanadi Aniq strategiya asosida 10 ta “drayver” tarmoqda katta na"
+  ],
+  [
+   "soliqnews",
+   22036,
+   "Soliq qo'mitasi",
+   "Kelgusi yili mahallalar infratuzilmasiga 42 trln so'm ajratiladi. Doimiy ish o'rinlari yaratish uchun “Mingta "
   ]
  ],
  "nav_oxirgi": 1798187910
