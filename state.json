@@ -162,18 +162,6 @@
    }
   },
   {
-   "channel": "soliqnews",
-   "name": "Soliq qo'mitasi",
-   "body": "3,5 SOATLIK MUROJAAT — XALQ DARDI, YURT TAQDIRI VA KELAJAK MASʼULIYATI!\n\n3,5 soat... Aytişga oson. Ammo şu vaqt davomida xalq dardini, mamlakat taqdirini, har bir soha va yönalişning buguni hamda ertangi kunini yurakdan his etib, jonkuyarlik bilan sözlaş uçun, nazarimda, avvalo, ulkan iroda, kuçli masʼuliyat va haqiqiy xalqparvarlik kerak.\n\nBir muddat oldin Prezidentimiz Şavkat Mirziyoyevning xalqimiz va jamoatçilikka Murojaatnomasini tingladim.\n\nTöğrisi, har bir fikr, har bir taʼkid, har bir vazifani diqqat bilan kuzatar ekanman, davlat rahbarining mamlakat taqdiriga, islohotlar samarasiga va insonlar hayotiga bunçalik daxldorlik bilan yondaşayotganini qalban his qildim. Bu menda nafaqat hurmat, balki öz işim va masʼuliyatimga nisbatan yanada çuqurroq mulohaza uyğotdi.\n\nNazarimda, rahbarning har bir sözida tafakkur, har bir nigohida masʼuliyat, har bir imo-işorasida esa yurt taqdiriga daxldorlik va xalq oldidagi yuksak masʼuliyat mujassam.\n\nAyniqsa, qonunga itoat, qatʼiy intizom, masʼuliyat va şukronalik tuyğusini yuksaltiriş borasidagi taʼkidlar men uçun alohida ahamiyat kasb etdi. Zero, taraqqiyotning mustahkam poydevori — qonun ustuvorligi, adolatli boşqaruv va har bir insonning öz vazifasiga vijdonan yondaşişidir.\n\nMen ham uşbu ulkan davlat tizimida öz örniga va masʼuliyatiga ega bölgan kiçik bir rahbar sifatida bir haqiqatni yanada teran angladim: rahbarlikning qadri lavozim bilan emas, el-yurt manfaati yölida sarflangan mehnat va zimmaga olingan masʼuliyat bilan ölçanadi.\n\nŞu bois, mening ham oldimda aniq maqsad bor: bor kuç-ğayratim, bilim va tajribamni yurtimiz taraqqiyotiga, inson qadrini uluğlaşga, adolatli, şaffof va zamonaviy soliq tizimini takomillaştirişga safarbar etiş.\n\nBu yölda har bir vazifani şunçaki xizmat majburiyati emas, balki Vatan oldidagi burçim deb bilaman. Toki kuç-quvvatim bor ekan, oxirgi nafasimga qadar halol mehnat qiliş, tizim rivojiga munosib hissa qöşiş va xalq işonçini oqlaşni özim uçun şaraf deb hisoblayman.\n\nPrezidentimizning fidoyiligi, yurt taqdiriga daxldorligi va islohotlarga bölgan qatʼiy irodasi biz uçun hamişa ibrat maktabi bölişi kerak.\n\nZero, yurt rahbariga sadoqat — uning sözlarini takrorlaşda emas, belgilab bergan ezgu maqsadlarini halol mehnat, qatʼiy intizom va amaliy natijalar bilan röyobga çiqarişdadir.\n\nYurtimiz tinç, xalqimiz rozi, islohotlarimiz bardavom bölsin! Prezidentimizga mamlakatimiz taraqqiyoti yölida kuç-quvvat, mustahkam soğlik va ulkan zafarlar tilayman!\n\nTÖRABEK TÖRAYEV\nSoliq qömitasi Inson resurslarini rivojlantiriş va boşqariş departamenti direktori\n\nТelegram |Facebook |YouTube| Instagram |X|Threads",
-   "ball": 7,
-   "t": 1798196586,
-   "kun": "2026-12-25",
-   "p": {
-    "id": 22038,
-    "photo": null
-   }
-  },
-  {
    "channel": "uz_buxgalter",
    "name": "Buxgalter.uz",
    "body": "📕 50-сонли МҲМС «Харидорлар билан тузилган шартномалар бўйича тушум ва харажатлар ҳисоби» (24.12.2026 й. АВ рўйхат рақами 4001) янги стандарти қабул қилинди.\n\n🗓 У 2028 йил 1 январдан кучга кириб, 2-сон БҲМС ва 17-сон БҲМСнинг ўрнини босади. 2027 йилда тушумни амалдаги қоидалар бўйича ҳисобга оламиз.\n\n🔖 Даромадлар бухгалтерия ҳисобида қандай акс эттирилади > > >\n\n🔖 Алоҳида ҳолларда реализация қилишдан олинган даромад қандай аниқланади > > >\n\n🔖 Пудратчи бухгалтерия ҳисобини қандай юритиши керак > > >\n\n🔖 Товарлар ҳақини бўлиб-бўлиб ёки кечиктириб тўлаш шарти билан сотишни қандай ҳисобга олиш керак > > >\n\n‼️ Илгари қабул қилинган барча стандартлар buxgalter.uz сайтида мавжуд. 50-сон МҲМС ҳам яқинда унда жойлаштирилади:\n\n👉 Папкага ўтиш > > >",
@@ -198,9 +186,16 @@
    }
   }
  ],
- "nav_soni": 4,
- "nav_kun": "2026-12-25",
- "chiqmadi": [],
+ "nav_soni": 0,
+ "nav_kun": "2026-12-26",
+ "chiqmadi": [
+  [
+   "soliqnews",
+   22038,
+   "Soliq qo'mitasi",
+   "3,5 SOATLIK MUROJAAT — XALQ DARDI, YURT TAQDIRI VA KELAJAK MASʼULIYATI! 3,5 soat... Aytishga oson. Ammo shu va"
+  ]
+ ],
  "nav_oxirgi": 1798187910,
  "royxat_kun": "2026-12-25"
 }
