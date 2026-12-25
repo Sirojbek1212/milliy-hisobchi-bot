@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4977,
   "lexuzofficial": 4890,
-  "soliqnews": 22038,
+  "soliqnews": 22039,
   "centralbankuzbekistan": 13883,
   "shmirziyoyev": 38223,
   "portal_gov_uz": 43933,
@@ -77,7 +77,8 @@
   "35soatlikmurojaatxalqdardiyurttaqdirivakelajakmasuliyati35soataytishgaosonammosh",
   "kodniekontrakttizimidayangishartnomalarniroyxatdanotkazishdakorsatishkerakboladi",
   "soliqilovasidayangixizmatkorporativkartaorqalicheklarniroyxatdanotkazishimkoniya",
-  "50sonlimhmsxaridorlarbilantuzilganshartnomalarboyichatushumvaxarajatlarhisobi241"
+  "50sonlimhmsxaridorlarbilantuzilganshartnomalarboyichatushumvaxarajatlarhisobi241",
+  "2027yil1maygaqadartaksihaydovchilarikuryerlarvayuktashuvchilargabenzinhamdagazxa"
  ],
  "morning_date": "2026-12-25",
  "matnlar": [
@@ -140,6 +141,10 @@
   [
    1798204430,
    "📕 50-sonli MHMS «Xaridorlar bilan tuzilgan shartnomalar bo'yicha tushum va xarajatlar hisobi» (24.12.2026 y. AV ro'yxat raqami 4001) yangi standarti qabul qilindi.\n\n🗓 U 2028 yil 1 yanvardan kuchga kirib, 2-son BHMS va 17-son BHMSning o'rnini bosadi. 2027 yilda tushumni amaldagi qoidalar bo'yicha hisobga olamiz.\n\n🔖 Daromadlar buxgalteriya hisobida qanday aks ettiriladi > > >\n\n🔖 Alohida hollarda realizasiya qilishdan olingan daromad qanday aniqlanadi > > >\n\n🔖 Pudratchi buxgalteriya hisobini qanday yuritishi kerak > > >\n\n🔖 Tovarlar haqini bo'lib-bo'lib yoki kechiktirib to'lash sharti bilan sotishni qanday hisobga olish kerak > > >\n\n‼️ Ilgari qabul qilingan barcha standartlar buxgalter.uz saytida mavjud. 50-son MHMS ham yaqinda unda joylashtiriladi:\n\n👉 Papkaga o'tish > > >"
+  ],
+  [
+   1798207279,
+   "2027-yil 1-mayga qadar taksi haydovchilari, kuryerlar va yuk tashuvchilarga benzin hamda gaz xaridi uchun to'langan QQS qaytariladi\n\nBuning uchun yoqilg'i xaridiga oid cheklarni \"Soliq\" mobil ilovasi orqali ro'yxatdan o'tkazish kifoya.\n\nBosqichma-bosqich yo'riqnoma videoda\n\nТelegram |Facebook |YouTube| Instagram |X|Threads"
   ]
  ],
  "navbat": [
@@ -176,6 +181,18 @@
    "kun": "2026-12-25",
    "p": {
     "id": 4976,
+    "photo": null
+   }
+  },
+  {
+   "channel": "soliqnews",
+   "name": "Soliq qo'mitasi",
+   "body": "2027-yil 1-mayga qadar taksi haydovçilari, kuryerlar va yuk taşuvçilarga benzin hamda gaz xaridi uçun tölangan QQS qaytariladi\n\nBuning uçun yoqilği xaridiga oid çeklarni \"Soliq\" mobil ilovasi orqali röyxatdan ötkaziş kifoya.\n\nBosqiçma-bosqiç yöriqnoma videoda\n\nТelegram |Facebook |YouTube| Instagram |X|Threads",
+   "ball": 6,
+   "t": 1798207279,
+   "kun": "2026-12-25",
+   "p": {
+    "id": 22039,
     "photo": null
    }
   }
