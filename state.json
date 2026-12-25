@@ -1,6 +1,6 @@
 {
  "last": {
-  "uz_buxgalter": 4973,
+  "uz_buxgalter": 4974,
   "lexuzofficial": 4890,
   "soliqnews": 22038,
   "centralbankuzbekistan": 13883,
@@ -9,7 +9,7 @@
   "murod_muhamedjanov": 1883,
   "Adham_Mirzaxmadov_buxgalteriya": 5535,
   "Akbarbek_Mustaqimov": 1594,
-  "huquqiyaxborot": 20911
+  "huquqiyaxborot": 20912
  },
  "drafts": {
   "elon-yangi-nom": {
@@ -82,7 +82,8 @@
   "ilmfanvainnovatsiyalaruchunsoliqvabojxonaimtiyozlarikengaytiriladioztexnologiyal",
   "kelgusiyilimahallalarinfratuzilmasiga42trlnsomajratiladidoimiyishorinlariyaratis",
   "yashiriniqtisodiyotgaqarshikurashishyangibosqichgaolibchiqiladi2027yildanboshlab",
-  "35soatlikmurojaatxalqdardiyurttaqdirivakelajakmasuliyati35soataytishgaosonammosh"
+  "35soatlikmurojaatxalqdardiyurttaqdirivakelajakmasuliyati35soataytishgaosonammosh",
+  "kodniekontrakttizimidayangishartnomalarniroyxatdanotkazishdakorsatishkerakboladi"
  ],
  "morning_date": "2026-12-25",
  "matnlar": [
@@ -213,6 +214,12 @@
    22036,
    "Soliq qo'mitasi",
    "Kelgusi yili mahallalar infratuzilmasiga 42 trln so'm ajratiladi. Doimiy ish o'rinlari yaratish uchun “Mingta "
+  ],
+  [
+   "uz_buxgalter",
+   4974,
+   "Buxgalter.uz",
+   "Kodni E-kontrakt tizimida yangi shartnomalarni ro'yxatdan o'tkazishda ko'rsatish kerak bo'ladi. Qaysi kod mos "
   ]
  ],
  "nav_oxirgi": 1798187910
