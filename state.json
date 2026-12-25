@@ -1,6 +1,6 @@
 {
  "last": {
-  "uz_buxgalter": 4974,
+  "uz_buxgalter": 4977,
   "lexuzofficial": 4890,
   "soliqnews": 22038,
   "centralbankuzbekistan": 13883,
@@ -9,18 +9,9 @@
   "murod_muhamedjanov": 1883,
   "Adham_Mirzaxmadov_buxgalteriya": 5536,
   "Akbarbek_Mustaqimov": 1594,
-  "huquqiyaxborot": 20912
+  "huquqiyaxborot": 20913
  },
- "drafts": {
-  "elon-yangi-nom": {
-   "msg_id": 34,
-   "body": "",
-   "footer": "\n\n#buxgalteriya #yangilik\n✅ Obuna bo'ling 👉 @buxgalter_sherbutayev",
-   "pretty": "📢 <b>Hurmatli hamkasblar!</b>\n\n«Milliy Hisobchi» kanali endi <b>Siroj Sherbutayev | Buxgalter</b> deb nomlanadi.\n\nNomi o'zgardi, mavzu o'sha: soliq, hisobot va buxgalteriya yangiliklari, kadrlar hujjatlari. Tez orada tayyor shablonlar ham bo'ladi.\n\nSavolingiz bo'lsa, izohda yozing 👇",
-   "photo": "AgACAgIAAxkDAAMiaypxLpaw3guOerRvcu3cQBOYfZMAAl4oaxset1hJXZmM8ZNNPMQBAAMCAAN3AAM9BA",
-   "created": 1797943599.016684
-  }
- },
+ "drafts": {},
  "offset": 861001582,
  "kurs_date": "25.12.2026",
  "reys_done": [
@@ -84,7 +75,9 @@
   "kelgusiyilimahallalarinfratuzilmasiga42trlnsomajratiladidoimiyishorinlariyaratis",
   "yashiriniqtisodiyotgaqarshikurashishyangibosqichgaolibchiqiladi2027yildanboshlab",
   "35soatlikmurojaatxalqdardiyurttaqdirivakelajakmasuliyati35soataytishgaosonammosh",
-  "kodniekontrakttizimidayangishartnomalarniroyxatdanotkazishdakorsatishkerakboladi"
+  "kodniekontrakttizimidayangishartnomalarniroyxatdanotkazishdakorsatishkerakboladi",
+  "soliqilovasidayangixizmatkorporativkartaorqalicheklarniroyxatdanotkazishimkoniya",
+  "50sonlimhmsxaridorlarbilantuzilganshartnomalarboyichatushumvaxarajatlarhisobi241"
  ],
  "morning_date": "2026-12-25",
  "matnlar": [
@@ -143,6 +136,10 @@
   [
    1798196586,
    "3,5 SOATLIK MUROJAAT — XALQ DARDI, YURT TAQDIRI VA KELAJAK MASʼULIYATI!\n\n3,5 soat... Aytishga oson. Ammo shu vaqt davomida xalq dardini, mamlakat taqdirini, har bir soha va yo'nalishning buguni hamda ertangi kunini yurakdan his etib, jonkuyarlik bilan so'zlash uchun, nazarimda, avvalo, ulkan iroda, kuchli masʼuliyat va haqiqiy xalqparvarlik kerak.\n\nBir muddat oldin Prezidentimiz Shavkat Mirziyoyevning xalqimiz va jamoatchilikka Murojaatnomasini tingladim.\n\nTo'g'risi, har bir fikr, har bir taʼkid, har bir vazifani diqqat bilan kuzatar ekanman, davlat rahbarining mamlakat taqdiriga, islohotlar samarasiga va insonlar hayotiga bunchalik daxldorlik bilan yondashayotganini qalban his qildim. Bu menda nafaqat hurmat, balki o'z ishim va masʼuliyatimga nisbatan yanada chuqurroq mulohaza uyg'otdi.\n\nNazarimda, rahbarning har bir so'zida tafakkur, har bir nigohida masʼuliyat, har bir imo-ishorasida "
+  ],
+  [
+   1798204430,
+   "📕 50-sonli MHMS «Xaridorlar bilan tuzilgan shartnomalar bo'yicha tushum va xarajatlar hisobi» (24.12.2026 y. AV ro'yxat raqami 4001) yangi standarti qabul qilindi.\n\n🗓 U 2028 yil 1 yanvardan kuchga kirib, 2-son BHMS va 17-son BHMSning o'rnini bosadi. 2027 yilda tushumni amaldagi qoidalar bo'yicha hisobga olamiz.\n\n🔖 Daromadlar buxgalteriya hisobida qanday aks ettiriladi > > >\n\n🔖 Alohida hollarda realizasiya qilishdan olingan daromad qanday aniqlanadi > > >\n\n🔖 Pudratchi buxgalteriya hisobini qanday yuritishi kerak > > >\n\n🔖 Tovarlar haqini bo'lib-bo'lib yoki kechiktirib to'lash sharti bilan sotishni qanday hisobga olish kerak > > >\n\n‼️ Ilgari qabul qilingan barcha standartlar buxgalter.uz saytida mavjud. 50-son MHMS ham yaqinda unda joylashtiriladi:\n\n👉 Papkaga o'tish > > >"
   ]
  ],
  "navbat": [
@@ -167,6 +164,18 @@
    "kun": "2026-12-25",
    "p": {
     "id": 22038,
+    "photo": null
+   }
+  },
+  {
+   "channel": "uz_buxgalter",
+   "name": "Buxgalter.uz",
+   "body": "📕 50-сонли МҲМС «Харидорлар билан тузилган шартномалар бўйича тушум ва харажатлар ҳисоби» (24.12.2026 й. АВ рўйхат рақами 4001) янги стандарти қабул қилинди.\n\n🗓 У 2028 йил 1 январдан кучга кириб, 2-сон БҲМС ва 17-сон БҲМСнинг ўрнини босади. 2027 йилда тушумни амалдаги қоидалар бўйича ҳисобга оламиз.\n\n🔖 Даромадлар бухгалтерия ҳисобида қандай акс эттирилади > > >\n\n🔖 Алоҳида ҳолларда реализация қилишдан олинган даромад қандай аниқланади > > >\n\n🔖 Пудратчи бухгалтерия ҳисобини қандай юритиши керак > > >\n\n🔖 Товарлар ҳақини бўлиб-бўлиб ёки кечиктириб тўлаш шарти билан сотишни қандай ҳисобга олиш керак > > >\n\n‼️ Илгари қабул қилинган барча стандартлар buxgalter.uz сайтида мавжуд. 50-сон МҲМС ҳам яқинда унда жойлаштирилади:\n\n👉 Папкага ўтиш > > >",
+   "ball": 9,
+   "t": 1798204430,
+   "kun": "2026-12-25",
+   "p": {
+    "id": 4976,
     "photo": null
    }
   }
@@ -221,6 +230,12 @@
    4974,
    "Buxgalter.uz",
    "Kodni E-kontrakt tizimida yangi shartnomalarni ro'yxatdan o'tkazishda ko'rsatish kerak bo'ladi. Qaysi kod mos "
+  ],
+  [
+   "uz_buxgalter",
+   4975,
+   "Buxgalter.uz",
+   "«Soliq» ilovasida yangi xizmat – «Korporativ karta orqali cheklarni ro'yxatdan o'tkazish» imkoniyati paydo bo'"
   ]
  ],
  "nav_oxirgi": 1798187910
