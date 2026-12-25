@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4973,
   "lexuzofficial": 4890,
-  "soliqnews": 22034,
+  "soliqnews": 22035,
   "centralbankuzbekistan": 13866,
   "shmirziyoyev": 38201,
   "portal_gov_uz": 43933,
@@ -86,7 +86,8 @@
   "prezidentshavkatmirziyoyev2027yilnisifatlitalimvailgorilmfanyilidebelonqildiтele",
   "boshturgandavlatbinolarixususiymaktabochishuchun10yilgabepulijaragaberiladibinos",
   "kelgusiyildanyoshlargazamonaviybilimvakasborgatadigantexnikumlaroquvmarkazlarita",
-  "iqtisodiyotimizdayangisanoatsiyosatiboshlanadianiqstrategiyaasosida10tadrayverta"
+  "iqtisodiyotimizdayangisanoatsiyosatiboshlanadianiqstrategiyaasosida10tadrayverta",
+  "ilmfanvainnovatsiyalaruchunsoliqvabojxonaimtiyozlarikengaytiriladioztexnologiyal"
  ],
  "morning_date": "2026-12-25",
  "matnlar": [
@@ -133,10 +134,14 @@
   [
    1798177718,
    "Elektromobilda faoliyat yurituvchi o'zini o'zi band qilgan haydovchilar uchun ijtimoiy soliq miqdori kamayadi\n\nТelegram |Facebook |YouTube| Instagram |X|Threads"
+  ],
+  [
+   1798187906,
+   "Ilm-fan va innovatsiyalar uchun soliq va bojxona imtiyozlari kengaytiriladi\n\nO'z texnologiyalarimizni yaratish uchun tarmoqlar oldida turgan masalalarga ilmiy yechim topishda mahalliy olimlarga ko'proq buyurtma berish zarurligi ta’kidlandi.\n\nIlmiy izlanishdan tortib, uning natijalarini tijoratlashtirishgacha bo'lgan barcha jarayonlarga soliq va bojxona sohasida alohida huquqiy rejim joriy etiladi.\n\nТelegram |Facebook |YouTube| Instagram |X|Threads"
   ]
  ],
  "navbat": [],
- "nav_soni": 3,
+ "nav_soni": 4,
  "nav_kun": "2026-12-25",
  "chiqmadi": [
   [
@@ -175,5 +180,6 @@
    "Soliq qo'mitasi",
    "Iqtisodiyotimizda “yangi sanoat” siyosati boshlanadi Aniq strategiya asosida 10 ta “drayver” tarmoqda katta na"
   ]
- ]
+ ],
+ "nav_oxirgi": 1798187910
 }
