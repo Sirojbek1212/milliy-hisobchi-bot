@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4977,
   "lexuzofficial": 4890,
-  "soliqnews": 22041,
+  "soliqnews": 22042,
   "centralbankuzbekistan": 13884,
   "shmirziyoyev": 38240,
   "portal_gov_uz": 43933,
@@ -82,7 +82,8 @@
   "shubilanbirga247rejimidaishlovchiavtomatlashtirilganvalyutaayirboshlashbankomatl",
   "xaridorlarbilantuzilganshartnomalarboyichatushumvaxarajatlarhisobitartibibelgila",
   "tadbirkorbirvaqtningozidahamishlabchiqarishhamsavdobilanshugullansaqoshilganqiym",
-  "kichiktadbirkorliksubyektlarigaqoshilganqiymatsoliginihisoblashvatolashningsodda"
+  "kichiktadbirkorliksubyektlarigaqoshilganqiymatsoliginihisoblashvatolashningsodda",
+  "soliqqomitasidayilsarhisobifidoyimehnatvayuksaknatijalaretirofetildiharbiryutuqo"
  ],
  "morning_date": "2026-12-26",
  "matnlar": [
@@ -199,6 +200,12 @@
    22037,
    "Soliq qo'mitasi",
    "Yashirin iqtisodiyotga qarshi kurashish yangi bosqichga olib chiqiladi 2027-yildan boshlab yashirin iqtisodiyo"
+  ],
+  [
+   "soliqnews",
+   22042,
+   "Soliq qo'mitasi",
+   "Soliq qo'mitasida yil sarhisobi: fidoyi mehnat va yuksak natijalar e’tirof etildi Har bir yutuq ortida albatta"
   ]
  ],
  "nav_oxirgi": 1798268532,
