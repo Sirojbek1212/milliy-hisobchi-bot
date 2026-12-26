@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4977,
   "lexuzofficial": 4890,
-  "soliqnews": 22039,
+  "soliqnews": 22040,
   "centralbankuzbekistan": 13884,
   "shmirziyoyev": 38239,
   "portal_gov_uz": 43933,
@@ -80,7 +80,8 @@
   "50sonlimhmsxaridorlarbilantuzilganshartnomalarboyichatushumvaxarajatlarhisobi241",
   "2027yil1maygaqadartaksihaydovchilarikuryerlarvayuktashuvchilargabenzinhamdagazxa",
   "shubilanbirga247rejimidaishlovchiavtomatlashtirilganvalyutaayirboshlashbankomatl",
-  "xaridorlarbilantuzilganshartnomalarboyichatushumvaxarajatlarhisobitartibibelgila"
+  "xaridorlarbilantuzilganshartnomalarboyichatushumvaxarajatlarhisobitartibibelgila",
+  "tadbirkorbirvaqtningozidahamishlabchiqarishhamsavdobilanshugullansaqoshilganqiym"
  ],
  "morning_date": "2026-12-26",
  "matnlar": [
@@ -151,6 +152,10 @@
   [
    1798267280,
    "😎😎😎😎😎😎\n\n❗️ Xaridorlar bilan tuzilgan shartnomalar bo'yicha tushum va xarajatlar hisobi tartibi belgilandi\n\nAdliya vazirligi Moliyaviy hisobotning milliy standarti – “Xaridorlar bilan tuzilgan shartnomalar bo'yicha tushum va xarajatlar hisobi” bo'yicha idoraviy hujjatni davlat ro'yxatidan o'tkazdi (ro'yxat raqami 4001, 2026 yil 24 dekabr).\n\n🔰 Mazkur 50-sonli MHMS xaridorlar bilan shartnomalardan olinadigan tushumni hamda mazkur shartnomalarni tuzish yoki bajarish bo'yicha xarajatlarni hisobga olish tartibini belgilaydi.\n\n📌 Mazkur Standart ijara, sug'urta va ayrim moliyaviy instrumentlarga oid shartnomalarga tatbiq etilmaydi.\n\n📊 Tushumni tan olish modelida besh bosqichli yondashuv qo'llanadi:\n\n1️⃣ 1-bosqich – xaridor bilan tuzilgan shartnomalarni aniqlash;\n\n2️⃣ 2-bosqich – shartnomadagi bajarish majburiyatlarini aniqlash;\n\n3️⃣ 3-bosqich – operasiya narxini aniqlash;\n\n4️⃣ 4-bosqich – operas"
+  ],
+  [
+   1798267897,
+   "Tadbirkor bir vaqtning o'zida ham ishlab chiqarish ham savdo bilan shug'ullansa qo'shilgan qiymat solig'ini soddalashtirilgan tartibiga o'tish uchun asosiy faoliyat turi qanday aniqlanadi?\n\nQQSning 6% pasaytirilgan stavkasi savdo, umumiy ovqatlanish va xizmat ko'rsatish sohasidagi tadbirkorlar uchun amal qiladi.\nPF-100, 26.05.2026-y.\n\nKorxonaning asosiy faoliyat turi boshqa faoliyat turlariga nisbatan eng yuqori ulushni tashkil etuvchi faoliyat yo'nalishidan kelib chiqib belgilanadi."
   ]
  ],
  "navbat": [
@@ -175,6 +180,18 @@
    "kun": "2026-12-26",
    "p": {
     "id": 20915,
+    "photo": null
+   }
+  },
+  {
+   "channel": "soliqnews",
+   "name": "Soliq qo'mitasi",
+   "body": "Tadbirkor bir vaqtning özida ham işlab çiqariş ham savdo bilan şuğullansa qöşilgan qiymat soliğini soddalaştirilgan tartibiga ötiş uçun asosiy faoliyat turi qanday aniqlanadi?\n\nQQSning 6% pasaytirilgan stavkasi savdo, umumiy ovqatlaniş va xizmat körsatiş sohasidagi tadbirkorlar uçun amal qiladi.\nPF-100, 26.05.2026-y.\n\nKorxonaning asosiy faoliyat turi boşqa faoliyat turlariga nisbatan eng yuqori uluşni taşkil etuvçi faoliyat yönalişidan kelib çiqib belgilanadi.",
+   "ball": 7,
+   "t": 1798267897,
+   "kun": "2026-12-26",
+   "p": {
+    "id": 22040,
     "photo": null
    }
   }
