@@ -1,8 +1,8 @@
 {
  "last": {
-  "uz_buxgalter": 4977,
+  "uz_buxgalter": 4978,
   "lexuzofficial": 4890,
-  "soliqnews": 22049,
+  "soliqnews": 22050,
   "centralbankuzbekistan": 13885,
   "shmirziyoyev": 38240,
   "portal_gov_uz": 43936,
@@ -87,7 +87,8 @@
   "raisgamaktubyangiyilniorzubilanboshlasoliqqomitasidabayramaksiyasiyakunlandiyang",
   "soliqvaqtielektromobillardayolovchitashuvchioziniozibandqilganhaydovchilaruchuni",
   "shurostmiruknimizdayangisavolbusafarhamtogrijavobnitopaolasizmi",
-  "soddalashtirilganqqstartibigaotgantadbirkorlarixtiyoridajami527mlrdsommablagqold"
+  "soddalashtirilganqqstartibigaotgantadbirkorlarixtiyoridajami527mlrdsommablagqold",
+  "agarbirayoqshqqsni12foizlikumumbelgilanganstavkadaboshqasiesa6foizliksoddalashti"
  ],
  "morning_date": "2026-12-28",
  "matnlar": [
@@ -162,12 +163,16 @@
   [
    1798267897,
    "Tadbirkor bir vaqtning o'zida ham ishlab chiqarish ham savdo bilan shug'ullansa qo'shilgan qiymat solig'ini soddalashtirilgan tartibiga o'tish uchun asosiy faoliyat turi qanday aniqlanadi?\n\nQQSning 6% pasaytirilgan stavkasi savdo, umumiy ovqatlanish va xizmat ko'rsatish sohasidagi tadbirkorlar uchun amal qiladi.\nPF-100, 26.05.2026-y.\n\nKorxonaning asosiy faoliyat turi boshqa faoliyat turlariga nisbatan eng yuqori ulushni tashkil etuvchi faoliyat yo'nalishidan kelib chiqib belgilanadi."
+  ],
+  [
+   1798441892,
+   "Agar bir AYoQSh QQSni 12 foizlik umumbelgilangan stavkada, boshqasi esa 6 foizlik soddalashtirilgan stavkada to'lasa, benzin yoki suyultirilgan gaz xarid qilgan haydovchiga QQSning qancha qismi qaytariladi?\n\n- Haydovchiga yoqilg'i xaridi uchun berilgan fiskal chekda ko'rsatilgan QQS summasi to'liq qaytariladi.\n\nMasalan:\n\nAgar AYoQSh QQSni 12 foizlik stavkada hisoblasa, haydovchiga yoqilg'i xaridi vaqtida ushbu stavka bo'yicha to'langan soliq summasi qaytariladi.\n\nAgar AYoQSh QQSni 6 foizlik stavkada hisoblasa, haydovchiga 6 foizlik stavka asosida hisoblangan soliq summasi qaytariladi.\n\nYaʼni, qaytariladigan mablag' miqdori AYoQSh tomonidan qo'llanilayotgan QQS stavkasiga bog'liq. Har ikki holatda ham haydovchiga fiskal chekda ko'rsatilgan QQS summasi to'liq qaytariladi."
   ]
  ],
  "navbat": [],
- "nav_soni": 0,
+ "nav_soni": 1,
  "nav_kun": "2026-12-28",
  "chiqmadi": [],
- "nav_oxirgi": 1798286806,
+ "nav_oxirgi": 1798441897,
  "royxat_kun": "2026-12-27"
 }
