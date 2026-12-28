@@ -1,15 +1,15 @@
 {
  "last": {
-  "uz_buxgalter": 4979,
+  "uz_buxgalter": 4980,
   "lexuzofficial": 4890,
   "soliqnews": 22051,
-  "centralbankuzbekistan": 13885,
+  "centralbankuzbekistan": 13886,
   "shmirziyoyev": 38240,
   "portal_gov_uz": 43938,
   "murod_muhamedjanov": 1883,
   "Adham_Mirzaxmadov_buxgalteriya": 5543,
   "Akbarbek_Mustaqimov": 1594,
-  "huquqiyaxborot": 20919
+  "huquqiyaxborot": 20920
  },
  "drafts": {},
  "offset": 861001582,
@@ -89,7 +89,8 @@
   "shurostmiruknimizdayangisavolbusafarhamtogrijavobnitopaolasizmi",
   "soddalashtirilganqqstartibigaotgantadbirkorlarixtiyoridajami527mlrdsommablagqold",
   "agarbirayoqshqqsni12foizlikumumbelgilanganstavkadaboshqasiesa6foizliksoddalashti",
-  "engintizomlisoliqinspektorinominatsiyasigolibigadamasavtomobilitopshirildimahall"
+  "engintizomlisoliqinspektorinominatsiyasigolibigadamasavtomobilitopshirildimahall",
+  "2026yil25dekabrkuniprezidentshavkatmirziyoyevoliymajlisgavaozbekistonxalqigamuro"
  ],
  "morning_date": "2026-12-28",
  "matnlar": [
@@ -168,10 +169,14 @@
   [
    1798441892,
    "Agar bir AYoQSh QQSni 12 foizlik umumbelgilangan stavkada, boshqasi esa 6 foizlik soddalashtirilgan stavkada to'lasa, benzin yoki suyultirilgan gaz xarid qilgan haydovchiga QQSning qancha qismi qaytariladi?\n\n- Haydovchiga yoqilg'i xaridi uchun berilgan fiskal chekda ko'rsatilgan QQS summasi to'liq qaytariladi.\n\nMasalan:\n\nAgar AYoQSh QQSni 12 foizlik stavkada hisoblasa, haydovchiga yoqilg'i xaridi vaqtida ushbu stavka bo'yicha to'langan soliq summasi qaytariladi.\n\nAgar AYoQSh QQSni 6 foizlik stavkada hisoblasa, haydovchiga 6 foizlik stavka asosida hisoblangan soliq summasi qaytariladi.\n\nYaʼni, qaytariladigan mablag' miqdori AYoQSh tomonidan qo'llanilayotgan QQS stavkasiga bog'liq. Har ikki holatda ham haydovchiga fiskal chekda ko'rsatilgan QQS summasi to'liq qaytariladi."
+  ],
+  [
+   1798453835,
+   "2026 yil 25 dekabr kuni Prezident Shavkat Mirziyoyev Oliy Majlisga va O'zbekiston xalqiga Murojaatnoma yo'lladi (to'liq matn). Biznes uchun unda to'rtta muhim yangilik bor: korxonalar tergov vaqtida to'xtatib qo'yilmaydi, «yashirin» iqtisodiyot yangi mezonlar bo'yicha baholanadi, arzon elektromobillar va gibridlar uchun utilizasiya yig'imi bekor qilinadi, xususiy bog'chalar va maktablar esa imtiyozli kreditlar hamda soliq imtiyozlariga ega bo'ladi.\n\n📌 Maqolani o'qish  > > >"
   ]
  ],
  "navbat": [],
- "nav_soni": 1,
+ "nav_soni": 2,
  "nav_kun": "2026-12-28",
  "chiqmadi": [
   [
@@ -181,6 +186,6 @@
    "\"Eng intizomli soliq inspektori\" nominatsiyasi g'olibiga \"Damas\" avtomobili topshirildi Mahalla tizimida yil d"
   ]
  ],
- "nav_oxirgi": 1798441897,
+ "nav_oxirgi": 1798453841,
  "royxat_kun": "2026-12-27"
 }
