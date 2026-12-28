@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4978,
   "lexuzofficial": 4890,
-  "soliqnews": 22050,
+  "soliqnews": 22051,
   "centralbankuzbekistan": 13885,
   "shmirziyoyev": 38240,
   "portal_gov_uz": 43938,
@@ -88,7 +88,8 @@
   "soliqvaqtielektromobillardayolovchitashuvchioziniozibandqilganhaydovchilaruchuni",
   "shurostmiruknimizdayangisavolbusafarhamtogrijavobnitopaolasizmi",
   "soddalashtirilganqqstartibigaotgantadbirkorlarixtiyoridajami527mlrdsommablagqold",
-  "agarbirayoqshqqsni12foizlikumumbelgilanganstavkadaboshqasiesa6foizliksoddalashti"
+  "agarbirayoqshqqsni12foizlikumumbelgilanganstavkadaboshqasiesa6foizliksoddalashti",
+  "engintizomlisoliqinspektorinominatsiyasigolibigadamasavtomobilitopshirildimahall"
  ],
  "morning_date": "2026-12-28",
  "matnlar": [
@@ -172,7 +173,14 @@
  "navbat": [],
  "nav_soni": 1,
  "nav_kun": "2026-12-28",
- "chiqmadi": [],
+ "chiqmadi": [
+  [
+   "soliqnews",
+   22051,
+   "Soliq qo'mitasi",
+   "\"Eng intizomli soliq inspektori\" nominatsiyasi g'olibiga \"Damas\" avtomobili topshirildi Mahalla tizimida yil d"
+  ]
+ ],
  "nav_oxirgi": 1798441897,
  "royxat_kun": "2026-12-27"
 }
