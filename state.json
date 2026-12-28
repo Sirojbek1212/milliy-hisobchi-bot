@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4981,
   "lexuzofficial": 4890,
-  "soliqnews": 22051,
+  "soliqnews": 22052,
   "centralbankuzbekistan": 13886,
   "shmirziyoyev": 38240,
   "portal_gov_uz": 43938,
@@ -90,7 +90,8 @@
   "soddalashtirilganqqstartibigaotgantadbirkorlarixtiyoridajami527mlrdsommablagqold",
   "agarbirayoqshqqsni12foizlikumumbelgilanganstavkadaboshqasiesa6foizliksoddalashti",
   "engintizomlisoliqinspektorinominatsiyasigolibigadamasavtomobilitopshirildimahall",
-  "2026yil25dekabrkuniprezidentshavkatmirziyoyevoliymajlisgavaozbekistonxalqigamuro"
+  "2026yil25dekabrkuniprezidentshavkatmirziyoyevoliymajlisgavaozbekistonxalqigamuro",
+  "mehnatningqadrietirofdaengintizomlisoliqinspektorinominatsiyasigolibiumrbekhasan"
  ],
  "morning_date": "2026-12-28",
  "matnlar": [
@@ -184,6 +185,12 @@
    22051,
    "Soliq qo'mitasi",
    "\"Eng intizomli soliq inspektori\" nominatsiyasi g'olibiga \"Damas\" avtomobili topshirildi Mahalla tizimida yil d"
+  ],
+  [
+   "soliqnews",
+   22052,
+   "Soliq qo'mitasi",
+   "Mehnatning qadri - e’tirofda! “Eng intizomli soliq inspektori” nominatsiyasi g'olibi Umrbek Hasanov erishilgan"
   ]
  ],
  "nav_oxirgi": 1798453841,
