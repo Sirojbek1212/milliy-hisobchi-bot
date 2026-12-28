@@ -4,7 +4,7 @@
   "lexuzofficial": 4891,
   "soliqnews": 22055,
   "centralbankuzbekistan": 13887,
-  "shmirziyoyev": 38245,
+  "shmirziyoyev": 38246,
   "portal_gov_uz": 43938,
   "murod_muhamedjanov": 1883,
   "Adham_Mirzaxmadov_buxgalteriya": 5544,
@@ -96,7 +96,8 @@
   "mehnatningqadrietirofdaengintizomlisoliqinspektorinominatsiyasigolibiumrbekhasan",
   "adliyavazirligimoliyaviyhisobotningmilliystandartichetelvalyutasidagioperasiyala",
   "raqamlimarkirovkaboyichasavoltaklifyokimuammohaqidatelegrambotorqalixabarberingt",
-  "soliqnimabusavolga7yoshlitashmatovibrohimjonsardorjonogliqandayjavobberganinibil"
+  "soliqnimabusavolga7yoshlitashmatovibrohimjonsardorjonogliqandayjavobberganinibil",
+  "prezidentshavkatmirziyoyevjizzaxviloyatiniijtimoiyiqtisodiyrivojlantirishaholiba"
  ],
  "morning_date": "2026-12-28",
  "matnlar": [
@@ -184,7 +185,14 @@
  "navbat": [],
  "nav_soni": 2,
  "nav_kun": "2026-12-28",
- "chiqmadi": [],
+ "chiqmadi": [
+  [
+   "shmirziyoyev",
+   38246,
+   "Prezident matbuot xizmati",
+   "Prezident Shavkat Mirziyoyev Jizzax viloyatini ijtimoiy-iqtisodiy rivojlantirish, aholi bandligini ta’minlash "
+  ]
+ ],
  "nav_oxirgi": 1798453841,
  "royxat_kun": "2026-12-28"
 }
