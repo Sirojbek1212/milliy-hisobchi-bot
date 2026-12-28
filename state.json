@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4982,
   "lexuzofficial": 4891,
-  "soliqnews": 22054,
+  "soliqnews": 22055,
   "centralbankuzbekistan": 13887,
   "shmirziyoyev": 38241,
   "portal_gov_uz": 43938,
@@ -95,7 +95,8 @@
   "2026yil25dekabrkuniprezidentshavkatmirziyoyevoliymajlisgavaozbekistonxalqigamuro",
   "mehnatningqadrietirofdaengintizomlisoliqinspektorinominatsiyasigolibiumrbekhasan",
   "adliyavazirligimoliyaviyhisobotningmilliystandartichetelvalyutasidagioperasiyala",
-  "raqamlimarkirovkaboyichasavoltaklifyokimuammohaqidatelegrambotorqalixabarberingt"
+  "raqamlimarkirovkaboyichasavoltaklifyokimuammohaqidatelegrambotorqalixabarberingt",
+  "soliqnimabusavolga7yoshlitashmatovibrohimjonsardorjonogliqandayjavobberganinibil"
  ],
  "morning_date": "2026-12-28",
  "matnlar": [
@@ -201,6 +202,12 @@
    22053,
    "Soliq qo'mitasi",
    "Raqamli markirovka bo'yicha savol, taklif yoki muammo haqida Telegram-bot orqali xabar bering Telegram-bot orq"
+  ],
+  [
+   "soliqnews",
+   22055,
+   "Soliq qo'mitasi",
+   "Soliq nima? Bu savolga 7 yoshli Tashmatov Ibrohimjon Sardorjon o‘g‘li qanday javob berganini bilasizmi? Soliq "
   ]
  ],
  "nav_oxirgi": 1798453841,
