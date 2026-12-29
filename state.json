@@ -1,8 +1,8 @@
 {
  "last": {
-  "uz_buxgalter": 4982,
+  "uz_buxgalter": 4983,
   "lexuzofficial": 4891,
-  "soliqnews": 22056,
+  "soliqnews": 22057,
   "centralbankuzbekistan": 13888,
   "shmirziyoyev": 38246,
   "portal_gov_uz": 43945,
@@ -101,7 +101,9 @@
   "jizzaxviloyatini2027yildarivojlantirishrejalarikoribchiqildiprezidentshavkatmirz",
   "kreditportfeliqoldigiqandayshakllanadiajratilgankreditlarhajmivakreditportfeliqo",
   "chekistemolchihuquqlarinihimoyaqiluvchimuhimhujjattadbirkorliksubyektlarionlaynn",
-  "ishonchlixususiybandlikagentliklariroyxatireytingasosidaaniqlanadi2027yil1fevral"
+  "ishonchlixususiybandlikagentliklariroyxatireytingasosidaaniqlanadi2027yil1fevral",
+  "avvalroqtovarlarningbojxonaqiymatinidastlabkibaholashningyangitartibiloyihasihaq",
+  "nimauchunxaridchekikerakkeshbekqandayolinadibusavollargajavobnibolalarhamyaxshib"
  ],
  "morning_date": "2026-12-29",
  "matnlar": [
@@ -217,6 +219,18 @@
    22056,
    "Soliq qo'mitasi",
    "Chek — isteʼmolchi huquqlarini himoya qiluvchi muhim hujjat Tadbirkorlik subyektlari onlayn-NKM va virtual kas"
+  ],
+  [
+   "uz_buxgalter",
+   4983,
+   "Buxgalter.uz",
+   "Avvalroq tovarlarning bojxona qiymatini dastlabki baholashning yangi tartibi loyihasi haqida so'z yuritgan edi"
+  ],
+  [
+   "soliqnews",
+   22057,
+   "Soliq qo'mitasi",
+   "Nima uchun xarid cheki kerak? Keshbek qanday olinadi? Bu savollarga javobni bolalar ham yaxshi bilishi muhim. "
   ]
  ],
  "nav_oxirgi": 1798525694,
