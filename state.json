@@ -9,7 +9,7 @@
   "murod_muhamedjanov": 1883,
   "Adham_Mirzaxmadov_buxgalteriya": 5548,
   "Akbarbek_Mustaqimov": 1594,
-  "huquqiyaxborot": 20930
+  "huquqiyaxborot": 20931
  },
  "drafts": {},
  "offset": 861001582,
@@ -106,14 +106,11 @@
   "nimauchunxaridchekikerakkeshbekqandayolinadibusavollargajavobnibolalarhamyaxshib",
   "2026yil28dekabrdasoliqqomitasiiikofiscalvirtualkassasitexniktalablargajavobberma",
   "molmulkniijaragaberishdandaromadolishtugatilgandasoliqorganlarinixabardorqilisht",
-  "qishloqxojaligimahsulotlariniyetishtiruvchilaruchunsubsidiyalarajratishtartibita"
+  "qishloqxojaligimahsulotlariniyetishtiruvchilaruchunsubsidiyalarajratishtartibita",
+  "2027yil1yanvardanmehnatshartnomasiasosidaishlayotganxotinqizlargaulargaberilganh"
  ],
  "morning_date": "2026-12-29",
  "matnlar": [
-  [
-   1798108823,
-   "QQSning soddalashtirilgan tartibiga o'tish bo'yicha qo'llanma\n\nmy.soliq.uz soliq to'lovchilarning shaxsiy kabinetida “Qo'shilgan qiymat solig'i bo'yicha maxsus ro'yxatdan o'tkazish” xizmati orqali xabarnoma yuboriladi.\n\nSoliq to'lovchi tomonidan faqat faoliyat turidan umumiy ovqatlanish, savdo yoki xizmat ko'rsatish tanlanadi hamda xabarnomani yuborish tugmasi bosiladi.\n\nShunda, xabarnoma yuborilgan oydan keyingi oyning 1-sanasidan (dekabr oyida yuborilgan xabarnomalarga asosan 2027-yil 1-yanvardan) qo'shilgan qiymat solig'ini hisoblab chiqarish va to'lashning soddalashtirilgan tartibiga o'tiladi."
-  ],
   [
    1798112240,
    "Hurmatli hamkasblar! ❤️\n\nInstagram tarmog'idagi @uz.buxgalter.uz sahifamizga obuna bo'ling!\n\nBiz unda:\n🔹 Zarur yangiliklarni berib boramiz.\n🔹 Muhim vazifalarni eslatamiz.\n🔹 Foydali axborot bilan bo'lishamiz.\n🔹 Kulishingiz uchun vaj topamiz 😊\n\nIlhomlanish, hordiq chiqarish va tabassum qilish uchun vaqt ajrating! 😊 ❤️\n\nInstagramda @uz.buxgalter.uz sahifasiga obuna bo'ling!"
@@ -193,9 +190,26 @@
   [
    1798540343,
    "Qishloq xo'jaligi mahsulotlarini yetishtiruvchilar uchun subsidiyalar ajratish tartibi takomillashtirildi\n\nQishloq xo'jaligi mahsulotlarini yetishtiruvchilarga subsidiya ajratish tartibiga o'zgartirish va qo'shimchalar kiritildi.\nVMQ-699, 24.12.2026-yil.\n\nIssiqxona xo'jaliklariga subsidiyalar\n\n2026-yil 1-noyabrdan 2030-yil 1-aprelga qadar issiqlikni tejovchi maxsus qoplamalar va (yoki) energiya samarador hamda ekologik toza isitish vositalaridan foydalanayotgan issiqxona xo'jaliklariga oktabr–mart oylarida isteʼmol qilingan elektr energiyasi qiymatining 50 foizi Davlat budjeti hisobidan qoplab beriladi.\n\nBunda subsidiya olgan issiqxona xo'jaliklarida yetishtirilgan mahsulotlar realizatsiyasi soliq hisobotlarida aks ettirilishi shart.\n\nPaxta yetishtiruvchilarga subsidiyalar\n\nO'z mablag'lari yoki tijorat kreditlari hisobidan paxta yetishtirgan qishloq xo'jaligi subyektlariga mahsulotni bel"
+  ],
+  [
+   1798543409,
+   "😎😎😎😎😎😎\n\n2027-yil 1-yanvardan:\n\n💵 Mehnat shartnomasi asosida ishlayotgan xotin-qizlarga ularga berilgan homiladorlik va tug'ish ta'tili tugagan kundan boshlab farzandi 1 yoshga to'lgunga qadar Davlat ijtimoiy sug'urta jamg'armasi tomonidan bolani parvarishlash nafaqasini to'lash tartibi joriy etiladi."
   ]
  ],
- "navbat": [],
+ "navbat": [
+  {
+   "channel": "huquqiyaxborot",
+   "name": "Huquqiy axborot (Adliya vazirligi)",
+   "body": "😎😎😎😎😎😎\n\n2027-йил 1-январдан:\n\n💵 Меҳнат шартномаси асосида ишлаётган хотин-қизларга уларга берилган ҳомиладорлик ва туғиш таътили тугаган кундан бошлаб фарзанди 1 ёшга тўлгунга қадар Давлат ижтимоий суғурта жамғармаси томонидан болани парваришлаш нафақасини тўлаш тартиби жорий этилади.",
+   "ball": 8,
+   "t": 1798543409,
+   "kun": "2026-12-29",
+   "p": {
+    "id": 20931,
+    "photo": null
+   }
+  }
+ ],
  "nav_soni": 2,
  "nav_kun": "2026-12-29",
  "chiqmadi": [
