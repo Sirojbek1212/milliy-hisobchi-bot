@@ -3,7 +3,7 @@
   "uz_buxgalter": 4982,
   "lexuzofficial": 4891,
   "soliqnews": 22055,
-  "centralbankuzbekistan": 13887,
+  "centralbankuzbekistan": 13888,
   "shmirziyoyev": 38246,
   "portal_gov_uz": 43945,
   "murod_muhamedjanov": 1883,
@@ -98,7 +98,8 @@
   "raqamlimarkirovkaboyichasavoltaklifyokimuammohaqidatelegrambotorqalixabarberingt",
   "soliqnimabusavolga7yoshlitashmatovibrohimjonsardorjonogliqandayjavobberganinibil",
   "prezidentshavkatmirziyoyevjizzaxviloyatiniijtimoiyiqtisodiyrivojlantirishaholiba",
-  "jizzaxviloyatini2027yildarivojlantirishrejalarikoribchiqildiprezidentshavkatmirz"
+  "jizzaxviloyatini2027yildarivojlantirishrejalarikoribchiqildiprezidentshavkatmirz",
+  "kreditportfeliqoldigiqandayshakllanadiajratilgankreditlarhajmivakreditportfeliqo"
  ],
  "morning_date": "2026-12-29",
  "matnlar": [
@@ -198,6 +199,12 @@
    43941,
    "Hukumat portali (gov.uz)",
    "Jizzax viloyatini 2027-yilda rivojlantirish rejalari ko'rib chiqildi Prezident Shavkat Mirziyoyev Jizzax viloy"
+  ],
+  [
+   "centralbankuzbekistan",
+   13888,
+   "Markaziy bank",
+   "💼Kredit portfeli qoldig'i qanday shakllanadi? 🔘Ajratilgan kreditlar hajmi va kredit portfeli qoldig'i bir-biri"
   ]
  ],
  "nav_oxirgi": 1798453841,
