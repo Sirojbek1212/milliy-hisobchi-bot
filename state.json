@@ -5,9 +5,9 @@
   "soliqnews": 22055,
   "centralbankuzbekistan": 13887,
   "shmirziyoyev": 38246,
-  "portal_gov_uz": 43938,
+  "portal_gov_uz": 43941,
   "murod_muhamedjanov": 1883,
-  "Adham_Mirzaxmadov_buxgalteriya": 5545,
+  "Adham_Mirzaxmadov_buxgalteriya": 5546,
   "Akbarbek_Mustaqimov": 1594,
   "huquqiyaxborot": 20923
  },
@@ -97,7 +97,8 @@
   "adliyavazirligimoliyaviyhisobotningmilliystandartichetelvalyutasidagioperasiyala",
   "raqamlimarkirovkaboyichasavoltaklifyokimuammohaqidatelegrambotorqalixabarberingt",
   "soliqnimabusavolga7yoshlitashmatovibrohimjonsardorjonogliqandayjavobberganinibil",
-  "prezidentshavkatmirziyoyevjizzaxviloyatiniijtimoiyiqtisodiyrivojlantirishaholiba"
+  "prezidentshavkatmirziyoyevjizzaxviloyatiniijtimoiyiqtisodiyrivojlantirishaholiba",
+  "jizzaxviloyatini2027yildarivojlantirishrejalarikoribchiqildiprezidentshavkatmirz"
  ],
  "morning_date": "2026-12-29",
  "matnlar": [
@@ -191,6 +192,12 @@
    38246,
    "Prezident matbuot xizmati",
    "Prezident Shavkat Mirziyoyev Jizzax viloyatini ijtimoiy-iqtisodiy rivojlantirish, aholi bandligini ta’minlash "
+  ],
+  [
+   "portal_gov_uz",
+   43941,
+   "Hukumat portali (gov.uz)",
+   "Jizzax viloyatini 2027-yilda rivojlantirish rejalari ko'rib chiqildi Prezident Shavkat Mirziyoyev Jizzax viloy"
   ]
  ],
  "nav_oxirgi": 1798453841,
