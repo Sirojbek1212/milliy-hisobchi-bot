@@ -1,15 +1,15 @@
 {
  "last": {
-  "uz_buxgalter": 4984,
+  "uz_buxgalter": 4987,
   "lexuzofficial": 4891,
-  "soliqnews": 22057,
-  "centralbankuzbekistan": 13888,
+  "soliqnews": 22059,
+  "centralbankuzbekistan": 13889,
   "shmirziyoyev": 38246,
-  "portal_gov_uz": 43945,
+  "portal_gov_uz": 43948,
   "murod_muhamedjanov": 1883,
   "Adham_Mirzaxmadov_buxgalteriya": 5548,
   "Akbarbek_Mustaqimov": 1594,
-  "huquqiyaxborot": 20929
+  "huquqiyaxborot": 20930
  },
  "drafts": {},
  "offset": 861001582,
@@ -103,14 +103,13 @@
   "chekistemolchihuquqlarinihimoyaqiluvchimuhimhujjattadbirkorliksubyektlarionlaynn",
   "ishonchlixususiybandlikagentliklariroyxatireytingasosidaaniqlanadi2027yil1fevral",
   "avvalroqtovarlarningbojxonaqiymatinidastlabkibaholashningyangitartibiloyihasihaq",
-  "nimauchunxaridchekikerakkeshbekqandayolinadibusavollargajavobnibolalarhamyaxshib"
+  "nimauchunxaridchekikerakkeshbekqandayolinadibusavollargajavobnibolalarhamyaxshib",
+  "2026yil28dekabrdasoliqqomitasiiikofiscalvirtualkassasitexniktalablargajavobberma",
+  "molmulkniijaragaberishdandaromadolishtugatilgandasoliqorganlarinixabardorqilisht",
+  "qishloqxojaligimahsulotlariniyetishtiruvchilaruchunsubsidiyalarajratishtartibita"
  ],
  "morning_date": "2026-12-29",
  "matnlar": [
-  [
-   1798107979,
-   "Soliq qo'mitasining “Soddalashtirilgan QQS: kimlar uchun, qanday tartibda va nimalarga eʼtibor berish kerak?” mavzusidagi matbuot anjumani boshlandi.\n\nJonli efir"
-  ],
   [
    1798108823,
    "QQSning soddalashtirilgan tartibiga o'tish bo'yicha qo'llanma\n\nmy.soliq.uz soliq to'lovchilarning shaxsiy kabinetida “Qo'shilgan qiymat solig'i bo'yicha maxsus ro'yxatdan o'tkazish” xizmati orqali xabarnoma yuboriladi.\n\nSoliq to'lovchi tomonidan faqat faoliyat turidan umumiy ovqatlanish, savdo yoki xizmat ko'rsatish tanlanadi hamda xabarnomani yuborish tugmasi bosiladi.\n\nShunda, xabarnoma yuborilgan oydan keyingi oyning 1-sanasidan (dekabr oyida yuborilgan xabarnomalarga asosan 2027-yil 1-yanvardan) qo'shilgan qiymat solig'ini hisoblab chiqarish va to'lashning soddalashtirilgan tartibiga o'tiladi."
@@ -190,10 +189,14 @@
   [
    1798525692,
    "😎😎😎😎😎😎\n\n❗️ Ishonchli xususiy bandlik agentliklari ro'yxati reyting asosida aniqlanadi\n\n📙 2027 yil 1 fevraldan eng ishonchli xususiy bandlik agentliklari ro'yxati reyting asosida aniqlanadi. Bunda reytingni shakllantirishning asosiy mezonlari quyidagilardan iborat bo'ladi:\n\n🔹 O'zbekistondan tashqarida ishga joylashtirilgan shaxslar soni;\n\n🔹 O'zbekistondan tashqarida ishga joylashtirilgan shaxslarning huquqlari va qonuniy manfaatlari to'liq ta'minlanishi;\n\n🔹 O'zbekistondan tashqarida ishga joylashtirilgan shaxslar yuqori oylik ish haqlari bilan ta'minlanganligi va boshqalar.\n\n❇️ 2027 yil 1 martdan xususiy bandlik agentliklariga tashkillashtirilgan tartibda mehnat migrasiyasiga yuborilgan va xorijda kamida 6 oy davomida mehnatga haq to'lash eng kam miqdorining 12 barobaridan kam bo'lmagan oylik ish haqi to'langan har bir fuqaro uchun BHMning 3 baravari miqdorida bir martalik rag'batlantiris"
+  ],
+  [
+   1798540343,
+   "Qishloq xo'jaligi mahsulotlarini yetishtiruvchilar uchun subsidiyalar ajratish tartibi takomillashtirildi\n\nQishloq xo'jaligi mahsulotlarini yetishtiruvchilarga subsidiya ajratish tartibiga o'zgartirish va qo'shimchalar kiritildi.\nVMQ-699, 24.12.2026-yil.\n\nIssiqxona xo'jaliklariga subsidiyalar\n\n2026-yil 1-noyabrdan 2030-yil 1-aprelga qadar issiqlikni tejovchi maxsus qoplamalar va (yoki) energiya samarador hamda ekologik toza isitish vositalaridan foydalanayotgan issiqxona xo'jaliklariga oktabr–mart oylarida isteʼmol qilingan elektr energiyasi qiymatining 50 foizi Davlat budjeti hisobidan qoplab beriladi.\n\nBunda subsidiya olgan issiqxona xo'jaliklarida yetishtirilgan mahsulotlar realizatsiyasi soliq hisobotlarida aks ettirilishi shart.\n\nPaxta yetishtiruvchilarga subsidiyalar\n\nO'z mablag'lari yoki tijorat kreditlari hisobidan paxta yetishtirgan qishloq xo'jaligi subyektlariga mahsulotni bel"
   ]
  ],
  "navbat": [],
- "nav_soni": 1,
+ "nav_soni": 2,
  "nav_kun": "2026-12-29",
  "chiqmadi": [
   [
@@ -231,8 +234,20 @@
    22057,
    "Soliq qo'mitasi",
    "Nima uchun xarid cheki kerak? Keshbek qanday olinadi? Bu savollarga javobni bolalar ham yaxshi bilishi muhim. "
+  ],
+  [
+   "uz_buxgalter",
+   4986,
+   "Buxgalter.uz",
+   "2026 yil 28 dekabrda Soliq qo'mitasi «iiko Fiscal» virtual kassasi texnik talablarga javob bermagani sababli o"
+  ],
+  [
+   "soliqnews",
+   22058,
+   "Soliq qo'mitasi",
+   "Mol-mulkni ijaraga berishdan daromad olish tugatilganda soliq organlarini xabardor qilish tartibi aniqlashtiri"
   ]
  ],
- "nav_oxirgi": 1798525694,
+ "nav_oxirgi": 1798540347,
  "royxat_kun": "2026-12-28"
 }
