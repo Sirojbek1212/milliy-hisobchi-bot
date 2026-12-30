@@ -2,8 +2,8 @@
  "last": {
   "uz_buxgalter": 4992,
   "lexuzofficial": 4891,
-  "soliqnews": 22067,
-  "centralbankuzbekistan": 13892,
+  "soliqnews": 22068,
+  "centralbankuzbekistan": 13895,
   "shmirziyoyev": 38256,
   "portal_gov_uz": 43955,
   "murod_muhamedjanov": 1884,
@@ -128,7 +128,8 @@
   "2027yildasoliqqonunchiligidaqandayozgarishlarboladi2027yilgamoljallangansoliqsiy",
   "2027yiluchundavlatbyudjetitasdiqlandi2027yiluchunozbekistonrespublikasiningdavla",
   "uyjoyvayersoligistavkalari2027yil1yanvardanoshiriladisoliqvabyudjetsiyosatining2",
-  "soliqnihisoblabchiqarishvatolashningsoddalashtirilgantartibijoriyetiladisoliqkod"
+  "soliqnihisoblabchiqarishvatolashningsoddalashtirilgantartibijoriyetiladisoliqkod",
+  "soliqmamurchiliginisoddalashtirish1yanvardanboshlabsoliqorganlaritomonidanqoshim"
  ],
  "morning_date": "2026-12-30",
  "matnlar": [
@@ -179,6 +180,10 @@
   [
    1798646668,
    "❗️ Soliqni hisoblab chiqarish va to'lashning soddalashtirilgan tartibi joriy etiladi\n\n🔰 Soliq kodeksi “Soliqni hisoblab chiqarish va to'lashning soddalashtirilgan tartibi” nomli 37¹-bob bilan to'ldiriladi.\n\n✅ Soddalashtirilgan tartibni asosiy faoliyat turi umumiy ovqatlanish, savdo yoki xizmat ko'rsatish bo'lgan quyidagi soliq to'lovchilar tanlashi mumkin:\n\n🔹 aylanmadan olinadigan soliq to'lovchilar;\n🔹 qo'shilgan qiymat solig'i va foyda solig'ini to'lovchilar.\n\n❌ Bundan mustasno:\n\n🔸 yirik soliq to'lovchilar;\n🔸 doimiy muassasalar;\n🔸 byudjet tashkilotlari;\n🔸 davlat ulushi 50 foiz va undan ortiq bo'lgan yuridik shaxslar;\n🔸 ustav kapitalining 50 foizi va undan ortig'i shunday yuridik shaxslarga tegishli bo'lgan yuridik shaxslar.\n\n🗒 Kodeksga muvofiq:\n\n🔹 soliqni hisoblab chiqarish va to'lashning soddalashtirilgan tartibi doirasida soliq stavkasi 6 foiz miqdorida belgilanadi;\n\n🔹 soliqni hisobla"
+  ],
+  [
+   1798646979,
+   "Soliq maʼmurchiligini soddalashtirish\n\n1-yanvardan boshlab soliq organlari tomonidan qo'shimcha ravishda quyidagi uchta soliq bo'yicha hisobotlar shakllantiriladi:\n\n- yoqilg'ini yakuniy isteʼmolchilarga realizatsiya qilishda to'lanadigan aksiz solig'i;\n- noruda qurilish materiallari bo'yicha yer qaʼridan foydalanganlik uchun soliq;\n- qishloq xo'jaligi korxonalarining suv resurslaridan foydalanganlik uchun solig'i.\n\nQQS bo'yicha soliq hisoboti va elektron hisobvaraq-fakturalarning xavf darajasi past bo'lganda yoki QQSning salbiy farq summasi BHMning 25 baravaridan oshmaganda, soliq summasini ariza talab etmasdan va kameral soliq tekshiruvi o'tkazmasdan 7 kun ichida avtomatik tarzda qaytarish tartibi joriy etiladi.\n\nO'RQ-1216, 29.12.2026-yil."
   ]
  ],
  "navbat": [
@@ -203,6 +208,18 @@
    "kun": "2026-12-30",
    "p": {
     "id": 20947,
+    "photo": null
+   }
+  },
+  {
+   "channel": "soliqnews",
+   "name": "Soliq qo'mitasi",
+   "body": "Soliq maʼmurçiligini soddalaştiriş\n\n1-yanvardan boşlab soliq organlari tomonidan qöşimça ravişda quyidagi uçta soliq böyiça hisobotlar şakllantiriladi:\n\n- yoqilğini yakuniy isteʼmolçilarga realizatsiya qilişda tölanadigan aksiz soliği;\n- noruda quriliş materiallari böyiça yer qaʼridan foydalanganlik uçun soliq;\n- qişloq xöjaligi korxonalarining suv resurslaridan foydalanganlik uçun soliği.\n\nQQS böyiça soliq hisoboti va elektron hisobvaraq-fakturalarning xavf darajasi past bölganda yoki QQSning salbiy farq summasi BHMning 25 baravaridan oşmaganda, soliq summasini ariza talab etmasdan va kameral soliq tekşiruvi ötkazmasdan 7 kun içida avtomatik tarzda qaytariş tartibi joriy etiladi.\n\nÖRQ-1216, 29.12.2026-yil.",
+   "ball": 9,
+   "t": 1798646979,
+   "kun": "2026-12-30",
+   "p": {
+    "id": 22068,
     "photo": null
    }
   }
