@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4992,
   "lexuzofficial": 4891,
-  "soliqnews": 22068,
+  "soliqnews": 22069,
   "centralbankuzbekistan": 13895,
   "shmirziyoyev": 38256,
   "portal_gov_uz": 43955,
@@ -130,7 +130,8 @@
   "uyjoyvayersoligistavkalari2027yil1yanvardanoshiriladisoliqvabyudjetsiyosatining2",
   "soliqnihisoblabchiqarishvatolashningsoddalashtirilgantartibijoriyetiladisoliqkod",
   "soliqmamurchiliginisoddalashtirish1yanvardanboshlabsoliqorganlaritomonidanqoshim",
-  "davlatbojitogrisidagiqonungaqoshimchalarkiritildi2027yil1yanvardandavogarningdav"
+  "davlatbojitogrisidagiqonungaqoshimchalarkiritildi2027yil1yanvardandavogarningdav",
+  "marketpleyslaryakkatartibdagitadbirkorlarvaoziniozibandqilganshaxslaraylanmadano"
  ],
  "morning_date": "2026-12-30",
  "matnlar": [
@@ -185,6 +186,10 @@
   [
    1798646979,
    "Soliq maʼmurchiligini soddalashtirish\n\n1-yanvardan boshlab soliq organlari tomonidan qo'shimcha ravishda quyidagi uchta soliq bo'yicha hisobotlar shakllantiriladi:\n\n- yoqilg'ini yakuniy isteʼmolchilarga realizatsiya qilishda to'lanadigan aksiz solig'i;\n- noruda qurilish materiallari bo'yicha yer qaʼridan foydalanganlik uchun soliq;\n- qishloq xo'jaligi korxonalarining suv resurslaridan foydalanganlik uchun solig'i.\n\nQQS bo'yicha soliq hisoboti va elektron hisobvaraq-fakturalarning xavf darajasi past bo'lganda yoki QQSning salbiy farq summasi BHMning 25 baravaridan oshmaganda, soliq summasini ariza talab etmasdan va kameral soliq tekshiruvi o'tkazmasdan 7 kun ichida avtomatik tarzda qaytarish tartibi joriy etiladi.\n\nO'RQ-1216, 29.12.2026-yil."
+  ],
+  [
+   1798648536,
+   "Marketpleyslar, yakka tartibdagi tadbirkorlar va o'zini o'zi band qilgan shaxslar\n\nAylanmadan olinadigan soliq bo'yicha soliq agentlari doirasi kengaytiriladi.\n\nYakka tartibdagi tadbirkorlar va o'zini o'zi band qilgan shaxslardan aylanmadan olinadigan soliqni 1 foizlik stavkada ushlab qolish va byudjetga o'tkazish, shuningdek soliq hisobotini taqdim etish majburiyati quyidagilar zimmasiga yuklatiladi:\n\n- elektron savdo platformalari (marketpleyslar) operatorlari;\n- buyurtmalar agregatorlari operatorlari;\n- ulardan bevosita tovarlar (xizmatlar) xarid qiluvchi yuridik shaxslar.\n\nO'RQ-1216, 29.12.2026-yil."
   ]
  ],
  "navbat": [
@@ -221,6 +226,18 @@
    "kun": "2026-12-30",
    "p": {
     "id": 22068,
+    "photo": null
+   }
+  },
+  {
+   "channel": "soliqnews",
+   "name": "Soliq qo'mitasi",
+   "body": "Marketpleyslar, yakka tartibdagi tadbirkorlar va özini özi band qilgan şaxslar\n\nAylanmadan olinadigan soliq böyiça soliq agentlari doirasi kengaytiriladi.\n\nYakka tartibdagi tadbirkorlar va özini özi band qilgan şaxslardan aylanmadan olinadigan soliqni 1 foizlik stavkada uşlab qoliş va byudjetga ötkaziş, şuningdek soliq hisobotini taqdim etiş majburiyati quyidagilar zimmasiga yuklatiladi:\n\n- elektron savdo platformalari (marketpleyslar) operatorlari;\n- buyurtmalar agregatorlari operatorlari;\n- ulardan bevosita tovarlar (xizmatlar) xarid qiluvçi yuridik şaxslar.\n\nÖRQ-1216, 29.12.2026-yil.",
+   "ball": 5,
+   "t": 1798648536,
+   "kun": "2026-12-30",
+   "p": {
+    "id": 22069,
     "photo": null
    }
   }
