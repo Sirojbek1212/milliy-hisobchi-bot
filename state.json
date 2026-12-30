@@ -1,6 +1,6 @@
 {
  "last": {
-  "uz_buxgalter": 4991,
+  "uz_buxgalter": 4992,
   "lexuzofficial": 4891,
   "soliqnews": 22063,
   "centralbankuzbekistan": 13891,
@@ -120,7 +120,8 @@
   "jismoniyshaxslarozsoliqlarinimysoliquzportalidagishaxsiykabinetiorqalihamtolashl",
   "prezident2027yildaqoshimchaishlanmaydigankunlarnibelgilashvadamolishkunlarinikoc",
   "ozingizgaaixodimyasashniorganmoqchimisizyuqoridagisorovnomanatijalaridankorinibt",
-  "kasbiytalimtizimidayangitartiblarjoriyetiladiprezidentningkasbiyvaoliytalimtizim"
+  "kasbiytalimtizimidayangitartiblarjoriyetiladiprezidentningkasbiyvaoliytalimtizim",
+  "regulationadliyauzportalidatadbirkorliksubyektlarininghaqlilikprezumpsiyasinimus"
  ],
  "morning_date": "2026-12-30",
  "matnlar": [
@@ -200,6 +201,12 @@
    22063,
    "Soliq qo'mitasi",
    "Jismoniy shaxslar o'z soliqlarini my.soliq.uz portalidagi shaxsiy kabineti orqali ham to'lashlari mumkin."
+  ],
+  [
+   "uz_buxgalter",
+   4992,
+   "Buxgalter.uz",
+   "Regulation.adliya.uz portalida tadbirkorlik subyektlarining haqlilik prezumpsiyasini mustahkamlash hamda shiko"
   ]
  ],
  "nav_oxirgi": 1798634741,
