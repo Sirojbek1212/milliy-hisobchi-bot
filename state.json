@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4992,
   "lexuzofficial": 4891,
-  "soliqnews": 22069,
+  "soliqnews": 22070,
   "centralbankuzbekistan": 13895,
   "shmirziyoyev": 38256,
   "portal_gov_uz": 43955,
@@ -131,7 +131,8 @@
   "soliqnihisoblabchiqarishvatolashningsoddalashtirilgantartibijoriyetiladisoliqkod",
   "soliqmamurchiliginisoddalashtirish1yanvardanboshlabsoliqorganlaritomonidanqoshim",
   "davlatbojitogrisidagiqonungaqoshimchalarkiritildi2027yil1yanvardandavogarningdav",
-  "marketpleyslaryakkatartibdagitadbirkorlarvaoziniozibandqilganshaxslaraylanmadano"
+  "marketpleyslaryakkatartibdagitadbirkorlarvaoziniozibandqilganshaxslaraylanmadano",
+  "hurmatlisoliqtolovchilar2027yil13yanvarkunlarimysoliquzportalidaprofilaktikishla"
  ],
  "morning_date": "2026-12-30",
  "matnlar": [
@@ -244,7 +245,14 @@
  ],
  "nav_soni": 3,
  "nav_kun": "2026-12-30",
- "chiqmadi": [],
+ "chiqmadi": [
+  [
+   "soliqnews",
+   22070,
+   "Soliq qo'mitasi",
+   "Hurmatli soliq to'lovchilar! 2027-yil 1-3-yanvar kunlari my.soliq.uz portalida profilaktik ishlar amalga oshir"
+  ]
+ ],
  "nav_oxirgi": 1798634741,
  "royxat_kun": "2026-12-30"
 }
