@@ -4,12 +4,12 @@
   "lexuzofficial": 4891,
   "soliqnews": 22078,
   "centralbankuzbekistan": 13896,
-  "shmirziyoyev": 38269,
+  "shmirziyoyev": 38270,
   "portal_gov_uz": 43955,
   "murod_muhamedjanov": 1884,
   "Adham_Mirzaxmadov_buxgalteriya": 5562,
   "Akbarbek_Mustaqimov": 1596,
-  "huquqiyaxborot": 20956
+  "huquqiyaxborot": 20957
  },
  "drafts": {},
  "offset": 861001582,
@@ -225,8 +225,8 @@
    }
   }
  ],
- "nav_soni": 4,
- "nav_kun": "2026-12-31",
+ "nav_soni": 0,
+ "nav_kun": "2027-01-01",
  "chiqmadi": [],
  "nav_oxirgi": 1798721659,
  "royxat_kun": "2026-12-31"
