@@ -1,9 +1,9 @@
 {
  "last": {
-  "uz_buxgalter": 4993,
+  "uz_buxgalter": 4994,
   "lexuzofficial": 4891,
   "soliqnews": 22071,
-  "centralbankuzbekistan": 13895,
+  "centralbankuzbekistan": 13896,
   "shmirziyoyev": 38256,
   "portal_gov_uz": 43955,
   "murod_muhamedjanov": 1884,
@@ -134,7 +134,8 @@
   "marketpleyslaryakkatartibdagitadbirkorlarvaoziniozibandqilganshaxslaraylanmadano",
   "hurmatlisoliqtolovchilar2027yil13yanvarkunlarimysoliquzportalidaprofilaktikishla",
   "muhtaramyurtdoshlarazizsoliqtolovchilarhurmatlitadbirkorlarkiribkelayotganyangiy",
-  "ananaviysharhimizda2027yil1yanvardankuchgakiradiganasosiyozgarishlarninormativhu"
+  "ananaviysharhimizda2027yil1yanvardankuchgakiradiganasosiyozgarishlarninormativhu",
+  "qadrlibuxgalterlarotayotganyilbirnechtabhmsniozibilanolibketadikiribkelayotganyi"
  ],
  "morning_date": "2026-12-31",
  "matnlar": [
@@ -197,6 +198,10 @@
   [
    1798693499,
    "An'anaviy sharhimizda 2027 yil 1 yanvardan kuchga kiradigan asosiy o'zgarishlarni normativ hujjatlarga havolalar bilan jamladik.\n\nSoliq yangiliklari esa Prezident 2027 yilga mo'ljallangan soliq va byudjet siyosati munosabati bilan qonunchilikka o'zgartirishlar kiritish to'g'risidagi qonunni imzolashi bilanoq «Soliq kodeksi – 2027» bo'limida paydo bo'ladi.\n\n📌 Batafsil o'qish > > >"
+  ],
+  [
+   1798696891,
+   "🎄 Qadrli buxgalterlar!\n\n🔖  O'tayotgan yil bir nechta BHMSni o'zi bilan olib ketadi, kirib kelayotgan yil esa dastlabki MHXSlarni hozirlab ulgurdi. Bunday o'zgarishlarga tayyormiz!\n\nYangi standartlarni oson o'zlashtirib, sun'iy intellekt bilan do'st tutining: u og'iringizni yengillashtirib, qaror qabul qilishingizda ko'makdosh bo'lsin!\n\n☃️ Yangi yilda direktoringiz shartnomani imzolashdan avval siz bilan albatta maslahatlashsin. “Atigi bitta o'tkazma qilasiz” deganlari rost bo'lsin, boshlang'ich hujjatlar eslatishingizni kutmay kelib tushsin.\n\n❄️ Eng asosiysi, yaqinlaringiz doim omon bo'lsin, xonadoningizdan fayzu baraka arimasin. Orzularingiz ro'yobga chiqsin, quvonchga to'la kunlaringiz behisob bo'lsin!\n\nStandartlar, hisob va soliq solish masalasini esa doimgidek birgalikda hal qilamiz.\n\n🥂 Kirib kelayotgan Yangi yil bilan!\n\nSizning Buxgalter.uz ❤️"
   ]
  ],
  "navbat": [
@@ -245,6 +250,18 @@
    "kun": "2026-12-31",
    "p": {
     "id": 4993,
+    "photo": null
+   }
+  },
+  {
+   "channel": "uz_buxgalter",
+   "name": "Buxgalter.uz",
+   "body": "🎄 Қадрли бухгалтерлар!\n\n🔖  Ўтаётган йил бир нечта БҲМСни ўзи билан олиб кетади, кириб келаётган йил эса дастлабки МҲХСларни ҳозирлаб улгурди. Бундай ўзгаришларга тайёрмиз!\n\nЯнги стандартларни осон ўзлаштириб, сунъий интеллект билан дўст тутининг: у оғирингизни енгиллаштириб, қарор қабул қилишингизда кўмакдош бўлсин!\n\n☃️ Янги йилда директорингиз шартномани имзолашдан аввал сиз билан албатта маслаҳатлашсин. “Атиги битта ўтказма қиласиз” деганлари рост бўлсин, бошланғич ҳужжатлар эслатишингизни кутмай келиб тушсин.\n\n❄️ Энг асосийси, яқинларингиз доим омон бўлсин, хонадонингиздан файзу барака аримасин. Орзуларингиз рўёбга чиқсин, қувончга тўла кунларингиз беҳисоб бўлсин!\n\nСтандартлар, ҳисоб ва солиқ солиш масаласини эса доимгидек биргаликда ҳал қиламиз.\n\n🥂 Кириб келаётган Янги йил билан!\n\nСизнинг Buxgalter.uz ❤️",
+   "ball": 8,
+   "t": 1798696891,
+   "kun": "2026-12-31",
+   "p": {
+    "id": 4994,
     "photo": null
    }
   }
