@@ -211,18 +211,6 @@
  ],
  "navbat": [
   {
-   "channel": "soliqnews",
-   "name": "Soliq qo'mitasi",
-   "body": "Marketpleyslar, yakka tartibdagi tadbirkorlar va özini özi band qilgan şaxslar\n\nAylanmadan olinadigan soliq böyiça soliq agentlari doirasi kengaytiriladi.\n\nYakka tartibdagi tadbirkorlar va özini özi band qilgan şaxslardan aylanmadan olinadigan soliqni 1 foizlik stavkada uşlab qoliş va byudjetga ötkaziş, şuningdek soliq hisobotini taqdim etiş majburiyati quyidagilar zimmasiga yuklatiladi:\n\n- elektron savdo platformalari (marketpleyslar) operatorlari;\n- buyurtmalar agregatorlari operatorlari;\n- ulardan bevosita tovarlar (xizmatlar) xarid qiluvçi yuridik şaxslar.\n\nÖRQ-1216, 29.12.2026-yil.",
-   "ball": 5,
-   "t": 1798648536,
-   "kun": "2026-12-30",
-   "p": {
-    "id": 22069,
-    "photo": null
-   }
-  },
-  {
    "channel": "uz_buxgalter",
    "name": "Buxgalter.uz",
    "body": "Анъанавий шарҳимизда 2027 йил 1 январдан кучга кирадиган асосий ўзгаришларни норматив ҳужжатларга ҳаволалар билан жамладик.\n\nСолиқ янгиликлари эса Президент 2027 йилга мўлжалланган солиқ ва бюджет сиёсати муносабати билан қонунчиликка ўзгартиришлар киритиш тўғрисидаги қонунни имзолаши биланоқ «Солиқ кодекси – 2027» бўлимида пайдо бўлади.\n\n📌 Батафсил ўқиш > > >",
@@ -267,6 +255,12 @@
    20947,
    "Huquqiy axborot (Adliya vazirligi)",
    "❗️ Soliqni hisoblab chiqarish va to'lashning soddalashtirilgan tartibi joriy etiladi 🔰 Soliq kodeksi “Soliqni "
+  ],
+  [
+   "soliqnews",
+   22069,
+   "Soliq qo'mitasi",
+   "Marketpleyslar, yakka tartibdagi tadbirkorlar va o'zini o'zi band qilgan shaxslar Aylanmadan olinadigan soliq "
   ]
  ],
  "nav_oxirgi": 1798712354,
