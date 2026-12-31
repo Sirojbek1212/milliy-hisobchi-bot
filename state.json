@@ -4,12 +4,12 @@
   "lexuzofficial": 4891,
   "soliqnews": 22075,
   "centralbankuzbekistan": 13896,
-  "shmirziyoyev": 38256,
+  "shmirziyoyev": 38260,
   "portal_gov_uz": 43955,
   "murod_muhamedjanov": 1884,
   "Adham_Mirzaxmadov_buxgalteriya": 5562,
   "Akbarbek_Mustaqimov": 1596,
-  "huquqiyaxborot": 20954
+  "huquqiyaxborot": 20955
  },
  "drafts": {},
  "offset": 861001582,
@@ -258,18 +258,6 @@
    }
   },
   {
-   "channel": "uz_buxgalter",
-   "name": "Buxgalter.uz",
-   "body": "🎄 Қадрли бухгалтерлар!\n\n🔖  Ўтаётган йил бир нечта БҲМСни ўзи билан олиб кетади, кириб келаётган йил эса дастлабки МҲХСларни ҳозирлаб улгурди. Бундай ўзгаришларга тайёрмиз!\n\nЯнги стандартларни осон ўзлаштириб, сунъий интеллект билан дўст тутининг: у оғирингизни енгиллаштириб, қарор қабул қилишингизда кўмакдош бўлсин!\n\n☃️ Янги йилда директорингиз шартномани имзолашдан аввал сиз билан албатта маслаҳатлашсин. “Атиги битта ўтказма қиласиз” деганлари рост бўлсин, бошланғич ҳужжатлар эслатишингизни кутмай келиб тушсин.\n\n❄️ Энг асосийси, яқинларингиз доим омон бўлсин, хонадонингиздан файзу барака аримасин. Орзуларингиз рўёбга чиқсин, қувончга тўла кунларингиз беҳисоб бўлсин!\n\nСтандартлар, ҳисоб ва солиқ солиш масаласини эса доимгидек биргаликда ҳал қиламиз.\n\n🥂 Кириб келаётган Янги йил билан!\n\nСизнинг Buxgalter.uz ❤️",
-   "ball": 8,
-   "t": 1798696891,
-   "kun": "2026-12-31",
-   "p": {
-    "id": 4994,
-    "photo": null
-   }
-  },
-  {
    "channel": "soliqnews",
    "name": "Soliq qo'mitasi",
    "body": "2027-yil uçun jismoniy şaxslarning mol-mulk soliğining stavkalari\n\nHududlarning va faoliyat amalga oşiriladigan joylarning xususiyatlarini hisobga olgan holda Qoraqalpoğiston Respublikasi Jöqorği Kengesi, xalq deputatlari, viloyatlar va Toşkent şahar Kengaşlari örnatilgan soliq stavkalariga 0,7 dan 1,3 gaça bölgan oraliqdagi kamaytiruvçi va oşiruvçi koeffitsiyentlar belgilaşga haqli.\nSoliq kodeksi 422-moddasi",
@@ -282,7 +270,7 @@
    }
   }
  ],
- "nav_soni": 2,
+ "nav_soni": 3,
  "nav_kun": "2026-12-31",
  "chiqmadi": [
   [
@@ -292,6 +280,6 @@
    "Hurmatli soliq to'lovchilar! 2027-yil 1-3-yanvar kunlari my.soliq.uz portalida profilaktik ishlar amalga oshir"
   ]
  ],
- "nav_oxirgi": 1798700905,
+ "nav_oxirgi": 1798712354,
  "royxat_kun": "2026-12-30"
 }
