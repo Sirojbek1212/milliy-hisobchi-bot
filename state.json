@@ -213,30 +213,6 @@
   {
    "channel": "soliqnews",
    "name": "Soliq qo'mitasi",
-   "body": "\"2027-yil uçun Özbekiston Respublikasining\nDavlat budjeti töğrisida\"gi Qonun qabul qilindi\n\nТelegram |Facebook |Youtube| Instagram |X| Threads",
-   "ball": 5,
-   "t": 1798646664,
-   "kun": "2026-12-30",
-   "p": {
-    "id": 22065,
-    "photo": null
-   }
-  },
-  {
-   "channel": "huquqiyaxborot",
-   "name": "Huquqiy axborot (Adliya vazirligi)",
-   "body": "❗️ Солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартиби жорий этилади\n\n🔰 Солиқ кодекси “Солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартиби” номли 37¹-боб билан тўлдирилaди.\n\n✅ Соддалаштирилган тартибни асосий фаолият тури умумий овқатланиш, савдо ёки хизмат кўрсатиш бўлган қуйидаги солиқ тўловчилар танлаши мумкин:\n\n🔹 айланмадан олинадиган солиқ тўловчилар;\n🔹 қўшилган қиймат солиғи ва фойда солиғини тўловчилар.\n\n❌ Бундан мустасно:\n\n🔸 йирик солиқ тўловчилар;\n🔸 доимий муассасалар;\n🔸 бюджет ташкилотлари;\n🔸 давлат улуши 50 фоиз ва ундан ортиқ бўлган юридик шахслар;\n🔸 устав капиталининг 50 фоизи ва ундан ортиғи шундай юридик шахсларга тегишли бўлган юридик шахслар.\n\n🗒 Кодексга мувофиқ:\n\n🔹 солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартиби доирасида солиқ ставкаси 6 фоиз миқдорида белгиланади;\n\n🔹 солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартиби амал қилган даврда уни қўллайдиган солиқ тўловчилар учун фойда солиғи ставкаси ноль фоиз миқдорида белгиланади (бундан дивиденд тарзидаги даромадлардан тўлов манбаида ушлаб қолинадиган солиқ мустасно) ва улар фойда солиғи бўйича солиқ ҳисоботини тақдим этиш мажбуриятидан озод этилади;\n\n🔹 солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартибида солиқ тўловчилар томонидан ҳақиқатда олинган товарлар (хизматлар) бўйича тўланган (тўланиши лозим бўлган) солиқ суммалари ҳисобга олинмайди;\n\n🔹 солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартибига ўтган солиқ тўловчилар ушбу Кодексда ва бошқа қонунчилик ҳужжатларида белгиланган қўшилган қиймат солиғи бўйича имтиёзларни қўллаш ҳуқуқига эга эмас.\n\n▶️ Солиқ тўловчилар солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартибини қўллаш учун солиқ бўйича ҳисобда турган жойдаги солиқ органини солиқни ҳисоблаб чиқариш ва тўлашнинг соддалаштирилган тартибига ўтиш тўғрисида солиқ тўловчининг шахсий кабинети орқали, навбатдаги солиқ даври бошланишига қадар ўн кундан кечиктирмай хабардор қилади.",
-   "ball": 7,
-   "t": 1798646668,
-   "kun": "2026-12-30",
-   "p": {
-    "id": 20947,
-    "photo": null
-   }
-  },
-  {
-   "channel": "soliqnews",
-   "name": "Soliq qo'mitasi",
    "body": "Marketpleyslar, yakka tartibdagi tadbirkorlar va özini özi band qilgan şaxslar\n\nAylanmadan olinadigan soliq böyiça soliq agentlari doirasi kengaytiriladi.\n\nYakka tartibdagi tadbirkorlar va özini özi band qilgan şaxslardan aylanmadan olinadigan soliqni 1 foizlik stavkada uşlab qoliş va byudjetga ötkaziş, şuningdek soliq hisobotini taqdim etiş majburiyati quyidagilar zimmasiga yuklatiladi:\n\n- elektron savdo platformalari (marketpleyslar) operatorlari;\n- buyurtmalar agregatorlari operatorlari;\n- ulardan bevosita tovarlar (xizmatlar) xarid qiluvçi yuridik şaxslar.\n\nÖRQ-1216, 29.12.2026-yil.",
    "ball": 5,
    "t": 1798648536,
@@ -279,6 +255,18 @@
    22070,
    "Soliq qo'mitasi",
    "Hurmatli soliq to'lovchilar! 2027-yil 1-3-yanvar kunlari my.soliq.uz portalida profilaktik ishlar amalga oshir"
+  ],
+  [
+   "soliqnews",
+   22065,
+   "Soliq qo'mitasi",
+   "\"2027-yil uchun O'zbekiston Respublikasining Davlat budjeti to'g'risida\"gi Qonun qabul qilindi"
+  ],
+  [
+   "huquqiyaxborot",
+   20947,
+   "Huquqiy axborot (Adliya vazirligi)",
+   "❗️ Soliqni hisoblab chiqarish va to'lashning soddalashtirilgan tartibi joriy etiladi 🔰 Soliq kodeksi “Soliqni "
   ]
  ],
  "nav_oxirgi": 1798712354,
