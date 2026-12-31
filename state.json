@@ -1,6 +1,6 @@
 {
  "last": {
-  "uz_buxgalter": 4992,
+  "uz_buxgalter": 4993,
   "lexuzofficial": 4891,
   "soliqnews": 22071,
   "centralbankuzbekistan": 13895,
@@ -133,7 +133,8 @@
   "davlatbojitogrisidagiqonungaqoshimchalarkiritildi2027yil1yanvardandavogarningdav",
   "marketpleyslaryakkatartibdagitadbirkorlarvaoziniozibandqilganshaxslaraylanmadano",
   "hurmatlisoliqtolovchilar2027yil13yanvarkunlarimysoliquzportalidaprofilaktikishla",
-  "muhtaramyurtdoshlarazizsoliqtolovchilarhurmatlitadbirkorlarkiribkelayotganyangiy"
+  "muhtaramyurtdoshlarazizsoliqtolovchilarhurmatlitadbirkorlarkiribkelayotganyangiy",
+  "ananaviysharhimizda2027yil1yanvardankuchgakiradiganasosiyozgarishlarninormativhu"
  ],
  "morning_date": "2026-12-31",
  "matnlar": [
@@ -192,6 +193,10 @@
   [
    1798648536,
    "Marketpleyslar, yakka tartibdagi tadbirkorlar va o'zini o'zi band qilgan shaxslar\n\nAylanmadan olinadigan soliq bo'yicha soliq agentlari doirasi kengaytiriladi.\n\nYakka tartibdagi tadbirkorlar va o'zini o'zi band qilgan shaxslardan aylanmadan olinadigan soliqni 1 foizlik stavkada ushlab qolish va byudjetga o'tkazish, shuningdek soliq hisobotini taqdim etish majburiyati quyidagilar zimmasiga yuklatiladi:\n\n- elektron savdo platformalari (marketpleyslar) operatorlari;\n- buyurtmalar agregatorlari operatorlari;\n- ulardan bevosita tovarlar (xizmatlar) xarid qiluvchi yuridik shaxslar.\n\nO'RQ-1216, 29.12.2026-yil."
+  ],
+  [
+   1798693499,
+   "An'anaviy sharhimizda 2027 yil 1 yanvardan kuchga kiradigan asosiy o'zgarishlarni normativ hujjatlarga havolalar bilan jamladik.\n\nSoliq yangiliklari esa Prezident 2027 yilga mo'ljallangan soliq va byudjet siyosati munosabati bilan qonunchilikka o'zgartirishlar kiritish to'g'risidagi qonunni imzolashi bilanoq «Soliq kodeksi – 2027» bo'limida paydo bo'ladi.\n\n📌 Batafsil o'qish > > >"
   ]
  ],
  "navbat": [
@@ -228,6 +233,18 @@
    "kun": "2026-12-30",
    "p": {
     "id": 22069,
+    "photo": null
+   }
+  },
+  {
+   "channel": "uz_buxgalter",
+   "name": "Buxgalter.uz",
+   "body": "Анъанавий шарҳимизда 2027 йил 1 январдан кучга кирадиган асосий ўзгаришларни норматив ҳужжатларга ҳаволалар билан жамладик.\n\nСолиқ янгиликлари эса Президент 2027 йилга мўлжалланган солиқ ва бюджет сиёсати муносабати билан қонунчиликка ўзгартиришлар киритиш тўғрисидаги қонунни имзолаши биланоқ «Солиқ кодекси – 2027» бўлимида пайдо бўлади.\n\n📌 Батафсил ўқиш > > >",
+   "ball": 5,
+   "t": 1798693499,
+   "kun": "2026-12-31",
+   "p": {
+    "id": 4993,
     "photo": null
    }
   }
