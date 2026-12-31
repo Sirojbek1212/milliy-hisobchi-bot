@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4994,
   "lexuzofficial": 4891,
-  "soliqnews": 22071,
+  "soliqnews": 22072,
   "centralbankuzbekistan": 13896,
   "shmirziyoyev": 38256,
   "portal_gov_uz": 43955,
@@ -135,7 +135,8 @@
   "hurmatlisoliqtolovchilar2027yil13yanvarkunlarimysoliquzportalidaprofilaktikishla",
   "muhtaramyurtdoshlarazizsoliqtolovchilarhurmatlitadbirkorlarkiribkelayotganyangiy",
   "ananaviysharhimizda2027yil1yanvardankuchgakiradiganasosiyozgarishlarninormativhu",
-  "qadrlibuxgalterlarotayotganyilbirnechtabhmsniozibilanolibketadikiribkelayotganyi"
+  "qadrlibuxgalterlarotayotganyilbirnechtabhmsniozibilanolibketadikiribkelayotganyi",
+  "jismoniyshaxslaruchunozgarishlardeklaratsiyaasosidaaniqlanganortiqchatolangandar"
  ],
  "morning_date": "2026-12-31",
  "matnlar": [
@@ -202,6 +203,10 @@
   [
    1798696891,
    "🎄 Qadrli buxgalterlar!\n\n🔖  O'tayotgan yil bir nechta BHMSni o'zi bilan olib ketadi, kirib kelayotgan yil esa dastlabki MHXSlarni hozirlab ulgurdi. Bunday o'zgarishlarga tayyormiz!\n\nYangi standartlarni oson o'zlashtirib, sun'iy intellekt bilan do'st tutining: u og'iringizni yengillashtirib, qaror qabul qilishingizda ko'makdosh bo'lsin!\n\n☃️ Yangi yilda direktoringiz shartnomani imzolashdan avval siz bilan albatta maslahatlashsin. “Atigi bitta o'tkazma qilasiz” deganlari rost bo'lsin, boshlang'ich hujjatlar eslatishingizni kutmay kelib tushsin.\n\n❄️ Eng asosiysi, yaqinlaringiz doim omon bo'lsin, xonadoningizdan fayzu baraka arimasin. Orzularingiz ro'yobga chiqsin, quvonchga to'la kunlaringiz behisob bo'lsin!\n\nStandartlar, hisob va soliq solish masalasini esa doimgidek birgalikda hal qilamiz.\n\n🥂 Kirib kelayotgan Yangi yil bilan!\n\nSizning Buxgalter.uz ❤️"
+  ],
+  [
+   1798697818,
+   "Jismoniy shaxslar uchun o'zgarishlar\n\nDeklaratsiya asosida aniqlangan ortiqcha to'langan daromad solig'ini qaytarish muddati 15 kundan 10 ish kuniga qisqartiriladi.\n\nJismoniy shaxs o'zi taʼsischisi bo'lgan yuridik shaxsga ko'chmas mulkini ijaraga yoki tekin foydalanishga berganda ijara to'lovining eng kam stavkalari qo'llanilmaydi.\n\nFuqarolarning qabul qilishga ruxsat etilgan maishiy maqsaddagi qora metall parchalari va chiqindilarini tegishli litsenziyaga ega tashkilotlarga sotishdan olgan daromadlari daromad solig'idan ozod etiladi.\n\nStartap-investor maqomiga ega jismoniy shaxslarning kamida uch yil davomida o'z mulkida bo'lgan ulushlarni sotishdan olgan daromadlari daromad solig'idan ozod etiladi.\n\n1-apreldan boshlab o'zini o'zi band qilgan shaxslar uchun yiliga BHMning kamida bir baravari miqdorida ijtimoiy soliq to'lash majburiy etib belgilanadi.\n\n1-apreldan boshlab ixtiyoriy ravish"
   ]
  ],
  "navbat": [
@@ -262,6 +267,18 @@
    "kun": "2026-12-31",
    "p": {
     "id": 4994,
+    "photo": null
+   }
+  },
+  {
+   "channel": "soliqnews",
+   "name": "Soliq qo'mitasi",
+   "body": "Jismoniy şaxslar uçun özgarişlar\n\nDeklaratsiya asosida aniqlangan ortiqça tölangan daromad soliğini qaytariş muddati 15 kundan 10 iş kuniga qisqartiriladi.\n\nJismoniy şaxs özi taʼsisçisi bölgan yuridik şaxsga köçmas mulkini ijaraga yoki tekin foydalanişga berganda ijara tölovining eng kam stavkalari qöllanilmaydi.\n\nFuqarolarning qabul qilişga ruxsat etilgan maişiy maqsaddagi qora metall parçalari va çiqindilarini tegişli litsenziyaga ega taşkilotlarga sotişdan olgan daromadlari daromad soliğidan ozod etiladi.\n\nStartap-investor maqomiga ega jismoniy şaxslarning kamida uç yil davomida öz mulkida bölgan uluşlarni sotişdan olgan daromadlari daromad soliğidan ozod etiladi.\n\n1-apreldan boşlab özini özi band qilgan şaxslar uçun yiliga BHMning kamida bir baravari miqdorida ijtimoiy soliq tölaş majburiy etib belgilanadi.\n\n1-apreldan boşlab ixtiyoriy ravişda şaxsiy jamğarib boriladigan pensiya hisobvaraqlariga yönaltirilgan daromadlar böyiça soliq imtiyozi mablağlar uşbu hisobvaraqlarda kamida 12 oy saqlangan taqdirda qöllaniladi.\n\nÖRQ-1216, 29.12.2026-yil.",
+   "ball": 8,
+   "t": 1798697818,
+   "kun": "2026-12-31",
+   "p": {
+    "id": 22072,
     "photo": null
    }
   }
