@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4994,
   "lexuzofficial": 4891,
-  "soliqnews": 22079,
+  "soliqnews": 22080,
   "centralbankuzbekistan": 13896,
   "shmirziyoyev": 38271,
   "portal_gov_uz": 43955,
@@ -143,7 +143,8 @@
   "2026yilyangiimkoniyatlarvamuhimnatijalaryili2026yilsoliqorganlarifaoliyatinitako",
   "yangiyilbolalikdagibegubororzularunutilmasxotiralarvamojizalargaishonchuygotadig",
   "kiribkelayotgan2027yilmunosabatibilanozbekistonrespublikasiprezidentishavkatmirz",
-  "ehfraqamlinazoratvashaffofliksarimuhimqadamelektronhisobvaraqfakturalarehfbilanb"
+  "ehfraqamlinazoratvashaffofliksarimuhimqadamelektronhisobvaraqfakturalarehfbilanb",
+  "2027yil1yanvardanboshlabayrimsoliqturlariboyichahisobotlarproaktivtartibdashakll"
  ],
  "morning_date": "2027-01-01",
  "matnlar": [
@@ -210,10 +211,14 @@
   [
    1798702754,
    "2027-yil uchun jismoniy shaxslarning mol-mulk solig'ining stavkalari\n\nHududlarning va faoliyat amalga oshiriladigan joylarning xususiyatlarini hisobga olgan holda Qoraqalpog'iston Respublikasi Jo'qorg'i Kengesi, xalq deputatlari, viloyatlar va Toshkent shahar Kengashlari o'rnatilgan soliq stavkalariga 0,7 dan 1,3 gacha bo'lgan oraliqdagi kamaytiruvchi va oshiruvchi koeffitsiyentlar belgilashga haqli.\nSoliq kodeksi 422-moddasi"
+  ],
+  [
+   1798798169,
+   "2027-yil 1-yanvardan boshlab...\n\nAyrim soliq turlari bo'yicha hisobotlar proaktiv tartibda shakllantiriladi.\n\nAlkogol mahsulotlarini chakana sotish hamda umumiy ovqatlanish korxonalari tomonidan alkogol mahsulotlarini sotish huquqi uchun yig'imlar birlashtiriladi (stavka — BHMning 10 foizi).\n\nO'zbekiston Respublikasi rezidenti bo'lgan turoperatorlar tomonidan xorijiy turistlarga ko'rsatilgan xizmatlarga QQSning nol stavkasi qo'llaniladi.\n\nYuridik shaxslar bir qator shartlarga rioya qilgan holda mol-mulk va yer soliqlari bo'yicha imtiyozlardan foydalanishi mumkin.\n\nTuman va shahar xalq deputatlari Kengashlari lazer yordamida tekislanmagan yerlarni sug'orish uchun suv resurslaridan foydalanganlik solig'i stavkalariga 1,2 gacha oshiruvchi koeffitsiyent qo'llash huquqiga ega bo'ladi.\n\nTadbirkorlarga umumiy maydoni 1 000 kvadrat metrdan ortiq bo'lgan binolarni ijaraga berishda (Toshkent shahr"
   ]
  ],
  "navbat": [],
- "nav_soni": 0,
+ "nav_soni": 1,
  "nav_kun": "2027-01-01",
  "chiqmadi": [
   [
@@ -229,6 +234,6 @@
    "EHF: raqamli nazorat va shaffoflik sari muhim qadam Elektron hisobvaraq-fakturalar (EHF) bilan bog'liq xavflar"
   ]
  ],
- "nav_oxirgi": 1798721659,
+ "nav_oxirgi": 1798798173,
  "royxat_kun": "2026-12-31"
 }
