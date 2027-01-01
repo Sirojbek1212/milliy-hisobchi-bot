@@ -211,23 +211,17 @@
    "2027-yil uchun jismoniy shaxslarning mol-mulk solig'ining stavkalari\n\nHududlarning va faoliyat amalga oshiriladigan joylarning xususiyatlarini hisobga olgan holda Qoraqalpog'iston Respublikasi Jo'qorg'i Kengesi, xalq deputatlari, viloyatlar va Toshkent shahar Kengashlari o'rnatilgan soliq stavkalariga 0,7 dan 1,3 gacha bo'lgan oraliqdagi kamaytiruvchi va oshiruvchi koeffitsiyentlar belgilashga haqli.\nSoliq kodeksi 422-moddasi"
   ]
  ],
- "navbat": [
-  {
-   "channel": "uz_buxgalter",
-   "name": "Buxgalter.uz",
-   "body": "Анъанавий шарҳимизда 2027 йил 1 январдан кучга кирадиган асосий ўзгаришларни норматив ҳужжатларга ҳаволалар билан жамладик.\n\nСолиқ янгиликлари эса Президент 2027 йилга мўлжалланган солиқ ва бюджет сиёсати муносабати билан қонунчиликка ўзгартиришлар киритиш тўғрисидаги қонунни имзолаши биланоқ «Солиқ кодекси – 2027» бўлимида пайдо бўлади.\n\n📌 Батафсил ўқиш > > >",
-   "ball": 5,
-   "t": 1798693499,
-   "kun": "2026-12-31",
-   "p": {
-    "id": 4993,
-    "photo": null
-   }
-  }
- ],
+ "navbat": [],
  "nav_soni": 0,
  "nav_kun": "2027-01-01",
- "chiqmadi": [],
+ "chiqmadi": [
+  [
+   "uz_buxgalter",
+   4993,
+   "Buxgalter.uz",
+   "An'anaviy sharhimizda 2027 yil 1 yanvardan kuchga kiradigan asosiy o'zgarishlarni normativ hujjatlarga havolal"
+  ]
+ ],
  "nav_oxirgi": 1798721659,
  "royxat_kun": "2026-12-31"
 }
