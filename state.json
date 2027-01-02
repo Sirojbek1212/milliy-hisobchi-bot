@@ -2,14 +2,14 @@
  "last": {
   "uz_buxgalter": 4994,
   "lexuzofficial": 4891,
-  "soliqnews": 22085,
+  "soliqnews": 22086,
   "centralbankuzbekistan": 13896,
   "shmirziyoyev": 38273,
   "portal_gov_uz": 43955,
   "murod_muhamedjanov": 1885,
   "Adham_Mirzaxmadov_buxgalteriya": 5564,
   "Akbarbek_Mustaqimov": 1596,
-  "huquqiyaxborot": 20960
+  "huquqiyaxborot": 20961
  },
  "drafts": {},
  "offset": 861001582,
@@ -149,7 +149,9 @@
   "qqstolovchilarigaxizmatkorsatishtizimitakomillashtirilmoqdasoliqorganlarifaoliya",
   "soliqtolovchiyuridikshaxsning2027yilyanvaroyiuchunkalendariaisoliqsoliqmunosabat",
   "aksizsoligiboyichaozgarishlar2027yil1apreldanboshlabaroquchunaksizsoligistavkasi",
-  "soliqbyudjetsiyosatitakomillashtiriladiozbekistonrespublikasining2027yiluchunozb"
+  "soliqbyudjetsiyosatitakomillashtiriladiozbekistonrespublikasining2027yiluchunozb",
+  "soliqmamurchiligidaxavfgaasoslanganyondashuvharbirsoliqtolovchiningfaoliyatikola",
+  "quyoshlixonadonsubsidiyasivabyudjetintizomiboyichayangitartibjoriyetildiqarorgak"
  ],
  "morning_date": "2027-01-02",
  "matnlar": [
@@ -231,6 +233,18 @@
    22084,
    "Soliq qo'mitasi",
    "Soliq to'lovchi – yuridik shaxsning 2027-yil yanvar oyi uchun kalendari AI Soliq - Soliq munosabatlariga oid b"
+  ],
+  [
+   "soliqnews",
+   22086,
+   "Soliq qo'mitasi",
+   "Soliq ma’murchiligida xavfga asoslangan yondashuv Har bir soliq to'lovchining faoliyati, ko'lami va mas’uliyat"
+  ],
+  [
+   "huquqiyaxborot",
+   20961,
+   "Huquqiy axborot (Adliya vazirligi)",
+   "❗️ “Quyoshli xonadon” subsidiyasi va byudjet intizomi bo'yicha yangi tartib joriy etildi Qarorga ko'ra, 2027 y"
   ]
  ],
  "nav_oxirgi": 1798873017,
