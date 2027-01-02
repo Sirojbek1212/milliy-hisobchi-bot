@@ -2,7 +2,7 @@
  "last": {
   "uz_buxgalter": 4994,
   "lexuzofficial": 4891,
-  "soliqnews": 22084,
+  "soliqnews": 22085,
   "centralbankuzbekistan": 13896,
   "shmirziyoyev": 38273,
   "portal_gov_uz": 43955,
@@ -147,7 +147,8 @@
   "2027yil1yanvardanboshlabayrimsoliqturlariboyichahisobotlarproaktivtartibdashakll",
   "2027yil1yanvardanozbekistondanimalarozgaradibhmsdanmhxsgabosqichmabosqichotishbo",
   "qqstolovchilarigaxizmatkorsatishtizimitakomillashtirilmoqdasoliqorganlarifaoliya",
-  "soliqtolovchiyuridikshaxsning2027yilyanvaroyiuchunkalendariaisoliqsoliqmunosabat"
+  "soliqtolovchiyuridikshaxsning2027yilyanvaroyiuchunkalendariaisoliqsoliqmunosabat",
+  "aksizsoligiboyichaozgarishlar2027yil1apreldanboshlabaroquchunaksizsoligistavkasi"
  ],
  "morning_date": "2027-01-02",
  "matnlar": [
@@ -218,10 +219,14 @@
   [
    1798798169,
    "2027-yil 1-yanvardan boshlab...\n\nAyrim soliq turlari bo'yicha hisobotlar proaktiv tartibda shakllantiriladi.\n\nAlkogol mahsulotlarini chakana sotish hamda umumiy ovqatlanish korxonalari tomonidan alkogol mahsulotlarini sotish huquqi uchun yig'imlar birlashtiriladi (stavka — BHMning 10 foizi).\n\nO'zbekiston Respublikasi rezidenti bo'lgan turoperatorlar tomonidan xorijiy turistlarga ko'rsatilgan xizmatlarga QQSning nol stavkasi qo'llaniladi.\n\nYuridik shaxslar bir qator shartlarga rioya qilgan holda mol-mulk va yer soliqlari bo'yicha imtiyozlardan foydalanishi mumkin.\n\nTuman va shahar xalq deputatlari Kengashlari lazer yordamida tekislanmagan yerlarni sug'orish uchun suv resurslaridan foydalanganlik solig'i stavkalariga 1,2 gacha oshiruvchi koeffitsiyent qo'llash huquqiga ega bo'ladi.\n\nTadbirkorlarga umumiy maydoni 1 000 kvadrat metrdan ortiq bo'lgan binolarni ijaraga berishda (Toshkent shahr"
+  ],
+  [
+   1798873012,
+   "Aksiz solig'i bo'yicha o'zgarishlar\n\n2027-yil 1-apreldan boshlab:\n\n- aroq uchun aksiz solig'i stavkasi suvsiz etil spirtining bir litriga 48 ming so'mdan 65 ming so'mga oshiriladi;\n\n- boshqa alkogol va tamaki mahsulotlari, neft mahsulotlari, energetik hamda shirin ichimliklar bo'yicha tegishli aksiz solig'i stavkalari 5 foizga indeksatsiya qilinadi;\n\n- alkogol mahsulotlarini ishlab chiqarishda foydalanilgan aksiz solig'i solinadigan xomashyo bo'yicha ilgari to'langan aksiz solig'ini chegirib tashlash tartibi joriy etiladi.\n\nBundan tashqari:\n\n- avtomobil benzini uchun yagona aksiz solig'i stavkasi belgilanadi;\n\n- etil spirti, etil spirtining boshlang'ich fraksiyasi va kartoshka chipslari bo'yicha amaldagi aksiz solig'i stavkalari saqlab qolinadi;\n\n- tabiiy gazni ishlab chiqaruvchilar tomonidan realizatsiya qilish, qaytarish sharti bilan qayta ishlashga topshirish hamda qayta ishlangan gaz"
   ]
  ],
  "navbat": [],
- "nav_soni": 0,
+ "nav_soni": 1,
  "nav_kun": "2027-01-02",
  "chiqmadi": [
   [
@@ -231,6 +236,6 @@
    "Soliq to'lovchi – yuridik shaxsning 2027-yil yanvar oyi uchun kalendari AI Soliq - Soliq munosabatlariga oid b"
   ]
  ],
- "nav_oxirgi": 1798798173,
+ "nav_oxirgi": 1798873017,
  "royxat_kun": "2027-01-01"
 }
